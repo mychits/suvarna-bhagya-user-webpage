@@ -1,0 +1,4020 @@
+---
+// Gold Saving Chit Registration Application Modal
+---
+
+<div
+  id="enrollModalOverlay"
+  class="enroll-modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="enrollModalTitle"
+  aria-hidden="true"
+>
+  <div class="enroll-modal-backdrop" data-enroll-close></div>
+
+  <div class="enroll-modal-dialog" role="document">
+    <div class="enroll-modal-topbar">
+      <div class="enroll-modal-plan-info">
+        <span class="enroll-modal-kicker">GOLD SAVING CHIT ENROLLMENT</span>
+        <h2 id="enrollModalTitle" class="enroll-modal-title">
+          <span id="enrollPlanNameDisplay">Select a Plan</span>
+        </h2>
+        <div class="enroll-modal-chips" id="enrollPlanChips"></div>
+      </div>
+
+      <button
+        type="button"
+        id="closeEnrollModal"
+        class="enroll-modal-close"
+        aria-label="Close enrollment form"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="enroll-modal-body" id="enrollModalBody">
+      <div class="chit-form-wrapper">
+        <form id="chitForm" novalidate autocomplete="off">
+          <input type="hidden" name="selectedPlanId" id="selectedPlanId" value="" />
+          <div class="page-frame">
+            <div class="sheet">
+              <!-- HEADER -->
+              <header class="form-header">
+                <div class="brand-left">
+                  <div class="brand-logo-box">
+                    <img src="/images/website.avif" alt="Suvarna Bhagya Logo" />
+                  </div>
+                  <div class="brand-titles">
+                    <div class="brand-regional">ಸುವರ್ಣ ಭಾಗ್ಯ</div>
+                    <div class="brand-name">Suvarna Bhagya</div>
+                  </div>
+                </div>
+
+                <div class="company-right">
+                  <div class="company-legal">VIJAYA VINAYAK CHIT FUNDS PRIVATE LIMITED</div>
+                  <div>#11/36-25, 2nd Main, Kathriguppe Main Road</div>
+                  <div>BSK 3rd Stage, Bengaluru - 560 085</div>
+                  <div>Mob : 94839 00777</div>
+                  <div>Website: www.suvarnabhagya.co.in</div>
+                </div>
+              </header>
+
+              <!-- MAIN BANNER -->
+              <div class="main-banner">APPLICATION FORM FOR GOLD SAVING CHIT REGISTRATION</div>
+
+              <!-- STEPPER BAR -->
+              <nav class="form-stepper" id="formStepper" aria-label="Application Steps">
+                <button type="button" class="step-item is-active" data-step-btn="1" aria-current="step">
+                  <span class="step-num">1</span>
+                  <span class="step-title">DETAILS OF SUBSCRIBER</span>
+                </button>
+                <div class="step-line" data-step-line="1" aria-hidden="true"></div>
+                <button type="button" class="step-item" data-step-btn="2">
+                  <span class="step-num">2</span>
+                  <span class="step-title">NOMINEE DETAILS <span class="opt-tag">(Optional)</span></span>
+                </button>
+                <div class="step-line" data-step-line="2" aria-hidden="true"></div>
+                <button type="button" class="step-item" data-step-btn="3">
+                  <span class="step-num">3</span>
+                  <span class="step-title">DETAILS OF CHIT <span class="opt-tag">(FOR OFFICE USE ONLY)</span></span>
+                </button>
+              </nav>
+
+              <!-- STEP 1: DETAILS OF SUBSCRIBER -->
+              <div class="form-step" data-step="1">
+                <section class="section-block">
+                  <div class="section-tab">1. DETAILS OF SUBSCRIBER</div>
+                  <div class="form-rows">
+                    <!-- Row 1 -->
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 100%;">
+                        <label class="lbl" for="subscriberName">
+                          Subscriber's Name in Full<span class="req-mark" aria-hidden="true">*</span>
+                        </label>
+                        <input
+                          id="subscriberName"
+                          type="text"
+                          maxlength="100"
+                          data-filter="name"
+                          class="field-input"
+                          name="subscriberName"
+                          placeholder="Enter Full Name"
+                        />
+                        <span class="field-error" id="err-subscriberName" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="row-box">
+                      <div class="cell cell-col" style="--cell-w: 50%;">
+                        <div class="cell-head">
+                          <label class="lbl" for="contactNo">
+                            Contact No.<span class="req-mark" aria-hidden="true">*</span>
+                          </label>
+                        </div>
+                        <input
+                          id="contactNo"
+                          type="tel"
+                          inputmode="numeric"
+                          maxlength="10"
+                          data-filter="digits"
+                          class="field-input phone-box-input"
+                          name="contactNo"
+                          placeholder="Enter Contact Number"
+                        />
+                        <span class="field-error" id="err-contactNo" role="alert" hidden></span>
+                      </div>
+                      <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
+                        <div class="cell-head">
+                          <label class="lbl" for="whatsappNo">WhatsApp No.</label>
+                          <label class="check-item same-contact-check">
+                            <input id="sameAsContact" type="checkbox" name="sameAsContact" value="Yes" />
+                            Same as contact
+                          </label>
+                        </div>
+                        <input
+                          id="whatsappNo"
+                          type="tel"
+                          inputmode="numeric"
+                          maxlength="10"
+                          data-filter="digits"
+                          class="field-input phone-box-input"
+                          name="whatsappNo"
+                          placeholder="Enter Whatsapp Number"
+                        />
+                        <span class="field-error" id="err-whatsappNo" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 100%;">
+                        <label class="lbl" for="email">Email:</label>
+                        <input id="email" type="email" class="field-input" name="email" placeholder="Enter Email" />
+                        <span class="field-error" id="err-email" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="row-box">
+                      <div class="cell cell-col" style="--cell-w: 50%;">
+                        <div class="cell-head">
+                          <label class="lbl" for="presentAddress">Present Address / Communication Address</label>
+                        </div>
+                        <textarea
+                          id="presentAddress"
+                          maxlength="200"
+                          class="field-textarea"
+                          name="presentAddress"
+                          placeholder="Enter Present Address"
+                        ></textarea>
+                        <span class="field-error" id="err-presentAddress" role="alert" hidden></span>
+                      </div>
+                      <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
+                        <div class="cell-head">
+                          <label class="lbl" for="permanentAddress">Permanent Address</label>
+                          <label class="check-item same-contact-check">
+                            <input id="sameAsPresent" type="checkbox" name="sameAsPresent" value="Yes" />
+                            Same as present
+                          </label>
+                        </div>
+                        <textarea
+                          id="permanentAddress"
+                          maxlength="200"
+                          class="field-textarea"
+                          name="permanentAddress"
+                          placeholder="Enter Permanent Address"
+                        ></textarea>
+                        <span class="field-error" id="err-permanentAddress" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 34%;">
+                        <label class="lbl" for="dob">Date of Birth :</label>
+                        <input id="dob" type="date" class="field-input" name="dob" data-empty="true" />
+                        <span class="field-error" id="err-dob" role="alert" hidden></span>
+                      </div>
+                      <div class="cell has-left-border" style="--cell-w: 31%;">
+                        <label class="lbl" for="age">Age :</label>
+                        <input
+                          id="age"
+                          type="text"
+                          inputmode="numeric"
+                          maxlength="3"
+                          data-filter="digits"
+                          class="field-input age-compact"
+                          name="age"
+                          placeholder="Enter Age"
+                        />
+                        <span class="field-error" id="err-age" role="alert" hidden></span>
+                      </div>
+                      <div class="cell has-left-border cell-end" style="--cell-w: 35%;">
+                        <span class="lbl">Gender :</span>
+                        <div class="check-group">
+                          <label class="check-item">
+                            Male <input type="checkbox" name="subGender" value="Male" data-exclusive="subGender" />
+                          </label>
+                          <label class="check-item">
+                            Female <input type="checkbox" name="subGender" value="Female" data-exclusive="subGender" />
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Row 5 -->
+                    <div class="row-box">
+                      <div class="cell subhead-cell" style="--cell-w: 22%;">
+                        <span class="lbl">ID Proof Type &amp; Number</span>
+                      </div>
+                      <div class="cell has-left-border" style="--cell-w: 41%;">
+                        <label class="lbl" for="aadharNo">AADHAR NO:</label>
+                        <input
+                          id="aadharNo"
+                          type="text"
+                          inputmode="numeric"
+                          maxlength="16"
+                          data-filter="aadhar"
+                          class="field-input"
+                          name="aadharNo"
+                          placeholder="Enter Aadhar No."
+                        />
+                        <span class="field-error" id="err-aadharNo" role="alert" hidden></span>
+                      </div>
+                      <div class="cell has-left-border" style="--cell-w: 37%;">
+                        <label class="lbl" for="panNo">PAN CARD NO:</label>
+                        <input
+                          id="panNo"
+                          type="text"
+                          maxlength="10"
+                          data-filter="pan"
+                          class="field-input"
+                          name="panNo"
+                          placeholder="Enter Pan No."
+                          style="text-transform: uppercase;"
+                        />
+                        <span class="field-error" id="err-panNo" role="alert" hidden></span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- STEP 2: NOMINEE DETAILS (OPTIONAL) -->
+              <div class="form-step" data-step="2" hidden>
+                <section class="section-block">
+                  <div class="section-tab">2. NOMINEE DETAILS <span class="opt-tag">(Optional)</span></div>
+                  <div class="form-rows">
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 60%;">
+                        <label class="lbl" for="nomineeName">Name of the Nominee</label>
+                        <input
+                          id="nomineeName"
+                          type="text"
+                          maxlength="100"
+                          data-filter="name"
+                          class="field-input"
+                          name="nomineeName"
+                          placeholder="Enter Nominee Name"
+                        />
+                        <span class="field-error" id="err-nomineeName" role="alert" hidden></span>
+                      </div>
+                      <div class="cell has-left-border" style="--cell-w: 40%;">
+                        <label class="lbl" for="nomineeNumber">Nominee Number</label>
+                        <input
+                          id="nomineeNumber"
+                          type="tel"
+                          inputmode="numeric"
+                          maxlength="10"
+                          data-filter="digits"
+                          class="field-input"
+                          name="nomineeNumber"
+                          placeholder="Enter Nominee Number"
+                        />
+                        <span class="field-error" id="err-nomineeNumber" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 100%;">
+                        <div class="guardian-choice" role="radiogroup" aria-label="Nominee Father or Husband choice">
+                          <label class="radio-item">
+                            <input type="radio" name="nomineeGuardianType" value="Father" />
+                            Father
+                          </label>
+                          <span class="guardian-sep">/</span>
+                          <label class="radio-item">
+                            <input type="radio" name="nomineeGuardianType" value="Husband" />
+                            Husband's Name
+                          </label>
+                        </div>
+                        <input
+                          id="nomineeGuardian"
+                          type="text"
+                          maxlength="100"
+                          data-filter="name"
+                          class="field-input"
+                          name="nomineeGuardian"
+                          aria-label="Nominee Father or Husband's Name"
+                          placeholder="Enter Father or Husband's Name"
+                        />
+                        <span class="field-error" id="err-nomineeGuardian" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 100%;">
+                        <label class="lbl" for="nomineeAddress">Address</label>
+                        <input
+                          id="nomineeAddress"
+                          type="text"
+                          maxlength="500"
+                          class="field-input"
+                          name="nomineeAddress"
+                          placeholder="Enter Nominee Address"
+                        />
+                        <label class="check-item same-contact-check">
+                          <input id="sameAsSubAddress" type="checkbox" name="sameAsSubAddress" value="Yes" />
+                          Same as present
+                        </label>
+                        <span class="field-error" id="err-nomineeAddress" role="alert" hidden></span>
+                      </div>
+                    </div>
+
+                    <div class="row-box">
+                      <div class="cell" style="--cell-w: 46%;">
+                        <label class="lbl" for="nomineeRelation">Relationship with SUBSCRIBER</label>
+                        <input
+                          id="nomineeRelation"
+                          type="text"
+                          maxlength="100"
+                          data-filter="name"
+                          class="field-input"
+                          name="nomineeRelation"
+                          placeholder="Enter Relationship"
+                        />
+                        <span class="field-error" id="err-nomineeRelation" role="alert" hidden></span>
+                      </div>
+                      <div class="cell has-left-border" style="--cell-w: 19%;">
+                        <label class="lbl" for="nomineeAge">Age :</label>
+                        <input
+                          id="nomineeAge"
+                          type="text"
+                          inputmode="numeric"
+                          maxlength="3"
+                          data-filter="digits"
+                          class="field-input"
+                          name="nomineeAge"
+                          placeholder="Enter Age"
+                        />
+                        <span class="field-error" id="err-nomineeAge" role="alert" hidden></span>
+                      </div>
+                      <div class="cell has-left-border cell-end" style="--cell-w: 35%;">
+                        <span class="lbl">Gender :</span>
+                        <div class="check-group">
+                          <label class="check-item">
+                            Male <input type="checkbox" name="nomGender" value="Male" data-exclusive="nomGender" />
+                          </label>
+                          <label class="check-item">
+                            Female <input type="checkbox" name="nomGender" value="Female" data-exclusive="nomGender" />
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- STEP 3: DETAILS OF CHIT (FOR OFFICE USE ONLY) -->
+              <div class="form-step" data-step="3" hidden>
+                <div>
+                  <section class="section-block">
+                    <div class="section-tab">3. DETAILS OF CHIT (FOR OFFICE USE ONLY)</div>
+                    <div class="form-rows">
+                      <!-- Row 1 -->
+                      <div class="row-box">
+                        <div class="cell" style="--cell-w: 55%;">
+                          <label class="lbl" for="agentName">Employee / Agent Name</label>
+                          <input
+                            id="agentName"
+                            type="text"
+                            maxlength="100"
+                            data-filter="name"
+                            class="field-input"
+                            name="agentName"
+                            placeholder="Enter Employee / Agent Name"
+                          />
+                          <span class="field-error" id="err-agentName" role="alert" hidden></span>
+                        </div>
+                        <div class="cell has-left-border" style="--cell-w: 27%;">
+                          <label class="lbl" for="branchName">Branch Name :</label>
+                          <input
+                            id="branchName"
+                            type="text"
+                            maxlength="100"
+                            class="field-input"
+                            name="branchName"
+                            placeholder="Enter Branch Name"
+                          />
+                          <span class="field-error" id="err-branchName" role="alert" hidden></span>
+                        </div>
+                        <div class="cell has-left-border" style="--cell-w: 18%;">
+                          <label class="lbl" for="branchCode">Code :</label>
+                          <input
+                            id="branchCode"
+                            type="text"
+                            maxlength="10"
+                            class="field-input"
+                            name="branchCode"
+                            placeholder="Enter Code"
+                          />
+                        </div>
+                      </div>
+
+                      <!-- Row 2 -->
+                      <div class="row-box">
+                        <div class="cell" style="--cell-w: 60%;">
+                          <label class="lbl" for="chitValue">Chit Value : Rs.</label>
+                          <input
+                            id="chitValue"
+                            type="text"
+                            maxlength="10"
+                            inputmode="decimal"
+                            data-filter="currency"
+                            class="field-input"
+                            name="chitValue"
+                            placeholder="Enter Chit Value"
+                          />
+                        </div>
+                        <div class="cell has-left-border cell-between" style="--cell-w: 40%;">
+                          <span class="lbl">Periods :</span>
+                          <div class="digit-boxes">
+                            <div class="digit-group">
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p1" placeholder="0" aria-label="Period digit 1" />
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p2" placeholder="2" aria-label="Period digit 2" />
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p3" placeholder="5" aria-label="Period digit 3" />
+                            </div>
+                            <div class="digit-group">
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p4" placeholder="2" aria-label="Period digit 4" />
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p5" placeholder="0" aria-label="Period digit 5" />
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p6" placeholder="2" aria-label="Period digit 6" />
+                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p7" placeholder="6" aria-label="Period digit 7" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Row 3 -->
+                      <div class="row-box">
+                        <div class="cell paired-label-cell" style="--cell-w: 20.5%;">
+                          <label class="lbl" for="groupName">Group Name</label>
+                        </div>
+                        <div class="cell has-left-border paired-input-cell" style="--cell-w: 39.5%;">
+                          <input
+                            id="groupName"
+                            type="text"
+                            maxlength="100"
+                            class="field-input"
+                            name="groupName"
+                            placeholder="Enter Group Name"
+                          />
+                          <span class="field-error" id="err-groupName" role="alert" hidden></span>
+                        </div>
+                        <div class="cell has-left-border" style="--cell-w: 40%;">
+                          <div class="guardian-choice" role="radiogroup" aria-label="Vacant or Fresh Chit">
+                            <label class="radio-item">
+                              <input type="radio" name="chitStatus" value="Vacant" />
+                              Vacant
+                            </label>
+                            <span class="guardian-sep">/</span>
+                            <label class="radio-item">
+                              <input type="radio" name="chitStatus" value="Fresh Chit" />
+                              Fresh Chit
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Row 4 -->
+                      <div class="row-box">
+                        <div class="cell paired-label-cell" style="--cell-w: 20.5%;">
+                          <label class="lbl" for="startDate">Start Date - End Date</label>
+                        </div>
+                        <div class="cell has-left-border paired-input-cell" style="--cell-w: 39.5%;">
+                          <div class="date-range-group">
+                            <input
+                              id="startDate"
+                              type="date"
+                              class="field-input"
+                              name="startDate"
+                              aria-label="Chit Start Date"
+                              data-empty="true"
+                            />
+                            <span class="date-range-sep">-</span>
+                            <input
+                              id="endDate"
+                              type="date"
+                              class="field-input"
+                              name="endDate"
+                              aria-label="Chit End Date"
+                              data-empty="true"
+                            />
+                          </div>
+                          <span class="field-error" id="err-endDate" role="alert" hidden></span>
+                        </div>
+                        <div class="cell has-left-border" style="--cell-w: 40%;">
+                          <label class="lbl" for="monthlySubAmt">Monthly Subscription Amt.</label>
+                          <input
+                            id="monthlySubAmt"
+                            type="text"
+                            maxlength="10"
+                            inputmode="decimal"
+                            data-filter="currency"
+                            class="field-input"
+                            name="monthlySubAmt"
+                            placeholder="Enter Monthly Amt."
+                          />
+                        </div>
+                      </div>
+
+                      <!-- Row 5 -->
+                      <div class="row-box">
+                        <div class="cell cell-between reg-fees-cell" style="--cell-w: 60%;">
+                          <label class="lbl" for="regFees">Registration Fees</label>
+                          <input
+                            id="regFees"
+                            type="text"
+                            maxlength="10"
+                            inputmode="decimal"
+                            data-filter="currency"
+                            class="field-input reg-fees-input"
+                            name="regFees"
+                            placeholder="Enter Registration Fees"
+                          />
+                          <span class="lbl mode-pay-label">Mode of Payment</span>
+                        </div>
+                        <div class="cell has-left-border cell-between mode-pay-options" style="--cell-w: 40%;">
+                          <div class="pay-freq" role="radiogroup" aria-label="Payment Frequency">
+                            <label class="radio-item">
+                              <input type="radio" name="payFreq" value="Daily" />
+                              Daily
+                            </label>
+                            <span class="guardian-sep">|</span>
+                            <label class="radio-item">
+                              <input type="radio" name="payFreq" value="Weekly" />
+                              Weekly
+                            </label>
+                            <span class="guardian-sep">|</span>
+                            <label class="radio-item">
+                              <input type="radio" name="payFreq" value="Monthly" />
+                              Monthly
+                            </label>
+                          </div>
+                          <div class="check-group">
+                            <label class="check-item">
+                              Cash <input type="checkbox" name="payModeCash" value="Cash" />
+                            </label>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- EXISTING CUSTOMER QUESTIONS -->
+                  <div class="questions-block">
+                    <div class="q-row">
+                      <div class="q-text">
+                        If any of your family members are existing customers of <span>Mychits</span>.
+                      </div>
+                      <div class="q-checks">
+                        <label class="check-item">
+                          Yes <input type="checkbox" name="famExisting" value="Yes" data-exclusive="famExisting" />
+                        </label>
+                        <label class="check-item">
+                          No <input type="checkbox" name="famExisting" value="No" data-exclusive="famExisting" />
+                        </label>
+                        <label class="check-item">
+                          Male <input type="checkbox" name="famGender" value="Male" data-exclusive="famGender" />
+                        </label>
+                        <label class="check-item">
+                          Female <input type="checkbox" name="famGender" value="Female" data-exclusive="famGender" />
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="q-row">
+                      <div class="q-text">Are you currently an existing subscriber with our company.</div>
+                      <div class="q-checks">
+                        <label class="check-item">
+                          Yes <input type="checkbox" name="selfExisting" value="Yes" data-exclusive="selfExisting" />
+                        </label>
+                        <label class="check-item">
+                          No <input type="checkbox" name="selfExisting" value="No" data-exclusive="selfExisting" />
+                        </label>
+                        <label class="check-item">
+                          Male <input type="checkbox" name="selfGender" value="Male" data-exclusive="selfGender" />
+                        </label>
+                        <label class="check-item">
+                          Female <input type="checkbox" name="selfGender" value="Female" data-exclusive="selfGender" />
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- DECLARATION -->
+                  <div class="declaration">
+                    I/We hereby request enrollment as a subscriber in the chit group of Rs.<input
+                      type="text"
+                      maxlength="10"
+                      inputmode="decimal"
+                      data-filter="currency"
+                      class="inline-fill"
+                      name="declGroupRs"
+                      style="--fill-w: 170px;"
+                      placeholder="Enter Chit Group Amount"
+                      aria-label="Chit group amount in Rupees"
+                    />
+                    Have paid the advance installment <em>Amount of Rs.</em><input
+                      type="text"
+                      maxlength="10"
+                      inputmode="decimal"
+                      data-filter="currency"
+                      class="inline-fill"
+                      name="declAdvRs"
+                      style="--fill-w: 105px;"
+                      placeholder="Enter Advance Amt."
+                      aria-label="Advance installment amount in Rupees"
+                    />
+                    and agree to be bound by the terms and conditions set forth by the company under the Chit
+                    Funds Act, 1982. Acknowledge receipt of the rules and confirm that have read, understood,
+                    and accepted them in full.
+                  </div>
+                </div>
+
+                <!-- SIGNATURES FOOTER -->
+                <footer class="signatures">
+                  <div class="sig-box">
+                    <div class="sig-pad-wrap">
+                      <canvas id="empSigCanvas" class="sig-canvas" aria-label="Employee Approval Signature Box"></canvas>
+                      <button type="button" class="sig-clear-btn" data-clear-sig="empSigCanvas">Clear</button>
+                    </div>
+                    <div class="sig-label">Employee Approval</div>
+                    <div class="sig-date">
+                      <label for="empApprovalDate">Date:</label>
+                      <input id="empApprovalDate" type="date" name="empApprovalDate" data-empty="true" />
+                    </div>
+                  </div>
+
+                  <div class="sig-box">
+                    <div class="sig-pad-wrap">
+                      <canvas id="applicantSigCanvas" class="sig-canvas" aria-label="Signature of the Applicant Box"></canvas>
+                      <button type="button" class="sig-clear-btn" data-clear-sig="applicantSigCanvas">Clear</button>
+                    </div>
+                    <div class="sig-label">Signature of the Applicant</div>
+                    <div class="sig-date">
+                      <label for="applicantSignDate">Date:</label>
+                      <input id="applicantSignDate" type="date" name="applicantSignDate" data-empty="true" />
+                    </div>
+                  </div>
+                </footer>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-feedback error" id="formErrorBanner" role="alert" hidden></div>
+          <div class="form-feedback success" id="formSuccessBanner" role="status" hidden>
+            Application form validated and submitted successfully.
+          </div>
+
+          <div class="form-actions">
+            <div class="actions-left">
+              <button type="button" class="action-btn" id="clearBtn">Clear Form</button>
+              <button type="button" class="action-btn" id="printBtn">Print / Save PDF</button>
+            </div>
+            <div class="actions-right">
+              <button type="button" class="action-btn ghost" id="prevStepBtn" hidden>&larr; Back</button>
+              <button type="button" class="action-btn ghost" id="skipStepBtn" hidden>Skip (Optional)</button>
+              <button type="button" class="action-btn primary" id="nextStepBtn">Next &rarr;</button>
+              <button type="submit" class="action-btn primary" id="submitBtn" hidden>Submit Application</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- SUCCESS CONFIRMATION VIEW -->
+      <div id="enrollSuccessView" class="enroll-success-view" hidden>
+        <div class="enroll-success-card">
+          <div class="enroll-success-banner">
+            <span>Gold Saving Chit Enrollment</span>
+            <span class="enroll-success-badge">Submitted</span>
+          </div>
+
+          <div class="enroll-success-content">
+            <div class="enroll-success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </div>
+
+            <h3 class="enroll-success-heading">Successfully Enrolled!</h3>
+            <p class="enroll-success-sub">Enrollment Request Received</p>
+            <p class="enroll-success-summary" id="enrollSuccessSummary"></p>
+
+            <div class="enroll-success-actions">
+              <a
+                id="enrollWhatsappBtn"
+                href="https://wa.me/919483900777"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="success-btn whatsapp"
+              >
+                <svg viewBox="0 0 448 512" aria-hidden="true">
+                  <path
+                    fill="currentColor"
+                    d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"
+                  />
+                </svg>
+                Send via WhatsApp
+              </a>
+              <button type="button" id="enrollSuccessPrintBtn" class="success-btn outline">
+                Print / Save PDF
+              </button>
+              <button type="button" id="enrollDoneBtn" class="success-btn done">
+                Done
+              </button>
+            </div>
+
+            <button type="button" id="enrollEditAgainBtn" class="success-edit-link">
+              &larr; Review or Edit Application
+            </button>
+          </div>
+
+          <div class="enroll-success-footer">
+            <strong>VIJAYA VINAYAK CHIT FUNDS PRIVATE LIMITED</strong>
+            <span>#11/36-25, 2nd Main, Kathriguppe Main Road, BSK 3rd Stage, Bengaluru - 560 085</span>
+            <span>Mob: 94839 00777 | Website: www.suvarnabhagya.co.in</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById("enrollModalOverlay") as HTMLElement | null;
+    const modalBody = document.getElementById("enrollModalBody") as HTMLElement | null;
+    const closeBtn = document.getElementById("closeEnrollModal") as HTMLButtonElement | null;
+    const planTitleEl = document.getElementById("enrollPlanNameDisplay");
+    const planChipsEl = document.getElementById("enrollPlanChips");
+    const selectedPlanIdInput = document.getElementById("selectedPlanId") as HTMLInputElement | null;
+    const formWrapper = overlay?.querySelector(".chit-form-wrapper") as HTMLElement | null;
+    const successView = document.getElementById("enrollSuccessView") as HTMLElement | null;
+    const successSummaryEl = document.getElementById("enrollSuccessSummary") as HTMLElement | null;
+    const whatsappBtn = document.getElementById("enrollWhatsappBtn") as HTMLAnchorElement | null;
+    const successPrintBtn = document.getElementById("enrollSuccessPrintBtn") as HTMLButtonElement | null;
+    const doneBtn = document.getElementById("enrollDoneBtn") as HTMLButtonElement | null;
+    const editAgainBtn = document.getElementById("enrollEditAgainBtn") as HTMLButtonElement | null;
+    const form = document.getElementById("chitForm") as HTMLFormElement | null;
+
+    if (!overlay || !form) return;
+
+    // Move modal directly under body so fixed positioning and print isolation work cleanly
+    if (overlay.parentElement !== document.body) {
+      document.body.appendChild(overlay);
+    }
+
+    const contactInput = document.getElementById("contactNo") as HTMLInputElement | null;
+    const whatsappInput = document.getElementById("whatsappNo") as HTMLInputElement | null;
+    const sameAsContactInput = document.getElementById("sameAsContact") as HTMLInputElement | null;
+    const presentAddrInput = document.getElementById("presentAddress") as HTMLTextAreaElement | null;
+    const permanentAddrInput = document.getElementById("permanentAddress") as HTMLTextAreaElement | null;
+    const sameAsPresentInput = document.getElementById("sameAsPresent") as HTMLInputElement | null;
+    const nomineeAddrInput = document.getElementById("nomineeAddress") as HTMLInputElement | null;
+    const sameAsSubAddressInput = document.getElementById("sameAsSubAddress") as HTMLInputElement | null;
+    const dobInput = document.getElementById("dob") as HTMLInputElement | null;
+    const ageInput = document.getElementById("age") as HTMLInputElement | null;
+    const startDateInput = document.getElementById("startDate") as HTMLInputElement | null;
+    const endDateInput = document.getElementById("endDate") as HTMLInputElement | null;
+    const errorBanner = document.getElementById("formErrorBanner") as HTMLElement;
+    const successBanner = document.getElementById("formSuccessBanner") as HTMLElement;
+    const clearBtn = document.getElementById("clearBtn") as HTMLButtonElement;
+    const printBtn = document.getElementById("printBtn") as HTMLButtonElement;
+    const prevStepBtn = document.getElementById("prevStepBtn") as HTMLButtonElement | null;
+    const skipStepBtn = document.getElementById("skipStepBtn") as HTMLButtonElement | null;
+    const nextStepBtn = document.getElementById("nextStepBtn") as HTMLButtonElement | null;
+    const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement | null;
+    const stepPanels = Array.from(form.querySelectorAll<HTMLElement>(".form-step[data-step]"));
+    const stepButtons = Array.from(form.querySelectorAll<HTMLButtonElement>(".step-item[data-step-btn]"));
+    const stepLines = Array.from(form.querySelectorAll<HTMLElement>(".step-line[data-step-line]"));
+    const TOTAL_STEPS = 3;
+    const OPTIONAL_STEP = 2;
+    let currentStep = 1;
+    let lastFocusedTrigger: HTMLElement | null = null;
+    let activePlanContext: Record<string, string> | null = null;
+    const DRAFT_KEY = "mychits_chit_registration_draft_v1";
+
+    const getControl = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | RadioNodeList | null;
+
+    function getStepForField(name: string) {
+      const control = getControl(name);
+      const el =
+        control && typeof (control as Element).closest !== "function" && (control as RadioNodeList)[0]
+          ? ((control as RadioNodeList)[0] as Element)
+          : (control as Element | null);
+      const stepEl = el?.closest?.(".form-step[data-step]");
+      return stepEl ? Number(stepEl.getAttribute("data-step")) : 1;
+    }
+
+    const todayIso = new Date().toISOString().split("T")[0];
+    dobInput?.setAttribute("max", todayIso);
+
+    function syncDateEmptyAttrs() {
+      form?.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach((el) => {
+        el.setAttribute("data-empty", el.value ? "false" : "true");
+      });
+    }
+
+    function syncDateBounds() {
+      if (endDateInput && startDateInput) {
+        if (startDateInput.value) {
+          endDateInput.min = startDateInput.value;
+        } else {
+          endDateInput.removeAttribute("min");
+        }
+      }
+    }
+
+    syncDateEmptyAttrs();
+    syncDateBounds();
+
+    const NUMBERS_GLOBAL_RE = /\p{N}/gu;
+    const NUMBERS_TEST_RE = /\p{N}/u;
+
+    function isNameField(el: EventTarget | null): el is HTMLInputElement {
+      return el instanceof HTMLElement && el.getAttribute("data-filter") === "name";
+    }
+
+    function applyInputFilter(input: EventTarget | null) {
+      if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+      const mode = input.getAttribute("data-filter");
+      if (!mode) return;
+      let v = input.value;
+      if (mode === "digits") {
+        v = v.replace(/\D/g, "");
+      } else if (mode === "name") {
+        v = v.replace(NUMBERS_GLOBAL_RE, "");
+      } else if (mode === "currency") {
+        const parts = v.replace(/[^0-9.,]/g, "").split(".");
+        v = parts.length > 1 ? `${parts[0]}.${parts.slice(1).join("")}` : parts[0];
+      } else if (mode === "aadhar") {
+        const digits = v.replace(/\D/g, "").slice(0, 12);
+        v = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+      } else if (mode === "pan") {
+        v = v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
+      }
+      if (input.value !== v && input instanceof HTMLInputElement) {
+        const pos = mode === "name" ? input.selectionStart : null;
+        const removedBefore =
+          typeof pos === "number"
+            ? pos - input.value.slice(0, pos).replace(NUMBERS_GLOBAL_RE, "").length
+            : 0;
+        input.value = v;
+        if (typeof pos === "number") {
+          const nextPos = Math.max(0, pos - removedBefore);
+          input.setSelectionRange(nextPos, nextPos);
+        }
+      } else if (input.value !== v) {
+        input.value = v;
+      }
+    }
+
+    function calculateAgeFromDob(dobText: string) {
+      const isoMatch = dobText.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const dmyMatch = dobText.trim().match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})$/);
+      if (!isoMatch && !dmyMatch) return null;
+
+      const year = parseInt(isoMatch ? isoMatch[1] : dmyMatch![3], 10);
+      const month = parseInt(isoMatch ? isoMatch[2] : dmyMatch![2], 10) - 1;
+      const day = parseInt(isoMatch ? isoMatch[3] : dmyMatch![1], 10);
+      const dob = new Date(year, month, day);
+      if (dob.getFullYear() !== year || dob.getMonth() !== month || dob.getDate() !== day) {
+        return null;
+      }
+
+      const today = new Date();
+      let age = today.getFullYear() - year;
+      const mDiff = today.getMonth() - month;
+      if (mDiff < 0 || (mDiff === 0 && today.getDate() < day)) {
+        age--;
+      }
+      return age >= 0 && age <= 120 ? String(age) : null;
+    }
+
+    function validateForm() {
+      const errors: Record<string, string> = {};
+      const val = (name: string) => {
+        const ctrl = getControl(name);
+        return (ctrl && "value" in ctrl ? ctrl.value : "").trim();
+      };
+      const checkNameField = (name: string, label: string, required = false) => {
+        const v = val(name);
+        if (!v) {
+          if (required) errors[name] = `${label} is required.`;
+        } else if (NUMBERS_TEST_RE.test(v)) {
+          errors[name] = `${label} cannot contain numbers.`;
+        } else if (v.length > 100) {
+          errors[name] = `${label} must be at most 100 characters.`;
+        }
+      };
+
+      checkNameField("subscriberName", "Subscriber full name", true);
+
+      if (val("presentAddress").length > 200) {
+        errors.presentAddress = "Present address must be at most 200 characters.";
+      }
+
+      if (val("permanentAddress").length > 200) {
+        errors.permanentAddress = "Permanent address must be at most 200 characters.";
+      }
+
+      const checkPhoneField = (name: string, errorLabel: string, requiredMsg = "") => {
+        const raw = val(name);
+        const digits = raw.replace(/\D/g, "");
+        if (!raw) {
+          if (requiredMsg) errors[name] = requiredMsg;
+        } else if (digits.length !== 10) {
+          errors[name] = `Enter a valid 10-digit ${errorLabel}.`;
+        }
+      };
+
+      checkPhoneField("contactNo", "contact number", "Contact number is required.");
+      checkPhoneField("whatsappNo", "WhatsApp number");
+
+      const dobVal = val("dob");
+      if (dobVal && calculateAgeFromDob(dobVal) === null) {
+        errors.dob = "Enter a valid Date of Birth (cannot be in the future).";
+      }
+
+      const ageVal = val("age");
+      if (ageVal) {
+        const n = parseInt(ageVal, 10);
+        if (isNaN(n) || n < 0 || n > 120) {
+          errors.age = "Age must be between 0 and 120.";
+        }
+      }
+
+      const nomAgeVal = val("nomineeAge");
+      if (nomAgeVal) {
+        const n = parseInt(nomAgeVal, 10);
+        if (isNaN(n) || n < 0 || n > 120) {
+          errors.nomineeAge = "Age must be between 0 and 120.";
+        }
+      }
+
+      const emailVal = val("email");
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        errors.email = "Enter a valid email address.";
+      }
+
+      const aadharVal = val("aadharNo");
+      if (aadharVal && aadharVal.replace(/\D/g, "").length !== 12) {
+        errors.aadharNo = "Aadhar number must be 12 digits.";
+      }
+
+      const panVal = val("panNo");
+      if (panVal && !/^[A-Za-z]{5}[0-9]{4}[A-Za-z]$/.test(panVal)) {
+        errors.panNo = "Enter a valid PAN number (e.g., ABCDE1234F).";
+      }
+
+      checkNameField("nomineeName", "Nominee name", false);
+      checkPhoneField("nomineeNumber", "nominee number");
+      checkNameField("nomineeGuardian", "Nominee Father / Husband's name");
+      checkNameField("nomineeRelation", "Relationship with subscriber");
+
+      if (val("nomineeAddress").length > 500) {
+        errors.nomineeAddress = "Address must be at most 500 characters.";
+      }
+
+      checkNameField("agentName", "Employee / Agent name");
+
+      if (val("branchName").length > 100) {
+        errors.branchName = "Branch name must be at most 100 characters.";
+      }
+
+      if (val("groupName").length > 100) {
+        errors.groupName = "Group name must be at most 100 characters.";
+      }
+
+      const startVal = val("startDate");
+      const endVal = val("endDate");
+      if (startVal && endVal && endVal < startVal) {
+        errors.endDate = "End Date cannot be earlier than Start Date.";
+      }
+
+      return errors;
+    }
+
+    function validateStep(stepNum: number) {
+      const allErrors = validateForm();
+      const stepErrors: Record<string, string> = {};
+      Object.keys(allErrors).forEach((name) => {
+        if (getStepForField(name) === stepNum) {
+          stepErrors[name] = allErrors[name];
+        }
+      });
+      return stepErrors;
+    }
+
+    function setFieldError(name: string, message: string) {
+      const input = getControl(name);
+      const errEl = document.getElementById(`err-${name}`);
+      const hasErr = Boolean(message);
+      if (input instanceof Element && input.classList) {
+        input.classList.toggle("is-invalid", hasErr);
+      }
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.hidden = !hasErr;
+      }
+    }
+
+    function clearContainerErrors(container: ParentNode | null) {
+      if (!container) return;
+      container.querySelectorAll(".field-error").forEach((el) => {
+        el.textContent = "";
+        (el as HTMLElement).hidden = true;
+      });
+      container.querySelectorAll(".is-invalid").forEach((el) => {
+        el.classList.remove("is-invalid");
+      });
+    }
+
+    function syncErrorBanner() {
+      if (!form?.querySelector(".field-error:not([hidden])")) {
+        errorBanner.hidden = true;
+      }
+    }
+
+    function clearStepErrors(stepNum: number) {
+      const panel = stepPanels.find((p) => Number(p.getAttribute("data-step")) === stepNum) || null;
+      clearContainerErrors(panel);
+      syncErrorBanner();
+    }
+
+    function clearAllErrors() {
+      clearContainerErrors(form);
+      errorBanner.textContent = "";
+      errorBanner.hidden = true;
+    }
+
+    function showValidationErrors(errors: Record<string, string>, actionVerb = "continuing") {
+      const keys = Object.keys(errors);
+      if (keys.length === 0) return false;
+      keys.forEach((name) => setFieldError(name, errors[name]));
+      errorBanner.textContent = `Please correct the ${keys.length} highlighted ${keys.length === 1 ? "field" : "fields"} above before ${actionVerb}.`;
+      errorBanner.hidden = false;
+      const targetStep = getStepForField(keys[0]);
+      if (targetStep !== currentStep) {
+        setActiveStep(targetStep);
+      }
+      const firstInvalid = getControl(keys[0]);
+      const focusEl = (
+        firstInvalid &&
+        typeof (firstInvalid as HTMLElement).focus !== "function" &&
+        (firstInvalid as RadioNodeList)[0]
+          ? (firstInvalid as RadioNodeList)[0]
+          : firstInvalid
+      ) as HTMLElement | null;
+      focusEl?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      focusEl?.focus?.({ preventScroll: true });
+      return true;
+    }
+
+    form.addEventListener("keydown", (e) => {
+      if (
+        isNameField(e.target) &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        e.key.length === 1 &&
+        NUMBERS_TEST_RE.test(e.key)
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    form.addEventListener("beforeinput", (e) => {
+      if (isNameField(e.target) && e.data && /^[\p{N}]+$/u.test(e.data)) {
+        e.preventDefault();
+      }
+    });
+
+    const syncPairs = [
+      {
+        checkbox: sameAsContactInput,
+        source: contactInput,
+        target: whatsappInput,
+        targetName: "whatsappNo",
+      },
+      {
+        checkbox: sameAsPresentInput,
+        source: presentAddrInput,
+        target: permanentAddrInput,
+        targetName: "permanentAddress",
+      },
+      {
+        checkbox: sameAsSubAddressInput,
+        source: presentAddrInput,
+        target: nomineeAddrInput,
+        targetName: "nomineeAddress",
+      },
+    ];
+
+    function formatSyncedValue(
+      source: HTMLInputElement | HTMLTextAreaElement | null,
+      target: HTMLInputElement | HTMLTextAreaElement | null
+    ) {
+      const val = source ? source.value : "";
+      if (target && target.tagName !== "TEXTAREA") {
+        return val.replace(/\s*\r?\n+\s*/g, (match, offset, full) =>
+          offset + match.length >= full.length ? "" : ", "
+        );
+      }
+      return val;
+    }
+
+    function applySyncPair(pair: (typeof syncPairs)[number]) {
+      if (!pair?.checkbox?.checked || !pair.source || !pair.target) return;
+      pair.target.value = formatSyncedValue(pair.source, pair.target);
+      setFieldError(pair.targetName, "");
+      syncErrorBanner();
+    }
+
+    function syncFromSource(sourceEl: EventTarget | null) {
+      syncPairs.forEach((pair) => {
+        if (pair.source === sourceEl) applySyncPair(pair);
+      });
+    }
+
+    function syncAllCheckedPairs() {
+      syncPairs.forEach(applySyncPair);
+    }
+
+    function saveDraft() {
+      if (!form) return;
+
+      try {
+        const payload: {
+          step: number;
+          fields: Record<string, string>;
+          checks: Record<string, boolean>;
+        } = { step: currentStep, fields: {}, checks: {} };
+        const checkCounts: Record<string, number> = {};
+        Array.from(form.elements).forEach((el) => {
+          const ctrl = el as HTMLInputElement | HTMLTextAreaElement;
+          if (!ctrl.name || ctrl.type === "button" || ctrl.type === "submit" || ctrl.type === "file") return;
+          if (ctrl.type === "checkbox" || ctrl.type === "radio") {
+            const i = checkCounts[ctrl.name] || 0;
+            checkCounts[ctrl.name] = i + 1;
+            payload.checks[`${ctrl.name}#${i}`] = (ctrl as HTMLInputElement).checked;
+          } else {
+            payload.fields[ctrl.name] = ctrl.value;
+          }
+        });
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    function syncDobToAge(clearWhenEmpty: boolean) {
+      if (!dobInput || !ageInput) return;
+      const computed = calculateAgeFromDob(dobInput.value);
+      if (computed !== null) {
+        ageInput.value = computed;
+        setFieldError("age", "");
+      } else if (clearWhenEmpty && !dobInput.value) {
+        ageInput.value = "";
+      }
+    }
+
+    form.addEventListener("input", (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+      successBanner.hidden = true;
+      applyInputFilter(target);
+      syncFromSource(target);
+      syncPairs.forEach((pair) => {
+        if (
+          target === pair.target &&
+          pair.checkbox?.checked &&
+          pair.target.value !== formatSyncedValue(pair.source, pair.target)
+        ) {
+          pair.checkbox.checked = false;
+        }
+      });
+      if (target.type === "date") {
+        syncDateEmptyAttrs();
+        syncDateBounds();
+      }
+      if (target.name) {
+        setFieldError(target.name, "");
+        if (target.name === "startDate") {
+          const startVal = startDateInput?.value || "";
+          const endVal = endDateInput?.value || "";
+          if (!startVal || !endVal || endVal >= startVal) {
+            setFieldError("endDate", "");
+          }
+        }
+        syncErrorBanner();
+      }
+      if (target === dobInput) {
+        syncDobToAge(true);
+      }
+      saveDraft();
+    });
+
+    form.addEventListener("change", (e) => {
+      const target = e.target as HTMLInputElement;
+      successBanner.hidden = true;
+      applyInputFilter(target);
+      syncFromSource(target);
+      syncPairs.forEach((pair) => {
+        if (pair.checkbox === target) applySyncPair(pair);
+      });
+      if (target.type === "date") {
+        syncDateEmptyAttrs();
+        syncDateBounds();
+      }
+      if (target === dobInput) {
+        syncDobToAge(false);
+      }
+      if (target.matches('input[type="checkbox"][data-exclusive]') && target.checked) {
+        const group = target.getAttribute("data-exclusive");
+        form.querySelectorAll<HTMLInputElement>(`input[type="checkbox"][data-exclusive="${group}"]`).forEach((cb) => {
+          if (cb !== target) cb.checked = false;
+        });
+      }
+      if (target.name === "nomineeGuardianType") {
+        const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
+        if (nomGuard) nomGuard.placeholder = `Enter ${target.value}'s Name`;
+      }
+      saveDraft();
+    });
+
+    form.addEventListener("focusout", (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!target?.name) return;
+      const trimmed = (target.value || "").trim();
+      if (!trimmed && target.name !== "endDate") return;
+      const errors = validateForm();
+      if (errors[target.name]) {
+        setFieldError(target.name, errors[target.name]);
+      }
+      if (target.name === "startDate" && errors.endDate) {
+        setFieldError("endDate", errors.endDate);
+      }
+    });
+
+    const digitInputs = Array.from(form.querySelectorAll<HTMLInputElement>(".digit-input"));
+    digitInputs.forEach((input, idx) => {
+      input.addEventListener("input", () => {
+        applyInputFilter(input);
+        if (input.value.length > 1) {
+          input.value = input.value.slice(-1);
+        }
+        if (input.value.length === 1 && idx < digitInputs.length - 1) {
+          digitInputs[idx + 1].focus();
+        }
+        saveDraft();
+      });
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && idx > 0) {
+          digitInputs[idx - 1].focus();
+        } else if (e.key === "ArrowLeft" && idx > 0 && input.selectionStart === 0) {
+          e.preventDefault();
+          digitInputs[idx - 1].focus();
+        } else if (
+          e.key === "ArrowRight" &&
+          idx < digitInputs.length - 1 &&
+          input.selectionStart === input.value.length
+        ) {
+          e.preventDefault();
+          digitInputs[idx + 1].focus();
+        }
+      });
+      input.addEventListener("paste", (e) => {
+        const pasted =
+          e.clipboardData?.getData("text")?.replace(/\D/g, "") || "";
+        if (!pasted) return;
+        e.preventDefault();
+        let lastIdx = idx;
+        for (let i = 0; i < pasted.length && idx + i < digitInputs.length; i++) {
+          lastIdx = idx + i;
+          digitInputs[lastIdx].value = pasted[i];
+        }
+        const nextFocus = lastIdx < digitInputs.length - 1 ? lastIdx + 1 : lastIdx;
+        digitInputs[nextFocus].focus();
+        saveDraft();
+      });
+    });
+
+    const sigPads = ["empSigCanvas", "applicantSigCanvas"].map((id) => {
+      const canvas = document.getElementById(id) as HTMLCanvasElement;
+      const wrap = canvas.closest(".sig-pad-wrap");
+      const ctx = canvas.getContext("2d")!;
+      let drawing = false;
+      let lastWidth = 0;
+
+      const syncCanvasSize = () => {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        if (Math.abs(rect.width - lastWidth) < 2) return;
+        const snapshot = lastWidth > 0 ? canvas.toDataURL() : null;
+        lastWidth = rect.width;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.lineWidth = 1.8;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#1a1612";
+        if (snapshot) {
+          const img = new Image();
+          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+          img.src = snapshot;
+        }
+      };
+
+      const getPos = (e: PointerEvent) => {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      };
+
+      canvas.addEventListener("pointerdown", (e) => {
+        syncCanvasSize();
+        drawing = true;
+        wrap?.classList.add("has-signature");
+        canvas.setPointerCapture(e.pointerId);
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const p = getPos(e);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+
+      const stopDraw = () => {
+        drawing = false;
+      };
+      canvas.addEventListener("pointerup", stopDraw);
+      canvas.addEventListener("pointercancel", stopDraw);
+
+      const clearPad = () => {
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        wrap?.classList.remove("has-signature");
+      };
+
+      syncCanvasSize();
+      window.addEventListener("resize", syncCanvasSize);
+
+      return { id, clearPad, syncCanvasSize };
+    });
+
+    const syncAllSigPads = () => sigPads.forEach((p) => p.syncCanvasSize());
+    window.addEventListener("beforeprint", syncAllSigPads);
+
+    function setActiveStep(
+      step: number,
+      { persist = true, scrollTop = false }: { persist?: boolean; scrollTop?: boolean } = {}
+    ) {
+      const next = Math.min(TOTAL_STEPS, Math.max(1, Number(step) || 1));
+      currentStep = next;
+
+      stepPanels.forEach((panel) => {
+        panel.hidden = Number(panel.getAttribute("data-step")) !== currentStep;
+      });
+
+      stepButtons.forEach((btn) => {
+        const btnStep = Number(btn.getAttribute("data-step-btn"));
+        btn.classList.toggle("is-completed", btnStep < currentStep);
+        btn.classList.toggle("is-active", btnStep === currentStep);
+        if (btnStep === currentStep) {
+          btn.setAttribute("aria-current", "step");
+        } else {
+          btn.removeAttribute("aria-current");
+        }
+      });
+
+      stepLines.forEach((line) => {
+        const lineStep = Number(line.getAttribute("data-step-line"));
+        line.classList.toggle("is-completed", lineStep < currentStep);
+      });
+
+      if (prevStepBtn) prevStepBtn.hidden = currentStep === 1;
+      if (skipStepBtn) skipStepBtn.hidden = currentStep !== OPTIONAL_STEP;
+      if (nextStepBtn) nextStepBtn.hidden = currentStep === TOTAL_STEPS;
+      if (submitBtn) submitBtn.hidden = currentStep !== TOTAL_STEPS;
+
+      if (currentStep === 3) {
+        syncAllSigPads();
+        if (typeof requestAnimationFrame === "function") {
+          requestAnimationFrame(syncAllSigPads);
+        }
+      }
+      if (persist) saveDraft();
+      if (scrollTop) {
+        document.getElementById("formStepper")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    nextStepBtn?.addEventListener("click", () => {
+      clearStepErrors(currentStep);
+      successBanner.hidden = true;
+      const stepErrors = validateStep(currentStep);
+      if (showValidationErrors(stepErrors, "continuing")) return;
+      setActiveStep(currentStep + 1, { scrollTop: true });
+    });
+
+    skipStepBtn?.addEventListener("click", () => {
+      clearStepErrors(OPTIONAL_STEP);
+      successBanner.hidden = true;
+      setActiveStep(OPTIONAL_STEP + 1, { scrollTop: true });
+    });
+
+    prevStepBtn?.addEventListener("click", () => {
+      errorBanner.hidden = true;
+      successBanner.hidden = true;
+      setActiveStep(currentStep - 1, { scrollTop: true });
+    });
+
+    stepButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetStep = Number(btn.getAttribute("data-step-btn"));
+        if (!targetStep || targetStep === currentStep) return;
+        successBanner.hidden = true;
+        if (targetStep < currentStep) {
+          errorBanner.hidden = true;
+          setActiveStep(targetStep, { scrollTop: true });
+          return;
+        }
+        for (let s = currentStep; s < targetStep; s++) {
+          clearStepErrors(s);
+          const stepErrors = validateStep(s);
+          if (showValidationErrors(stepErrors, "continuing")) return;
+        }
+        setActiveStep(targetStep, { scrollTop: true });
+      });
+    });
+
+    form.querySelectorAll<HTMLElement>("[data-clear-sig]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-clear-sig");
+        const pad = sigPads.find((p) => p.id === targetId);
+        if (pad) pad.clearPad();
+      });
+    });
+
+    function applyPlanPrefill(planData: Record<string, string>) {
+      activePlanContext = planData;
+      const schemeTitle = planData.schemeTitle || "Gold Saving Chit Scheme";
+      const planName = planData.planName || "";
+      const chitValue = planData.chitValue || "";
+      const monthly = planData.monthly || "";
+      const duration = planData.duration || "";
+      const planId = planData.planId || "";
+
+      if (selectedPlanIdInput) selectedPlanIdInput.value = planId;
+
+      if (planTitleEl) {
+        planTitleEl.textContent = planName ? `${schemeTitle} — ${planName}` : schemeTitle;
+      }
+
+      if (planChipsEl) {
+        planChipsEl.replaceChildren();
+        const formatInr = (val: string) => {
+          const num = Number(val);
+          if (!val || isNaN(num)) return "";
+          return new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0,
+          }).format(num);
+        };
+        const chipValues = [
+          chitValue ? `Chit Value: ${formatInr(chitValue)}` : "",
+          monthly ? `Monthly: ${formatInr(monthly)}` : "",
+          duration ? `${duration} Months` : "",
+        ].filter(Boolean);
+
+        chipValues.forEach((label) => {
+          const span = document.createElement("span");
+          span.className = "enroll-chip";
+          span.textContent = label;
+          planChipsEl.appendChild(span);
+        });
+      }
+
+      const setFieldVal = (name: string, val: string) => {
+        const ctrl = getControl(name);
+        if (ctrl && "value" in ctrl) {
+          ctrl.value = val;
+        }
+      };
+
+      if (chitValue) {
+        setFieldVal("chitValue", chitValue);
+        setFieldVal("declGroupRs", chitValue);
+      }
+      if (monthly) {
+        setFieldVal("monthlySubAmt", monthly);
+        setFieldVal("declAdvRs", monthly);
+      }
+      if (planName) {
+        setFieldVal("groupName", `${schemeTitle} - ${planName}`);
+      }
+
+      const monthlyRadio = form?.querySelector<HTMLInputElement>('input[name="payFreq"][value="Monthly"]');
+      if (monthlyRadio && !form?.querySelector('input[name="payFreq"]:checked')) {
+        monthlyRadio.checked = true;
+      }
+
+      saveDraft();
+    }
+
+    clearBtn.addEventListener("click", () => {
+      form.reset();
+      syncDateEmptyAttrs();
+      syncDateBounds();
+      const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
+      if (nomGuard) nomGuard.placeholder = "Enter Father or Husband's Name";
+      sigPads.forEach((p) => p.clearPad());
+      clearAllErrors();
+      successBanner.hidden = true;
+      setActiveStep(1, { persist: false });
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Ignore storage restrictions
+      }
+      if (activePlanContext) {
+        applyPlanPrefill(activePlanContext);
+      }
+    });
+
+    printBtn.addEventListener("click", () => {
+      syncAllSigPads();
+      window.print();
+    });
+
+    function showFormView() {
+      if (successView) successView.hidden = true;
+      if (formWrapper) formWrapper.hidden = false;
+    }
+
+    function showSuccessView(subName: string, contactNo: string, grpName: string) {
+      const schemeTitle = activePlanContext?.schemeTitle || "Gold Saving Chit Scheme";
+      const planName = activePlanContext?.planName || "";
+      const planDisplay = planName ? `${schemeTitle} — ${planName}` : grpName || schemeTitle;
+      const chitValue = activePlanContext?.chitValue || "";
+      const monthly = activePlanContext?.monthly || "";
+
+      const formatInr = (v: string) => {
+        const n = Number(v);
+        if (!v || isNaN(n)) return "";
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(n);
+      };
+
+      const chitFmt = formatInr(chitValue);
+      const monthlyFmt = formatInr(monthly);
+
+      if (successSummaryEl) {
+        successSummaryEl.replaceChildren();
+        const appendText = (txt: string) => successSummaryEl.appendChild(document.createTextNode(txt));
+        const appendStrong = (txt: string) => {
+          const strong = document.createElement("strong");
+          strong.textContent = txt;
+          successSummaryEl.appendChild(strong);
+        };
+
+        appendText("Thank you");
+        if (subName) {
+          appendText(", ");
+          appendStrong(subName);
+        }
+        appendText("! Your enrollment request for ");
+        appendStrong(chitFmt ? `${planDisplay} (${chitFmt})` : planDisplay);
+        if (contactNo) {
+          appendText(" with mobile number ");
+          appendStrong(contactNo);
+        }
+        appendText(" has been recorded.");
+      }
+
+      if (whatsappBtn) {
+        const lines = [
+          "Hello Suvarna Bhagya, I have submitted a Gold Saving Chit Enrollment application.",
+          `Plan: ${planDisplay}`,
+          chitFmt ? `Chit Value: ${chitFmt}` : "",
+          monthlyFmt ? `Monthly Installment: ${monthlyFmt}` : "",
+          subName ? `Subscriber Name: ${subName}` : "",
+          contactNo ? `Mobile Number: ${contactNo}` : "",
+        ].filter(Boolean);
+        whatsappBtn.href = `https://wa.me/919483900777?text=${encodeURIComponent(lines.join("\n"))}`;
+      }
+
+      if (formWrapper) formWrapper.hidden = true;
+      if (successView) successView.hidden = false;
+      if (modalBody) modalBody.scrollTop = 0;
+      requestAnimationFrame(() => doneBtn?.focus?.({ preventScroll: true }));
+    }
+
+    function resetApplicationState() {
+      form?.reset();
+      syncDateEmptyAttrs();
+      syncDateBounds();
+      const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
+      if (nomGuard) nomGuard.placeholder = "Enter Father or Husband's Name";
+      sigPads.forEach((p) => p.clearPad());
+      clearAllErrors();
+      successBanner.hidden = true;
+      setActiveStep(1, { persist: false });
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearAllErrors();
+      successBanner.hidden = true;
+
+      const errors = validateForm();
+      if (showValidationErrors(errors, "submitting")) return;
+
+      const subCtrl = getControl("subscriberName");
+      const contactCtrl = getControl("contactNo");
+      const grpCtrl = getControl("groupName");
+      const subName = (subCtrl && "value" in subCtrl ? subCtrl.value : "").trim();
+      const contactNo = (contactCtrl && "value" in contactCtrl ? contactCtrl.value : "").trim();
+      const grpName = (grpCtrl && "value" in grpCtrl ? grpCtrl.value : "").trim();
+
+      showSuccessView(subName, contactNo, grpName);
+    });
+
+    successPrintBtn?.addEventListener("click", () => {
+      syncAllSigPads();
+      window.print();
+    });
+
+    doneBtn?.addEventListener("click", () => {
+      resetApplicationState();
+      showFormView();
+      closeEnrollModal();
+    });
+
+    editAgainBtn?.addEventListener("click", () => {
+      showFormView();
+      if (modalBody) modalBody.scrollTop = 0;
+    });
+
+    (function restoreDraft() {
+      let restoredStep = 1;
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const payload = JSON.parse(raw);
+          if (payload && Number.isInteger(payload.step)) {
+            restoredStep = Math.min(TOTAL_STEPS, Math.max(1, payload.step));
+          }
+          const checkCounts: Record<string, number> = {};
+          Array.from(form.elements).forEach((el) => {
+            const ctrl = el as HTMLInputElement | HTMLTextAreaElement;
+            if (!ctrl.name || ctrl.type === "button" || ctrl.type === "submit" || ctrl.type === "file") return;
+            if (ctrl.type === "checkbox" || ctrl.type === "radio") {
+              const i = checkCounts[ctrl.name] || 0;
+              checkCounts[ctrl.name] = i + 1;
+              const key = `${ctrl.name}#${i}`;
+              if (payload.checks && key in payload.checks) {
+                (ctrl as HTMLInputElement).checked = Boolean(payload.checks[key]);
+              }
+            } else if (payload.fields && ctrl.name in payload.fields) {
+              ctrl.value = payload.fields[ctrl.name];
+            }
+          });
+          const checkedGuard = form.querySelector<HTMLInputElement>('input[name="nomineeGuardianType"]:checked');
+          if (checkedGuard) {
+            const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
+            if (nomGuard) nomGuard.placeholder = `Enter ${checkedGuard.value}'s Name`;
+          }
+        }
+      } catch {
+        // Ignore storage / JSON parse errors
+      }
+      syncDateEmptyAttrs();
+      syncDateBounds();
+      syncAllCheckedPairs();
+      setActiveStep(restoredStep, { persist: false });
+    })();
+
+    function openEnrollModal(planData: Record<string, string>, trigger?: HTMLElement | null) {
+      lastFocusedTrigger = trigger || (document.activeElement as HTMLElement | null);
+      showFormView();
+      applyPlanPrefill(planData);
+      clearAllErrors();
+      successBanner.hidden = true;
+      setActiveStep(1, { persist: false });
+
+      overlay?.classList.add("is-open");
+      overlay?.setAttribute("aria-hidden", "false");
+      document.body.classList.add("enroll-modal-open");
+      document.body.style.overflow = "hidden";
+
+      if (modalBody) modalBody.scrollTop = 0;
+
+      requestAnimationFrame(() => {
+        syncAllSigPads();
+        const firstField = document.getElementById("subscriberName") as HTMLInputElement | null;
+        (firstField || closeBtn)?.focus?.({ preventScroll: true });
+      });
+    }
+
+    function closeEnrollModal() {
+      if (!overlay?.classList.contains("is-open")) return;
+      overlay?.classList.remove("is-open");
+      overlay?.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("enroll-modal-open");
+      document.body.style.overflow = "";
+      lastFocusedTrigger?.focus?.();
+    }
+
+    closeBtn?.addEventListener("click", closeEnrollModal);
+
+    overlay.querySelectorAll("[data-enroll-close]").forEach((el) => {
+      el.addEventListener("click", closeEnrollModal);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("is-open")) {
+        closeEnrollModal();
+      }
+    });
+
+    window.addEventListener("suvarna:open-enroll-modal", ((e: CustomEvent) => {
+      const detail = e.detail || {};
+      openEnrollModal(detail.planData || {}, detail.trigger || null);
+    }) as EventListener);
+  })();
+</script>
+
+<style>
+  /* =========================================================
+     MODAL SHELL (MOBILE-FIRST RESPONSIVE)
+     ========================================================= */
+  .enroll-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+  }
+
+  .enroll-modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .enroll-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 6, 13, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .enroll-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(34, 4, 15, 0.45);
+    transform: translateY(16px);
+    transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .enroll-modal-overlay.is-open .enroll-modal-dialog {
+    transform: translateY(0);
+  }
+
+  .enroll-modal-topbar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #5c0c24 0%, #780d2e 65%, #9b144c 100%);
+    color: #ffffff;
+    border-bottom: 2px solid #d5ad32;
+    flex-shrink: 0;
+  }
+
+  .enroll-modal-plan-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .enroll-modal-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #f3d77a;
+    margin-bottom: 3px;
+  }
+
+  .enroll-modal-title {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 16px;
+    line-height: 1.25;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .enroll-modal-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 7px;
+  }
+
+  .enroll-modal-chips :global(.enroll-chip) {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(243, 215, 122, 0.45);
+    color: #fff8e6;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .enroll-modal-close {
+    appearance: none;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+
+  .enroll-modal-close:hover {
+    background: #d5ad32;
+    color: #4d0a1f;
+    border-color: #d5ad32;
+    transform: rotate(90deg);
+  }
+
+  .enroll-modal-close:focus-visible {
+    outline: 2px solid #f3d77a;
+    outline-offset: 2px;
+  }
+
+  .enroll-modal-close svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+  }
+
+  .enroll-modal-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    background: #f8f5f6;
+  }
+
+  .chit-form-wrapper[hidden],
+  .enroll-success-view[hidden] {
+    display: none;
+  }
+
+  /* =========================================================
+     ENROLLMENT SUCCESS VIEW
+     ========================================================= */
+  .enroll-success-view {
+    padding: 16px 12px 24px;
+  }
+
+  .enroll-success-card {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #ead8df;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(77, 10, 31, 0.12);
+  }
+
+  .enroll-success-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #5c0c24 0%, #780d2e 65%, #9b144c 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .enroll-success-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(243, 215, 122, 0.5);
+    color: #f8e49c;
+  }
+
+  .enroll-success-content {
+    padding: 30px 18px 26px;
+    text-align: center;
+  }
+
+  .enroll-success-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+    animation: enrollPopIn 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+
+  .enroll-success-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @keyframes enrollPopIn {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .enroll-success-heading {
+    margin: 0 0 4px;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: #166534;
+  }
+
+  .enroll-success-sub {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #780d2e;
+    letter-spacing: 0.2px;
+  }
+
+  .enroll-success-summary {
+    max-width: 520px;
+    margin: 0 auto 22px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4a353d;
+  }
+
+  .enroll-success-summary :global(strong) {
+    color: #230f16;
+    font-weight: 700;
+  }
+
+  .enroll-success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .success-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .success-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .success-btn.whatsapp {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .success-btn.whatsapp:hover {
+    background: #15803d;
+    transform: translateY(-1px);
+  }
+
+  .success-btn.outline {
+    background: #ffffff;
+    color: #780d2e;
+    border-color: rgba(120, 13, 46, 0.35);
+  }
+
+  .success-btn.outline:hover {
+    background: #fdf2f6;
+    border-color: #780d2e;
+  }
+
+  .success-btn.done {
+    background: linear-gradient(135deg, #75122f 0%, #b31564 100%);
+    color: #ffffff;
+  }
+
+  .success-btn.done:hover {
+    background: linear-gradient(135deg, #5c0d24 0%, #941152 100%);
+    transform: translateY(-1px);
+  }
+
+  .success-edit-link {
+    appearance: none;
+    background: none;
+    border: none;
+    margin-top: 16px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #780d2e;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .success-edit-link:hover {
+    color: #b31564;
+  }
+
+  .enroll-success-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 14px 16px;
+    background: #5c0c24;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.45;
+    border-top: 2px solid #d5ad32;
+  }
+
+  .enroll-success-footer strong {
+    color: #f3d77a;
+    font-size: 11.5px;
+    letter-spacing: 0.3px;
+  }
+
+  @media screen and (min-width: 640px) {
+    .enroll-success-view {
+      padding: 28px 24px 32px;
+    }
+
+    .enroll-success-content {
+      padding: 38px 28px 32px;
+    }
+
+    .enroll-success-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: none;
+    }
+
+    .success-btn {
+      width: auto;
+      min-width: 130px;
+    }
+  }
+
+  @media screen and (min-width: 640px) {
+    .enroll-modal-overlay {
+      padding: 16px;
+    }
+
+    .enroll-modal-dialog {
+      width: min(920px, 100%);
+      height: auto;
+      max-height: calc(100dvh - 32px);
+      border-radius: 14px;
+    }
+
+    .enroll-modal-topbar {
+      padding: 14px 20px;
+      align-items: center;
+    }
+
+    .enroll-modal-title {
+      font-size: 19px;
+    }
+  }
+
+  /* =========================================================
+     APPLICATION FORM STYLES (SCOPED TO .chit-form-wrapper)
+     ========================================================= */
+  .chit-form-wrapper {
+    --frame-1: #4d0a1f;
+    --frame-2: #75122f;
+    --frame-3: #b31564;
+    --frame-4: #8e1446;
+    --sheet-bg: #ffffff;
+    --cell-bg: #ffffff;
+    --accent: #75122f;
+    --accent-bright: #b31564;
+    --accent-dark: #540b20;
+    --border-color: #52071d;
+    --text-main: #230f16;
+    --text-brand: #75122f;
+    --error-text: #b91c1c;
+    --error-bg: #fef2f2;
+    --error-border: #dc2626;
+
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 6px 24px;
+    font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+    background: #ffffff;
+    color: var(--text-main);
+    overflow-x: hidden;
+    line-height: 1.35;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .chit-form-wrapper,
+  .chit-form-wrapper *,
+  .chit-form-wrapper *::before,
+  .chit-form-wrapper *::after {
+    box-sizing: border-box;
+  }
+
+  .page-frame {
+    width: 100%;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 6px;
+    border-radius: 4px;
+    background-color: var(--frame-2);
+    background-image:
+      radial-gradient(rgba(255, 226, 238, 0.22) 1.15px, transparent 1.15px),
+      linear-gradient(
+        118deg,
+        var(--frame-1) 0%,
+        var(--frame-2) 18%,
+        var(--frame-3) 36%,
+        var(--frame-4) 54%,
+        var(--frame-3) 74%,
+        var(--frame-2) 88%,
+        var(--frame-1) 100%
+      );
+    background-size: 14px 14px, 100% 100%;
+    box-shadow: 0 10px 30px rgba(77, 10, 31, 0.22);
+    position: relative;
+  }
+
+  .sheet {
+    width: 100%;
+    background: var(--sheet-bg);
+    border: 1.3px solid var(--accent-dark);
+    padding: 10px 8px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  /* Header */
+  .form-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo-box {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-logo-box img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-titles {
+    line-height: 1.05;
+  }
+
+  .brand-regional {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #c48b12;
+    margin-bottom: 2px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+    font-weight: 800;
+    color: #c48b12;
+    letter-spacing: -0.3px;
+  }
+
+  .company-right {
+    width: 100%;
+    text-align: left;
+    border-top: 1px solid rgba(117, 18, 47, 0.3);
+    padding-top: 8px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #361923;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .company-right .company-legal {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-brand);
+    text-transform: uppercase;
+    letter-spacing: 0.15px;
+  }
+
+  /* Main Title Banner */
+  .main-banner {
+    background-color: var(--accent);
+    background-image:
+      radial-gradient(rgba(248, 236, 192, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, #590c22 0%, #75122f 35%, #b31564 78%, #75122f 100%);
+    background-size: 16px 16px, 100% 100%;
+    color: #ffffff;
+    border: 1.1px solid var(--accent-dark);
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    padding: 8px 10px;
+    margin: 4px 0 12px;
+    text-transform: uppercase;
+  }
+
+  /* Section Tab Header */
+  .section-block {
+    margin-bottom: 14px;
+  }
+
+  .section-tab {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #75122f 0%, #9b144c 100%);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    padding: 7px 10px;
+    border: 1.1px solid var(--accent-dark);
+    border-left: 4px solid var(--accent-bright);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .opt-tag {
+    font-size: 0.88em;
+    font-weight: 600;
+    opacity: 0.92;
+    text-transform: none;
+    margin-left: 4px;
+  }
+
+  /* Multi-Step Progress Stepper */
+  .form-stepper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #d9c4cc;
+    border-radius: 6px;
+    padding: 9px 6px;
+    margin: 0 0 12px;
+  }
+
+  .step-item {
+    appearance: none;
+    background: transparent;
+    border: none;
+    padding: 2px;
+    margin: 0;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .step-item:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e8dde1;
+    color: #6e5660;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .step-title {
+    font-size: 9.5px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #7c6770;
+    word-break: break-word;
+  }
+
+  .step-line {
+    flex: 0 0 12px;
+    height: 2px;
+    background: #e5d8dd;
+    margin-top: 12px;
+    border-radius: 1px;
+    transition: background 0.15s ease;
+  }
+
+  .step-item.is-completed .step-num {
+    background: #13854e;
+    color: #ffffff;
+  }
+
+  .step-item.is-completed .step-title {
+    color: #13854e;
+  }
+
+  .step-line.is-completed {
+    background: #13854e;
+  }
+
+  .step-item.is-active .step-num {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(179, 21, 100, 0.18);
+  }
+
+  .step-item.is-active .step-title {
+    color: var(--accent);
+  }
+
+  .form-step[hidden] {
+    display: none;
+  }
+
+  /* Form Rows & Cells */
+  .form-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row-box {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: var(--cell-bg);
+    border: 1.1px solid var(--border-color);
+    border-radius: 3.5px;
+    overflow: hidden;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .row-box:focus-within {
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 1.5px rgba(179, 21, 100, 0.18);
+  }
+
+  .cell {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 10px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .cell + .cell {
+    border-top: 1px dashed rgba(117, 18, 47, 0.32);
+  }
+
+  .cell.has-left-border {
+    border-top: 1.1px solid var(--border-color);
+  }
+
+  .cell.subhead-cell {
+    padding: 6px 10px;
+    background: rgba(179, 21, 100, 0.08);
+  }
+
+  .cell.paired-label-cell {
+    padding: 10px 10px 2px;
+  }
+
+  .cell.paired-input-cell {
+    border-top: none;
+    padding-top: 2px;
+  }
+
+  .lbl {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2b121b;
+    white-space: normal;
+    flex-shrink: 0;
+  }
+
+  .req-mark {
+    color: var(--accent-bright);
+    font-weight: 800;
+    margin-left: 2px;
+  }
+
+  .check-item input[type="checkbox"]:focus-visible,
+  .radio-item input[type="radio"]:focus-visible,
+  .action-btn:focus-visible,
+  .sig-clear-btn:focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 2px;
+  }
+
+  .field-input,
+  .field-textarea {
+    width: 100%;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f0e14;
+    background: #ffffff;
+    border: 1px solid rgba(117, 18, 47, 0.28);
+    border-radius: 4px;
+    padding: 8px 10px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field-input {
+    min-height: 42px;
+  }
+
+  .field-textarea {
+    min-height: 76px;
+    resize: vertical;
+    line-height: 1.35;
+  }
+
+  .field-input:focus,
+  .field-textarea:focus {
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 2px rgba(179, 21, 100, 0.16);
+  }
+
+  .field-input::placeholder,
+  .field-textarea::placeholder,
+  .inline-fill::placeholder,
+  .digit-input::placeholder {
+    color: #9e848d;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  #panNo::placeholder {
+    text-transform: none;
+  }
+
+  .field-input.is-invalid,
+  .field-textarea.is-invalid,
+  .inline-fill.is-invalid {
+    border-color: var(--error-border);
+    background: var(--error-bg);
+  }
+
+  .field-error {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--error-text);
+    line-height: 1.35;
+  }
+
+  .field-error[hidden],
+  .form-feedback[hidden] {
+    display: none;
+  }
+
+  .date-range-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .date-range-sep {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--border-color);
+    text-align: center;
+  }
+
+  /* Custom Square Checkboxes */
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b121b;
+    cursor: pointer;
+    user-select: none;
+    min-height: 32px;
+  }
+
+  .check-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1.1px solid var(--border-color);
+    background: #fff9fb;
+    border-radius: 1.5px;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .check-item input[type="checkbox"]:checked::after {
+    content: "✓";
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-bright);
+    line-height: 1;
+  }
+
+  .check-item.same-contact-check {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .cell-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 8px;
+    min-height: 32px;
+  }
+
+  /* Father / Husband Radio Choice */
+  .guardian-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    flex-shrink: 0;
+  }
+
+  .guardian-sep {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #7d364d;
+  }
+
+  .radio-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2b121b;
+    cursor: pointer;
+    user-select: none;
+    min-height: 30px;
+  }
+
+  .radio-item input[type="radio"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 1.2px solid var(--border-color);
+    background: #fff9fb;
+    border-radius: 50%;
+    margin: 0;
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .radio-item input[type="radio"]:checked {
+    border-color: var(--accent-bright);
+  }
+
+  .radio-item input[type="radio"]:checked::after {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-bright);
+  }
+
+  /* Digit boxes for Periods */
+  .digit-boxes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
+    padding-top: 2px;
+  }
+
+  .digit-group {
+    display: inline-flex;
+  }
+
+  .digit-group + .digit-group {
+    margin-left: 8px;
+  }
+
+  .digit-input {
+    width: 24px;
+    height: 32px;
+    border: 1.1px solid var(--border-color);
+    background: #fff9fb;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0;
+    outline: none;
+    color: #1f0e14;
+  }
+
+  .digit-input + .digit-input {
+    border-left: none;
+  }
+
+  .digit-input:focus {
+    background: #fcebf2;
+  }
+
+  /* Mode of payment options */
+  .mode-pay-label {
+    margin-top: 4px;
+    padding-top: 10px;
+    border-top: 1.1px solid var(--border-color);
+  }
+
+  .mode-pay-options {
+    gap: 10px;
+  }
+
+  .pay-freq {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  /* Questions below Section 3 */
+  .questions-block {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed rgba(117, 18, 47, 0.25);
+  }
+
+  .q-text {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .q-checks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    width: 100%;
+    justify-content: flex-start;
+    flex-shrink: 0;
+  }
+
+  /* Declaration */
+  .declaration {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    font-weight: 600;
+    color: #2b121b;
+    text-align: left;
+  }
+
+  .inline-fill {
+    display: block;
+    width: 100%;
+    margin: 6px 0 8px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1f0e14;
+    background: #ffffff;
+    border: 1px solid rgba(117, 18, 47, 0.28);
+    border-radius: 4px;
+    outline: none;
+    text-align: left;
+  }
+
+  .inline-fill:focus {
+    border-color: var(--accent-bright);
+    background: #fff7fa;
+  }
+
+  /* Signatures */
+  .signatures {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    padding: 0 4px 2px;
+  }
+
+  .sig-box {
+    width: 100%;
+  }
+
+  .sig-pad-wrap {
+    position: relative;
+    width: 100%;
+    height: 76px;
+    background: #ffffff;
+    border: 1.1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+
+  .sig-pad-wrap::before {
+    content: "Sign here";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #bfa3ad;
+    pointer-events: none;
+  }
+
+  .sig-pad-wrap.has-signature::before {
+    display: none;
+  }
+
+  .sig-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  .sig-clear-btn {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    border: 1px solid rgba(117, 18, 47, 0.28);
+    background: rgba(255, 250, 252, 0.92);
+    color: #75122f;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+
+  .sig-clear-btn:hover {
+    background: #fae8ef;
+  }
+
+  .sig-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2b121b;
+  }
+
+  .sig-date {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .sig-date input {
+    width: 100%;
+    font-family: inherit;
+    font-size: 16px;
+    padding: 8px 10px;
+    background: #ffffff;
+    border: 1px solid rgba(117, 18, 47, 0.28);
+    border-radius: 4px;
+    outline: none;
+    color: #1f0e14;
+  }
+
+  /* Form Feedback Banners & Touch-Friendly Action Buttons */
+  .form-feedback {
+    width: 100%;
+    max-width: 210mm;
+    margin: 12px auto 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .form-feedback.error {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+  }
+
+  .form-feedback.success {
+    background: #ecfdf5;
+    border: 1px solid #16a34a;
+    color: #166534;
+  }
+
+  .form-actions {
+    width: 100%;
+    max-width: 210mm;
+    margin: 14px auto 0;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 10px;
+  }
+
+  .actions-left,
+  .actions-right {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .action-btn {
+    appearance: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 18px;
+    border-radius: 6px;
+    border: 1px solid #8c2345;
+    background: #4b0a1f;
+    color: #fff8fa;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .action-btn[hidden] {
+    display: none;
+  }
+
+  .action-btn:hover {
+    background: #610f2a;
+  }
+
+  .action-btn.ghost {
+    background: #ffffff;
+    color: var(--accent);
+    border-color: rgba(117, 18, 47, 0.45);
+  }
+
+  .action-btn.ghost:hover {
+    background: #fdf2f6;
+    border-color: var(--accent);
+  }
+
+  .action-btn.primary {
+    background: linear-gradient(135deg, #75122f 0%, #b31564 100%);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .action-btn.primary:hover {
+    background: linear-gradient(135deg, #5c0d24 0%, #941152 100%);
+    border-color: var(--accent-dark);
+  }
+
+  /* =========================================================
+     375px, 390px, 430px+ PHONES
+     ========================================================= */
+  @media screen and (min-width: 375px) {
+    .chit-form-wrapper {
+      padding: 10px 8px 26px;
+    }
+
+    .page-frame {
+      padding: 8px;
+    }
+
+    .sheet {
+      padding: 12px 10px 18px;
+    }
+
+    .brand-name {
+      font-size: 20.5px;
+    }
+
+    .main-banner {
+      font-size: 14.5px;
+    }
+
+    .section-tab {
+      font-size: 12.5px;
+    }
+
+    .step-title {
+      font-size: 10px;
+    }
+
+    .step-line {
+      flex: 0 0 16px;
+    }
+
+    .digit-input {
+      width: 28px;
+      height: 34px;
+    }
+  }
+
+  /* =========================================================
+     640px - 900px TABLETS (including 768px)
+     ========================================================= */
+  @media screen and (min-width: 640px) {
+    .chit-form-wrapper {
+      padding: 16px 14px 28px;
+    }
+
+    .page-frame {
+      padding: 10px;
+    }
+
+    .sheet {
+      padding: 16px 16px 20px;
+    }
+
+    .form-header {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-stepper {
+      align-items: center;
+      padding: 10px 16px;
+      gap: 10px;
+    }
+
+    .step-item {
+      flex-direction: row;
+      flex: 0 0 auto;
+      text-align: left;
+      gap: 7px;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      font-size: 11.5px;
+    }
+
+    .step-title {
+      font-size: 11px;
+    }
+
+    .step-line {
+      flex: 1;
+      min-width: 14px;
+      margin-top: 0;
+    }
+
+    .cell {
+      padding: 10px 12px;
+    }
+
+    .signatures {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+    }
+
+    .sig-box {
+      flex: 1;
+      max-width: 260px;
+    }
+
+    .form-actions {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .actions-left,
+    .actions-right {
+      flex-direction: row;
+      flex-wrap: wrap;
+      width: auto;
+      gap: 10px;
+    }
+
+    .action-btn {
+      width: auto;
+      min-width: 120px;
+      padding: 11px 16px;
+      font-size: 14px;
+    }
+  }
+
+  /* =========================================================
+     901px+ DESKTOP — ORIGINAL A4 PAPER UI
+     ========================================================= */
+  @media screen and (min-width: 901px) {
+    .chit-form-wrapper {
+      padding: 18px 16px 28px;
+    }
+
+    .page-frame {
+      min-height: auto;
+      padding: 7mm;
+      border-radius: 0;
+      box-shadow: 0 12px 36px rgba(77, 10, 31, 0.24);
+    }
+
+    .sheet {
+      min-height: auto;
+      justify-content: flex-start;
+      padding: 4.5mm 6mm 5.5mm;
+    }
+
+    .form-stepper {
+      padding: 8px 14px;
+      margin: 0 0 8px;
+      gap: 10px;
+    }
+
+    .step-title {
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .form-header {
+      flex-wrap: nowrap;
+      gap: 8px;
+      padding-bottom: 5px;
+    }
+
+    .company-right {
+      width: auto;
+      flex: 1;
+      text-align: right;
+      border-top: none;
+      padding-top: 0;
+      font-size: 9.2px;
+      line-height: 1.32;
+    }
+
+    .company-right .company-legal {
+      font-size: 10.2px;
+    }
+
+    .main-banner {
+      font-size: 15.5px;
+      padding: 4.5px 10px;
+      margin: 2px 0 7px;
+    }
+
+    .section-block {
+      margin-bottom: 6.5px;
+    }
+
+    .section-tab {
+      display: inline-block;
+      width: auto;
+      min-width: 39%;
+      font-size: 11px;
+      padding: 3.5px 10px;
+      margin-bottom: 4px;
+    }
+
+    .form-rows {
+      gap: 4px;
+    }
+
+    .row-box {
+      flex-direction: row;
+      min-height: 24.5px;
+    }
+
+    .cell {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      width: var(--cell-w, auto);
+      padding: 2.5px 7px;
+      gap: 6px;
+    }
+
+    .cell + .cell {
+      border-top: none;
+    }
+
+    .cell.has-left-border {
+      border-top: none;
+      border-left: 1.1px solid var(--border-color);
+    }
+
+    .cell.cell-col {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 2px;
+      padding: 3.5px 7px;
+    }
+
+    .cell:not(.cell-col) > .field-input {
+      flex: 1 1 55px;
+      width: auto;
+      min-width: 0;
+    }
+
+    .cell:not(.cell-col) > .field-error {
+      flex: 0 0 100%;
+      margin-top: 1px;
+    }
+
+    .cell.cell-col > .field-error {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .cell.cell-col .lbl.lbl-center {
+      text-align: center;
+    }
+
+    .cell.cell-end {
+      justify-content: flex-end;
+    }
+
+    .cell.cell-between {
+      justify-content: space-between;
+    }
+
+    .cell.subhead-cell {
+      padding: 2.5px 7px;
+      background: transparent;
+    }
+
+    .cell.paired-label-cell,
+    .cell.paired-input-cell {
+      padding: 2.5px 7px;
+    }
+
+    .lbl {
+      font-size: 10.3px;
+      white-space: nowrap;
+    }
+
+    .field-input,
+    .field-textarea {
+      font-size: 10.5px;
+      padding: 1px 2px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      min-height: 0;
+    }
+
+    .field-input:focus,
+    .field-textarea:focus {
+      background: rgba(179, 21, 100, 0.06);
+      border-radius: 2px;
+      box-shadow: none;
+    }
+
+    .cell-head {
+      min-height: 16px;
+      flex-shrink: 0;
+    }
+
+    .field-input.phone-box-input {
+      border-radius: 3.5px;
+      padding: 2.5px 7px;
+      min-height: 21px;
+      flex-shrink: 0;
+    }
+
+    .field-input.phone-box-input:not(.is-invalid) {
+      background: #ffffff;
+      border: 1px solid rgba(117, 18, 47, 0.25);
+    }
+
+    .field-input.phone-box-input.is-invalid {
+      border: 1px solid var(--error-border);
+    }
+
+    .field-input.phone-box-input:not(.is-invalid):focus {
+      background: #fff7fa;
+      border-color: var(--accent-bright);
+    }
+
+    .field-input.age-compact {
+      max-width: 70px;
+    }
+
+    .field-input.reg-fees-input {
+      max-width: 145px;
+    }
+
+    .field-textarea {
+      min-height: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      resize: none;
+      line-height: 1.25;
+    }
+
+    .field-error {
+      font-size: 9.5px;
+    }
+
+    .date-range-group {
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .date-range-group .field-input {
+      flex: 1;
+      min-width: 0;
+      max-width: 118px;
+      font-size: 9.5px;
+    }
+
+    #dob {
+      max-width: 114px;
+    }
+
+    .date-range-sep {
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    input[type="date"].field-input::-webkit-calendar-picker-indicator {
+      width: 12px;
+      height: 12px;
+      padding: 0;
+      margin-left: 2px;
+      cursor: pointer;
+    }
+
+    .mode-pay-label {
+      margin-left: auto;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .mode-pay-options {
+      gap: 4px;
+    }
+
+    .pay-freq {
+      flex-wrap: nowrap;
+      font-size: 10px;
+      gap: 5px;
+    }
+
+    .check-group {
+      display: inline-flex;
+      gap: 8px;
+      padding-top: 0;
+    }
+
+    .check-item {
+      font-size: 10.2px;
+      gap: 5px;
+      min-height: 0;
+      padding: 0;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 15.5px;
+      height: 15.5px;
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      font-size: 11px;
+    }
+
+    .guardian-choice {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .guardian-sep {
+      font-size: 10px;
+    }
+
+    .radio-item {
+      font-size: 10.3px;
+      gap: 3.5px;
+      min-height: 0;
+      white-space: nowrap;
+    }
+
+    .radio-item input[type="radio"] {
+      width: 12.5px;
+      height: 12.5px;
+    }
+
+    .radio-item input[type="radio"]:checked::after {
+      width: 6.5px;
+      height: 6.5px;
+    }
+
+    .digit-boxes {
+      padding-top: 0;
+    }
+
+    .digit-input {
+      width: 17px;
+      height: 17px;
+      font-size: 10.5px;
+    }
+
+    .questions-block {
+      margin-top: 6px;
+      gap: 5px;
+    }
+
+    .q-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.2px;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .q-checks {
+      display: grid;
+      grid-template-columns: 52px 48px 58px 66px;
+      align-items: center;
+      justify-items: end;
+      width: auto;
+      gap: 0;
+    }
+
+    .declaration {
+      margin-top: 8px;
+      font-size: 9.8px;
+      line-height: 1.52;
+      text-align: justify;
+    }
+
+    .inline-fill {
+      display: inline-block;
+      width: var(--fill-w, 140px);
+      margin: 0;
+      padding: 0 4px;
+      font-size: 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1.1px solid #4d0d22;
+      border-radius: 0;
+      text-align: center;
+    }
+
+    .inline-fill:focus {
+      background: rgba(179, 21, 100, 0.06);
+    }
+
+    .signatures {
+      margin-top: 12px;
+    }
+
+    .sig-box {
+      width: 215px;
+      max-width: none;
+      flex: none;
+    }
+
+    .sig-pad-wrap {
+      height: 44px;
+      border-radius: 3px;
+      margin-bottom: 4px;
+    }
+
+    .sig-clear-btn {
+      font-size: 9px;
+      padding: 1px 5px;
+      top: 2px;
+      right: 2px;
+    }
+
+    .sig-label {
+      font-size: 10.3px;
+    }
+
+    .sig-date {
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      font-size: 10.3px;
+    }
+
+    .sig-date input {
+      width: 116px;
+      font-size: 10px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted #6d1832;
+      border-radius: 0;
+    }
+  }
+
+  /* =========================================================
+     PRINT STYLES (EXACT A4 PORTRAIT)
+     ========================================================= */
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  @media print {
+    :global(body.enroll-modal-open > *:not(#enrollModalOverlay)) {
+      display: none !important;
+    }
+
+    .enroll-modal-overlay {
+      position: static;
+      display: block;
+      padding: 0;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .enroll-modal-backdrop,
+    .enroll-modal-topbar,
+    .enroll-success-view {
+      display: none !important;
+    }
+
+    .chit-form-wrapper[hidden] {
+      display: block !important;
+    }
+
+    .enroll-modal-dialog,
+    .enroll-modal-body {
+      position: static;
+      width: auto;
+      height: auto;
+      max-height: none;
+      overflow: visible;
+      box-shadow: none;
+      border-radius: 0;
+      background: none;
+      transform: none;
+    }
+
+    .chit-form-wrapper {
+      background: none;
+      padding: 0;
+      margin: 0;
+      min-height: auto;
+    }
+
+    .form-stepper,
+    .form-actions,
+    .form-feedback,
+    .field-error,
+    .sig-clear-btn,
+    .req-mark,
+    .sig-pad-wrap::before {
+      display: none !important;
+    }
+
+    .form-step {
+      display: block !important;
+    }
+
+    .form-step[data-step="3"] {
+      display: flex !important;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+    }
+
+    .row-box:focus-within {
+      border-color: var(--border-color);
+      box-shadow: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: transparent !important;
+    }
+
+    .page-frame {
+      box-shadow: none;
+      margin: 0;
+      width: 210mm;
+      max-width: 210mm;
+      height: 297mm;
+      min-height: 297mm;
+      padding: 7mm;
+      border-radius: 0;
+      overflow: hidden;
+    }
+
+    .sheet {
+      min-height: calc(297mm - 14mm);
+      height: calc(297mm - 14mm);
+      justify-content: flex-start;
+      padding: 4.5mm 6mm 5.5mm;
+    }
+
+    .form-header {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 5px;
+    }
+
+    .company-right {
+      width: auto;
+      flex: 1;
+      text-align: right;
+      border-top: none;
+      padding-top: 0;
+      font-size: 9.2px;
+      line-height: 1.32;
+    }
+
+    .main-banner {
+      font-size: 15.5px;
+      padding: 4.5px 10px;
+      margin: 2px 0 7px;
+    }
+
+    .section-block {
+      margin-bottom: 6.5px;
+    }
+
+    .section-tab {
+      display: inline-block;
+      width: auto;
+      min-width: 39%;
+      font-size: 11px;
+      padding: 3.5px 10px;
+      margin-bottom: 4px;
+    }
+
+    .form-rows {
+      gap: 4px;
+    }
+
+    .row-box {
+      flex-direction: row;
+      min-height: 24.5px;
+    }
+
+    .cell {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      width: var(--cell-w, auto);
+      padding: 2.5px 7px;
+      gap: 6px;
+    }
+
+    .cell + .cell {
+      border-top: none;
+    }
+
+    .cell.has-left-border {
+      border-top: none;
+      border-left: 1.1px solid var(--border-color);
+    }
+
+    .cell.cell-col {
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+      gap: 2px;
+      padding: 3.5px 7px;
+    }
+
+    .cell:not(.cell-col) > .field-input {
+      flex: 1 1 55px;
+      width: auto;
+      min-width: 0;
+    }
+
+    .cell:not(.cell-col) > .field-error {
+      flex: 0 0 100%;
+      margin-top: 1px;
+    }
+
+    .cell.cell-col > .field-error {
+      flex: 0 0 auto;
+      width: 100%;
+      margin-top: 2px;
+    }
+
+    .cell.cell-col .lbl.lbl-center {
+      text-align: center;
+    }
+
+    .cell.cell-end {
+      justify-content: flex-end;
+    }
+
+    .cell.cell-between {
+      justify-content: space-between;
+    }
+
+    .cell.subhead-cell {
+      padding: 2.5px 7px;
+      background: transparent;
+    }
+
+    .cell.paired-label-cell,
+    .cell.paired-input-cell {
+      padding: 2.5px 7px;
+    }
+
+    .lbl {
+      font-size: 10.3px;
+      white-space: nowrap;
+    }
+
+    .field-input,
+    .field-textarea {
+      font-size: 10.5px;
+      padding: 1px 2px;
+      background: transparent;
+      border: none;
+      min-height: 0;
+    }
+
+    .cell-head {
+      min-height: 16px;
+      flex-shrink: 0;
+    }
+
+    .field-input.phone-box-input {
+      background: #ffffff;
+      border: 1px solid rgba(117, 18, 47, 0.25);
+      border-radius: 3.5px;
+      padding: 2.5px 7px;
+      min-height: 21px;
+      flex-shrink: 0;
+    }
+
+    .field-input.age-compact {
+      max-width: 70px;
+    }
+
+    .field-input.reg-fees-input {
+      max-width: 145px;
+    }
+
+    .field-textarea {
+      min-height: 36px;
+      height: 36px;
+      resize: none;
+    }
+
+    .mode-pay-label {
+      margin-left: auto;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .pay-freq {
+      flex-wrap: nowrap;
+      font-size: 10px;
+      gap: 5px;
+    }
+
+    .digit-input {
+      width: 17px;
+      height: 17px;
+      font-size: 10.5px;
+    }
+
+    .check-group {
+      display: inline-flex;
+      gap: 8px;
+      padding-top: 0;
+    }
+
+    .check-item {
+      font-size: 10.2px;
+      gap: 5px;
+      min-height: 0;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 15.5px;
+      height: 15.5px;
+    }
+
+    .guardian-choice {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .guardian-sep {
+      font-size: 10px;
+    }
+
+    .radio-item {
+      font-size: 10.3px;
+      gap: 3.5px;
+      min-height: 0;
+      white-space: nowrap;
+    }
+
+    .radio-item input[type="radio"] {
+      width: 12.5px;
+      height: 12.5px;
+    }
+
+    .radio-item input[type="radio"]:checked::after {
+      width: 6.5px;
+      height: 6.5px;
+    }
+
+    .q-row {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.2px;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .q-checks {
+      display: grid;
+      grid-template-columns: 52px 48px 58px 66px;
+      align-items: center;
+      justify-items: end;
+      width: auto;
+      gap: 0;
+    }
+
+    .declaration {
+      margin-top: 8px;
+      font-size: 9.8px;
+      line-height: 1.52;
+      text-align: justify;
+    }
+
+    .inline-fill {
+      display: inline-block;
+      width: var(--fill-w, 140px);
+      margin: 0;
+      padding: 0 4px;
+      font-size: 10px;
+      background: transparent;
+      border: none;
+      border-bottom: 1.1px solid #4d0d22;
+      border-radius: 0;
+      text-align: center;
+    }
+
+    .signatures {
+      margin-top: 12px;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .sig-box {
+      width: 215px;
+      flex: none;
+    }
+
+    .sig-pad-wrap {
+      height: 44px;
+      border-radius: 3px;
+      margin-bottom: 4px;
+    }
+
+    .sig-label {
+      font-size: 10.3px;
+    }
+
+    .sig-date {
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      margin-top: 5px;
+      font-size: 10.3px;
+    }
+
+    .sig-date input {
+      width: 116px;
+      font-size: 10px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px dotted #6d1832;
+      border-radius: 0;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      display: none !important;
+      -webkit-appearance: none;
+    }
+
+    input[type="date"][data-empty="true"]::-webkit-datetime-edit {
+      color: transparent;
+    }
+
+    .date-range-group {
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .date-range-group .field-input {
+      flex: 1;
+      min-width: 0;
+      max-width: 118px;
+      font-size: 9.5px;
+    }
+
+    #dob {
+      max-width: 114px;
+    }
+  }
+</style>
