@@ -1386,10 +1386,15 @@
         wrap?.classList.remove("has-signature");
       };
 
+      const getDataUrl = () => {
+        if (!wrap?.classList.contains("has-signature")) return "";
+        return canvas.toDataURL("image/png");
+      };
+
       syncCanvasSize();
       window.addEventListener("resize", syncCanvasSize);
 
-      return { id, clearPad, syncCanvasSize };
+      return { id, clearPad, syncCanvasSize, getDataUrl };
     });
 
     const syncAllSigPads = () => sigPads.forEach((p) => p.syncCanvasSize());
@@ -1583,7 +1588,12 @@
       if (formWrapper) formWrapper.hidden = false;
     }
 
-    function showSuccessView(subName: string, contactNo: string, grpName: string) {
+    function showSuccessView(
+      subName: string,
+      contactNo: string,
+      grpName: string,
+      enrollCode = ""
+    ) {
       const schemeTitle = activePlanContext?.schemeTitle || "Gold Saving Chit Scheme";
       const planName = activePlanContext?.planName || "";
       const planDisplay = planName ? `${schemeTitle} — ${planName}` : grpName || schemeTitle;
@@ -1624,6 +1634,11 @@
           appendStrong(contactNo);
         }
         appendText(" has been recorded.");
+        if (enrollCode) {
+          appendText(" Reference ID: ");
+          appendStrong(enrollCode);
+          appendText(".");
+        }
       }
 
       if (whatsappBtn) {
@@ -1661,7 +1676,96 @@
       }
     }
 
-    form.addEventListener("submit", (e) => {
+    const API_BASE_URL = (
+      import.meta.env.PUBLIC_API_URL ||
+      (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+        ? "http://localhost:3000/api"
+        : "http://13.51.87.99:3000/api")
+    ).replace(/\/+$/, "");
+
+    function getFieldValue(name: string) {
+      const ctrl = getControl(name);
+      return (ctrl && "value" in ctrl ? ctrl.value : "").trim();
+    }
+
+    function getCheckedValue(name: string) {
+      const checked = form?.querySelector<HTMLInputElement>(
+        `input[name="${name}"]:checked`
+      );
+      return checked ? checked.value : "";
+    }
+
+    function isFieldChecked(name: string) {
+      const el = form?.querySelector<HTMLInputElement>(`input[name="${name}"]`);
+      return Boolean(el?.checked);
+    }
+
+    function buildWebsiteEnrollPayload() {
+      const periods = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"]
+        .map((name) => getFieldValue(name))
+        .join("");
+
+      const empSigPad = sigPads.find((p) => p.id === "empSigCanvas");
+      const applicantSigPad = sigPads.find((p) => p.id === "applicantSigCanvas");
+
+      return {
+        selected_plan_id: selectedPlanIdInput?.value || activePlanContext?.planId || "",
+        scheme_title: activePlanContext?.schemeTitle || "",
+        plan_name: activePlanContext?.planName || "",
+        duration_months: activePlanContext?.duration || "",
+
+        subscriber_name: getFieldValue("subscriberName"),
+        contact_no: getFieldValue("contactNo"),
+        whatsapp_no: getFieldValue("whatsappNo"),
+        same_as_contact: isFieldChecked("sameAsContact"),
+        email: getFieldValue("email"),
+        present_address: getFieldValue("presentAddress"),
+        permanent_address: getFieldValue("permanentAddress"),
+        same_as_present: isFieldChecked("sameAsPresent"),
+        dob: getFieldValue("dob"),
+        age: getFieldValue("age"),
+        sub_gender: getCheckedValue("subGender"),
+        aadhar_no: getFieldValue("aadharNo"),
+        pan_no: getFieldValue("panNo").toUpperCase(),
+
+        nominee_name: getFieldValue("nomineeName"),
+        nominee_number: getFieldValue("nomineeNumber"),
+        nominee_guardian_type: getCheckedValue("nomineeGuardianType"),
+        nominee_guardian: getFieldValue("nomineeGuardian"),
+        nominee_address: getFieldValue("nomineeAddress"),
+        same_as_sub_address: isFieldChecked("sameAsSubAddress"),
+        nominee_relation: getFieldValue("nomineeRelation"),
+        nominee_age: getFieldValue("nomineeAge"),
+        nom_gender: getCheckedValue("nomGender"),
+
+        agent_name: getFieldValue("agentName"),
+        branch_name: getFieldValue("branchName"),
+        branch_code: getFieldValue("branchCode"),
+        chit_value: getFieldValue("chitValue"),
+        periods,
+        group_name: getFieldValue("groupName"),
+        chit_status: getCheckedValue("chitStatus"),
+        start_date: getFieldValue("startDate"),
+        end_date: getFieldValue("endDate"),
+        monthly_sub_amt: getFieldValue("monthlySubAmt"),
+        reg_fees: getFieldValue("regFees"),
+        pay_freq: getCheckedValue("payFreq"),
+        pay_mode_cash: isFieldChecked("payModeCash"),
+        fam_existing: getCheckedValue("famExisting"),
+        fam_gender: getCheckedValue("famGender"),
+        self_existing: getCheckedValue("selfExisting"),
+        self_gender: getCheckedValue("selfGender"),
+        decl_group_rs: getFieldValue("declGroupRs"),
+        decl_adv_rs: getFieldValue("declAdvRs"),
+        emp_signature: empSigPad?.getDataUrl() || "",
+        emp_approval_date: getFieldValue("empApprovalDate"),
+        applicant_signature: applicantSigPad?.getDataUrl() || "",
+        applicant_sign_date: getFieldValue("applicantSignDate"),
+      };
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       clearAllErrors();
       successBanner.hidden = true;
@@ -1669,14 +1773,49 @@
       const errors = validateForm();
       if (showValidationErrors(errors, "submitting")) return;
 
-      const subCtrl = getControl("subscriberName");
-      const contactCtrl = getControl("contactNo");
-      const grpCtrl = getControl("groupName");
-      const subName = (subCtrl && "value" in subCtrl ? subCtrl.value : "").trim();
-      const contactNo = (contactCtrl && "value" in contactCtrl ? contactCtrl.value : "").trim();
-      const grpName = (grpCtrl && "value" in grpCtrl ? grpCtrl.value : "").trim();
+      const payload = buildWebsiteEnrollPayload();
+      const origSubmitLabel = submitBtn?.textContent || "Submit Application";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
 
-      showSuccessView(subName, contactNo, grpName);
+      try {
+        const endpoint = `${API_BASE_URL}/website-enroll/add-website-enroll`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(result?.message || "Failed to submit enrollment request.");
+        }
+
+        const enrollCode = result?.data?.website_enroll_code || "";
+        showSuccessView(
+          payload.subscriber_name,
+          payload.contact_no,
+          payload.group_name,
+          enrollCode
+        );
+      } catch (err) {
+        const message =
+          err instanceof Error && err.message
+            ? err.message
+            : "Unable to submit your application right now. Please try again.";
+        errorBanner.textContent = message;
+        errorBanner.hidden = false;
+        errorBanner.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origSubmitLabel;
+        }
+      }
     });
 
     successPrintBtn?.addEventListener("click", () => {
