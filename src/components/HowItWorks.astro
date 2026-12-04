@@ -1,15 +1,30 @@
 ---
-// Using SVG paths for icons
-const steps = [
-  { n: '01', t: 'Download App', d: 'Get the App from Play Store', icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z' },
-  { n: '02', t: 'Register & Login', d: 'Create account in minutes', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
-  { n: '03', t: 'Complete KYC', d: 'Quick and fully digital', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
-  { n: '04', t: 'Choose Scheme', d: 'Weight or Amount based', icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
-  { n: '05', t: 'Select Duration', d: 'Pick 10+1 or 22 months', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
-  { n: '06', t: 'Set Installment', d: 'Start from ₹1,000', icon: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z' },
-  { n: '07', t: 'Pay First Installment', d: 'Scheme activates instantly', icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z' },
-  { n: '08', t: 'Track Progress', d: 'Monitor savings in real-time', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
-  { n: '09', t: 'Redeem Jewellery', d: 'Shop at scheme maturity', icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z' },
+// Heroicons-style outline paths
+const phases = [
+  {
+    label: 'Get started',
+    steps: [
+      { n: '01', t: 'Download App', d: 'Get the App from Play Store', icon: 'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z' },
+      { n: '02', t: 'Register & Login', d: 'Create account in minutes', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' },
+      { n: '03', t: 'Complete KYC', d: 'Quick and fully digital', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+    ],
+  },
+  {
+    label: 'Choose your plan',
+    steps: [
+      { n: '04', t: 'Choose Scheme', d: 'Weight or Amount based', icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
+      { n: '05', t: 'Select Duration', d: 'Pick 10+1 or 22 months', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
+      { n: '06', t: 'Set Installment', d: 'Start from ₹1,000', icon: 'M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z' },
+    ],
+  },
+  {
+    label: 'Save & redeem',
+    steps: [
+      { n: '07', t: 'Pay First Installment', d: 'Scheme activates instantly', icon: 'M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z' },
+      { n: '08', t: 'Track Progress', d: 'Monitor savings in real-time', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
+      { n: '09', t: 'Redeem Jewellery', d: 'Shop at scheme maturity', icon: 'M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z' },
+    ],
+  },
 ];
 ---
 
@@ -18,128 +33,239 @@ const steps = [
     <div class="section-header">
       <span class="eyebrow">— STEP BY STEP —</span>
       <h2>How It Works</h2>
+      <p class="sub">Nine simple steps, in order. Follow the arrows.</p>
     </div>
-    
-    <div class="steps-grid">
-      {steps.map((s) => (
-        <div class="step">
-          <div class="step-icon-wrap">
-            <svg class="icon-svg" viewBox="0 0 24 24"><path d={s.icon}></path></svg>
+
+    <div class="stage" id="hiw3d">
+      {phases.map((p, pi) => (
+        <div class="phase">
+          <div class="phase-label"><span>{p.label}</span></div>
+          <div class="phase-row">
+            {p.steps.map((s, si) => (
+              <>
+                <div class="tile" style={`--i:${pi * 3 + si}`}>
+                  <div class="tile-body">
+                    <div class="tile-slab"></div>
+                    <div class="tile-face">
+                      <span class="tile-num">{s.n}</span>
+                      <div class="orb">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={s.icon}></path></svg>
+                      </div>
+                      <h4>{s.t}</h4>
+                      <p>{s.d}</p>
+                    </div>
+                    <div class="tile-shine"></div>
+                  </div>
+                </div>
+                {si < 2 && <div class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>}
+              </>
+            ))}
           </div>
-          <h4><span class="step-num">{s.n}</span> {s.t}</h4>
-          <p>{s.d}</p>
+          {pi < 2 && <div class="down" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></div>}
         </div>
       ))}
     </div>
   </div>
 </section>
 
-<style>
-  .how-it-works { padding: 4rem 0; background: #fff; }
+<script>
+  const stage = document.getElementById('hiw3d');
+  if (stage) {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const tiles = stage.querySelectorAll<HTMLElement>('.tile');
 
-.section-header {
-  text-align: center;
-  margin-bottom: 3rem;
-}
- .section-header .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.25 });
+    tiles.forEach((t) => (reduce ? t.classList.add('in') : io.observe(t)));
+
+    if (!reduce) {
+      stage.querySelectorAll<HTMLElement>('.tile-body').forEach((b) => {
+        b.addEventListener('mousemove', (ev) => {
+          const r = b.getBoundingClientRect();
+          const x = (ev.clientX - r.left) / r.width - 0.5;
+          const y = (ev.clientY - r.top) / r.height - 0.5;
+          b.style.setProperty('--ry', `${x * 16}deg`);
+          b.style.setProperty('--rx', `${-y * 16}deg`);
+          b.style.setProperty('--sx', `${(x + 0.5) * 100}%`);
+          b.style.setProperty('--sy', `${(y + 0.5) * 100}%`);
+        });
+        b.addEventListener('mouseleave', () => {
+          b.style.setProperty('--ry', '0deg');
+          b.style.setProperty('--rx', '0deg');
+        });
+      });
+    }
+  }
+</script>
+
+<style>
+  .how-it-works { padding: 5rem 0; background: #fff; overflow: hidden; }
+
+  .section-header { text-align: center; margin-bottom: 3.5rem; }
+  .section-header .eyebrow {
+    display: block;
     color: var(--color-gold, #d4a937);
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 2.5px;
+    margin-bottom: 0.6rem;
   }
-  .section-header::before {
+  .section-header h2 { color: var(--color-burgundy); margin: 0 0 0.6rem; }
+  .sub { margin: 0; color: #8a8275; font-size: 0.95rem; }
+
+  /* ---------- 3D STAGE ---------- */
+  .stage {
+    max-width: 980px;
+    margin: 0 auto;
+    perspective: 1400px;
+  }
+
+  .phase { margin-bottom: 0.5rem; }
+
+  .phase-label {
+    text-align: center;
+    margin-bottom: 1.2rem;
+    position: relative;
+  }
+  .phase-label::before {
     content: '';
-    width: 16px;
+    position: absolute; left: 0; right: 0; top: 50%;
     height: 1px;
-    background: var(--color-gold, #d4a937);
+    background: linear-gradient(90deg, transparent, #e0d5c1, transparent);
+  }
+  .phase-label span {
+    position: relative;
+    background: #fff;
+    padding: 0 1.2rem;
+    color: var(--color-gold-dark, #8c6825);
+    font-weight: 600;
+    font-size: 0.9rem;
   }
 
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem 1rem;
-  text-align: center;
-}
+  .phase-row {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr 44px 1fr;
+    align-items: center;
+    transform-style: preserve-3d;
+  }
 
-.step {
-  padding: 1rem;
-  border-radius: 12px;
-  transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
-  animation: fadeUp 0.6s ease both;
-}
-.step:nth-child(1) { animation-delay: 0.05s; }
-.step:nth-child(2) { animation-delay: 0.10s; }
-.step:nth-child(3) { animation-delay: 0.15s; }
-.step:nth-child(4) { animation-delay: 0.20s; }
-.step:nth-child(5) { animation-delay: 0.25s; }
-.step:nth-child(6) { animation-delay: 0.30s; }
-.step:nth-child(7) { animation-delay: 0.35s; }
-.step:nth-child(8) { animation-delay: 0.40s; }
-.step:nth-child(9) { animation-delay: 0.45s; }
+  .arrow, .down {
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-gold, #d4a937);
+  }
+  .arrow svg { width: 28px; height: 28px; }
+  .down { margin: 0.4rem 0 1.4rem; }
+  .down svg { width: 28px; height: 28px; }
 
-.step:hover {
-  transform: translateY(-6px);
-  background: #fdf8f8;
-  box-shadow: 0 10px 25px rgba(128, 0, 32, 0.08);
-}
+  /* ---------- TILE ---------- */
+  .tile {
+    opacity: 0;
+    transform: rotateX(-40deg) translateY(40px) translateZ(-100px);
+    transform-origin: 50% 100%;
+    transition: opacity 0.7s ease, transform 0.8s cubic-bezier(.2,.8,.2,1);
+    transition-delay: calc((var(--i) % 3) * 0.1s);
+    transform-style: preserve-3d;
+  }
+  .tile.in { opacity: 1; transform: none; }
 
-.step:hover .step-icon-wrap {
-  border-color: var(--color-gold);
-  background: var(--color-burgundy);
-  color: var(--color-gold);
-  transform: scale(1.12);
-}
+  .tile-body {
+    --rx: 0deg; --ry: 0deg; --sx: 50%; --sy: 50%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+  }
 
-.step-icon-wrap {
-  width: 60px; height: 60px;
-  border: 1px solid #e0d5c1;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 1rem;
-  position: relative;
-  background: #fdfcfb;
-  color: var(--color-burgundy);
-  transition: all 0.35s ease;
-}
-.step-icon-wrap .icon-svg { width: 24px; height: 24px; transition: color 0.35s; }
+  /* burgundy slab behind = visible thickness */
+  .tile-slab {
+    position: absolute; inset: 0;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--color-burgundy), #5a0a22);
+    box-shadow: 0 26px 34px -18px rgba(90, 10, 34, 0.45);
+  }
 
-.step-icon-wrap::after {
-  content: '';
-  position: absolute;
-  top: 50%; right: -60%;
-  width: 100%; height: 1px;
-  background: #eee;
-  z-index: -1;
-}
-.step:nth-child(3n) .step-icon-wrap::after { display: none; }
+  .tile-face {
+    position: relative;
+    z-index: 2;
+    background: #fdfcfb;
+    border: 1px solid #efe6d2;
+    border-radius: 16px;
+    padding: 2.6rem 1rem 1.4rem;
+    text-align: center;
+    transform: translateZ(26px);
+    box-shadow: 0 14px 26px -12px rgba(90, 10, 34, 0.25);
+  }
 
-.step h4 {
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  color: var(--color-burgundy);
-  margin-bottom: 0.3rem;
-  font-weight: 600;
-}
-.step-num {
-  color: var(--color-gold);
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  margin-right: 3px;
-}
-.step p { font-size: 0.8rem; color: var(--color-text-light); }
+  .tile-num {
+    position: absolute; top: 0.7rem; right: 0.9rem;
+    color: var(--color-gold, #d4a937);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
 
-@media (max-width: 768px) {
-  .steps-grid { grid-template-columns: 1fr 1fr; }
-  .section-header h2 { font-size: 1.8rem; }
-  .step:nth-child(2n) .step-icon-wrap::after { display: none; }
-  .step:nth-child(3n) .step-icon-wrap::after { display: block; right: -60%; }
-  .step:nth-child(even) .step-icon-wrap::after { display: none; }
-}
-@media (max-width: 500px) {
-  .steps-grid { grid-template-columns: 1fr; }
-  .step-icon-wrap::after { display: none !important; }
-}
+  /* icon floats above the card */
+  .orb {
+    width: 64px; height: 64px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-burgundy);
+    background: radial-gradient(circle at 30% 28%, #fff3c4 0%, #e6c35c 40%, #b88a1f 100%);
+    border: 3px solid #fff3c4;
+    box-shadow: inset 0 0 0 3px rgba(140, 104, 37, 0.3), 0 14px 14px -6px rgba(90, 10, 34, 0.35);
+    transform: translateZ(40px);
+    transition: transform 0.4s ease;
+  }
+  .orb svg { width: 26px; height: 26px; }
+  .tile-body:hover .orb { transform: translateZ(60px) rotateY(360deg); }
+
+  .tile-face h4 {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-burgundy);
+    transform: translateZ(14px);
+  }
+  .tile-face p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-text-light, #6b6b6b);
+    transform: translateZ(8px);
+  }
+
+  .tile-shine {
+    position: absolute; inset: 0; z-index: 3;
+    border-radius: 16px;
+    pointer-events: none;
+    transform: translateZ(27px);
+    background: radial-gradient(circle at var(--sx) var(--sy), rgba(255, 236, 170, 0.4), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .tile-body:hover .tile-shine { opacity: 1; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 768px) {
+    .section-header h2 { font-size: 1.8rem; }
+    .phase-row { grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; }
+    .arrow { display: none; }  /* order is kept by numbers on small screens */
+    .tile-face { padding: 2.2rem 0.6rem 1rem; }
+    .tile-face h4 { font-size: 0.85rem; }
+    .tile-face p { font-size: 0.75rem; }
+    .orb { width: 50px; height: 50px; }
+    .orb svg { width: 20px; height: 20px; }
+  }
+  @media (max-width: 520px) {
+    .phase-row { grid-template-columns: 1fr; gap: 1.4rem; }
+    .down { margin: 0.2rem 0 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile { opacity: 1; transform: none; transition: none; }
+    .tile-body, .orb { transition: none; }
+  }
 </style>

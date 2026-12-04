@@ -1,6 +1,38 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro'; 
 import HowItWorks from '../components/HowItWorks.astro';
+
+// Steps are data so the 3D cards stay identical and easy to edit.
+const steps = [
+  {
+    n: '01',
+    title: 'Enrolment & KYC',
+    who: 'You',
+    text: 'Visit the website, select your scheme, register with mobile OTP, and complete your KYC (PAN, Aadhaar). Once validated by the admin, you become a scheme member.',
+    icon: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>'
+  },
+  {
+    n: '02',
+    title: 'Scheduled Installments',
+    who: 'You',
+    text: 'Make your monthly payments through integrated gateways (Razorpay/Cashfree). Receive instant digital receipts and ledger updates.',
+    icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
+  },
+  {
+    n: '03',
+    title: 'Maturity & Redemption',
+    who: 'You',
+    text: 'Upon maturity, choose between a cash withdrawal request (subject to legal approval) or a gold jewellery redemption from our catalogue.',
+    icon: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>'
+  },
+  {
+    n: '04',
+    title: 'Admin Verification & Fulfilment',
+    who: 'Admin',
+    text: 'The admin verifies your eligibility and payout details. For jewellery, the system calculates value, applicable charges, and records delivery or pickup.',
+    icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>'
+  }
+];
 ---
 
 <MainLayout title="How It Works">
@@ -17,51 +49,89 @@ import HowItWorks from '../components/HowItWorks.astro';
   
   <HowItWorks />
 
-  <!-- Enhanced Detailed Workflow -->
+  <!-- 3D Detailed Workflow -->
   <section class="workflow-section">
     <div class="container">
       <div class="terms-header">
         <span class="eyebrow">— DETAILED WORKFLOW —</span>
         <h2>From Enrolment to Redemption</h2>
         <div class="gold-divider"></div>
+        <p class="hint">Hover over a step to tilt it. Tap or hover the coin to flip it.</p>
       </div>
-      
-      <div class="workflow-content">
-        <div class="workflow-step">
-          <div class="step-number">01</div>
-          <div class="step-content">
-            <h3>Enrolment & KYC</h3>
-            <p>Visit the website, select your scheme, register with mobile OTP, and complete your KYC (PAN, Aadhaar). Once validated by the admin, you become a scheme member.</p>
-          </div>
-        </div>
-        
-        <div class="workflow-step">
-          <div class="step-number">02</div>
-          <div class="step-content">
-            <h3>Scheduled Installments</h3>
-            <p>Make your monthly payments through integrated gateways (Razorpay/Cashfree). Receive instant digital receipts and ledger updates.</p>
-          </div>
-        </div>
-        
-        <div class="workflow-step">
-          <div class="step-number">03</div>
-          <div class="step-content">
-            <h3>Maturity & Redemption</h3>
-            <p>Upon maturity, choose between a cash withdrawal request (subject to legal approval) or a gold jewellery redemption from our catalogue.</p>
-          </div>
-        </div>
-        
-        <div class="workflow-step">
-          <div class="step-number">04</div>
-          <div class="step-content">
-            <h3>Admin Verification & Fulfilment</h3>
-            <p>The admin verifies your eligibility and payout details. For jewellery, the system calculates value, applicable charges, and records delivery or pickup.</p>
-          </div>
-        </div>
-      </div>
+
+      <ol class="workflow-3d" id="workflow3d">
+        {steps.map((s, i) => (
+          <li class={`w3-step ${i % 2 ? 'right' : 'left'}`} style={`--i:${i}`}>
+            <!-- 3D gold coin -->
+            <div class="coin" tabindex="0" aria-label={`Step ${s.n}`}>
+              <div class="coin-inner">
+                <div class="coin-face coin-front"><span>{s.n}</span></div>
+                <div class="coin-face coin-back">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={s.icon}></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3D tilt card -->
+            <div class="card3d">
+              <div class="card3d-inner">
+                <span class={`who ${s.who === 'Admin' ? 'who-admin' : 'who-you'}`}>
+                  {s.who === 'Admin' ? 'Done by our admin' : 'Done by you'}
+                </span>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+              <div class="card3d-edge"></div>
+              <div class="card3d-shine"></div>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </MainLayout>
+
+<script>
+  const root = document.getElementById('workflow3d');
+  if (root) {
+    const steps = root.querySelectorAll<HTMLElement>('.w3-step');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Steps flip up from a tilted position when they scroll into view
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.2 });
+    steps.forEach((s) => reduce ? s.classList.add('in') : io.observe(s));
+
+    // Mouse-follow tilt on cards
+    if (!reduce) {
+      root.querySelectorAll<HTMLElement>('.card3d').forEach((card) => {
+        card.addEventListener('mousemove', (ev) => {
+          const r = card.getBoundingClientRect();
+          const x = (ev.clientX - r.left) / r.width - 0.5;
+          const y = (ev.clientY - r.top) / r.height - 0.5;
+          card.style.setProperty('--ry', `${x * 14}deg`);
+          card.style.setProperty('--rx', `${-y * 14}deg`);
+          card.style.setProperty('--sx', `${(x + 0.5) * 100}%`);
+          card.style.setProperty('--sy', `${(y + 0.5) * 100}%`);
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.setProperty('--ry', '0deg');
+          card.style.setProperty('--rx', '0deg');
+        });
+      });
+    }
+
+    // Tap/keyboard flip for coins (touch devices)
+    root.querySelectorAll<HTMLElement>('.coin').forEach((coin) => {
+      const flip = () => coin.classList.toggle('flipped');
+      coin.addEventListener('click', flip);
+      coin.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+    });
+  }
+</script>
 
 <style>
   /* ---------- PAGE HEADER ---------- */
@@ -107,7 +177,6 @@ import HowItWorks from '../components/HowItWorks.astro';
     margin: 0 auto;
   }
 
-  /* Decorative circles */
   .header-decor {
     position: absolute;
     border-radius: 50%;
@@ -115,13 +184,9 @@ import HowItWorks from '../components/HowItWorks.astro';
     opacity: 0.06;
     pointer-events: none;
   }
-  .header-decor-left {
-    width: 350px; height: 350px;
-    top: -100px; left: -100px;
-  }
+  .header-decor-left { width: 350px; height: 350px; top: -100px; left: -100px; }
   .header-decor-right {
-    width: 250px; height: 250px;
-    bottom: -80px; right: -80px;
+    width: 250px; height: 250px; bottom: -80px; right: -80px;
     animation: floatSlow 8s ease-in-out infinite;
   }
 
@@ -130,127 +195,187 @@ import HowItWorks from '../components/HowItWorks.astro';
     50% { transform: translateY(-20px); }
   }
 
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   /* ---------- WORKFLOW SECTION ---------- */
   .workflow-section {
     padding: 6rem 0;
     background: var(--color-ivory, #f9f6f0);
+    overflow: hidden;
   }
 
   .terms-header {
     text-align: center;
     max-width: 700px;
-    margin: 0 auto 4rem;
+    margin: 0 auto 4.5rem;
   }
-
-  .terms-header .eyebrow {
-    color: var(--color-gold-dark, #8c6825);
-  }
-
+  .terms-header .eyebrow { color: var(--color-gold-dark, #8c6825); }
   .terms-header h2 {
     color: var(--color-burgundy);
     font-size: 2.5rem;
     margin: 0.4rem 0 1rem;
   }
-
   .gold-divider {
-    width: 70px;
-    height: 2px;
+    width: 70px; height: 2px;
     background: var(--color-gold);
     margin: 0 auto;
   }
-
-  .workflow-content {
-    max-width: 850px;
-    margin: 0 auto;
-    position: relative;
+  .hint {
+    margin: 1.2rem 0 0;
+    color: #8a8275;
+    font-size: 0.9rem;
   }
 
-  /* Vertical timeline line */
-  .workflow-content::before {
+  /* ---------- 3D WORKFLOW ---------- */
+  .workflow-3d {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 960px;
+    position: relative;
+    perspective: 1400px;          /* the 3D "camera" */
+  }
+
+  /* Central gold spine that links the steps */
+  .workflow-3d::before {
     content: '';
     position: absolute;
-    top: 20px; bottom: 20px;
-    left: 24px;
-    width: 2px;
-    background: linear-gradient(to bottom, var(--color-gold) 0%, #f0e6d2 100%);
-    z-index: 0;
+    top: 30px; bottom: 30px; left: 50%;
+    width: 4px;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: linear-gradient(to bottom, var(--color-gold), #e9d8ae);
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.12);
   }
 
-  .workflow-step {
-    display: flex;
-    gap: 1.8rem;
-    margin-bottom: 2.5rem;
+  .w3-step {
     position: relative;
-    z-index: 1;
-    animation: fadeUp 0.6s ease both;
+    display: grid;
+    grid-template-columns: 1fr 90px 1fr;
+    align-items: center;
+    margin-bottom: 3.2rem;
+    transform-style: preserve-3d;
+    /* start hidden + tilted back, flips up when .in is added */
+    opacity: 0;
+    transform: rotateX(-35deg) translateY(50px) translateZ(-120px);
+    transform-origin: 50% 100%;
+    transition: opacity 0.8s ease, transform 0.9s cubic-bezier(.2,.8,.2,1);
+    transition-delay: calc(var(--i) * 0.06s);
   }
+  .w3-step.in { opacity: 1; transform: none; }
 
-  .workflow-step:nth-child(1) { animation-delay: 0.1s; }
-  .workflow-step:nth-child(2) { animation-delay: 0.2s; }
-  .workflow-step:nth-child(3) { animation-delay: 0.3s; }
-  .workflow-step:nth-child(4) { animation-delay: 0.4s; }
+  /* Left steps: card in column 1. Right steps: card in column 3 */
+  .w3-step .coin { grid-column: 2; grid-row: 1; justify-self: center; }
+  .w3-step.left .card3d  { grid-column: 1; grid-row: 1; }
+  .w3-step.right .card3d { grid-column: 3; grid-row: 1; }
 
-  .step-number {
-    flex-shrink: 0;
-    width: 50px;
-    height: 50px;
+  /* ---------- COIN ---------- */
+  .coin {
+    width: 64px; height: 64px;
+    perspective: 500px;
+    cursor: pointer;
+    z-index: 2;
+    outline: none;
+  }
+  .coin-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(.3,.7,.2,1);
+    filter: drop-shadow(0 8px 10px rgba(90, 10, 34, 0.25));
+  }
+  .coin:hover .coin-inner,
+  .coin:focus-visible .coin-inner,
+  .coin.flipped .coin-inner { transform: rotateY(180deg); }
+  .coin:focus-visible { box-shadow: 0 0 0 3px var(--color-burgundy); border-radius: 50%; }
+
+  .coin-face {
+    position: absolute; inset: 0;
     border-radius: 50%;
-    background: #fff;
-    border: 2px solid var(--color-gold);
+    display: flex; align-items: center; justify-content: center;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background:
+      radial-gradient(circle at 30% 28%, #fff3c4 0%, #e6c35c 38%, #b88a1f 100%);
+    border: 3px solid #fff3c4;
+    box-shadow: inset 0 0 0 4px rgba(140, 104, 37, 0.35);
     color: var(--color-burgundy);
+  }
+  .coin-front span {
     font-family: var(--font-heading);
     font-weight: 700;
-    font-size: 1.1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-    transition: all 0.35s ease;
+    font-size: 1.3rem;
   }
+  .coin-back { transform: rotateY(180deg); }
+  .coin-back svg { width: 28px; height: 28px; }
 
-  .workflow-step:hover .step-number {
-    background: var(--color-burgundy);
-    color: var(--color-gold);
-    border-color: var(--color-burgundy);
-    transform: scale(1.1);
+  /* ---------- CARD ---------- */
+  .card3d {
+    --rx: 0deg; --ry: 0deg; --sx: 50%; --sy: 50%;
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.25s ease-out;
+    will-change: transform;
   }
+  /* each side leans slightly toward the spine so the layout feels like a curved stage */
+  .w3-step.left .card3d  { transform: rotateY(calc(10deg + var(--ry))) rotateX(var(--rx)); }
+  .w3-step.right .card3d { transform: rotateY(calc(-10deg + var(--ry))) rotateX(var(--rx)); }
 
-  .step-content {
+  .card3d-inner {
+    position: relative;
+    z-index: 2;
     background: #fff;
-    padding: 1.8rem 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-    border: 1px solid transparent;
-    transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    flex-grow: 1;
+    border-radius: 14px;
+    padding: 1.7rem 1.9rem;
+    border: 1px solid #efe6d2;
+    transform: translateZ(30px);          /* pops out of the card */
+    box-shadow: 0 20px 35px -12px rgba(90, 10, 34, 0.25);
   }
-
-  .workflow-step:hover .step-content {
-    transform: translateX(6px);
-    border-color: var(--color-gold);
-    box-shadow: 0 10px 25px rgba(128, 0, 32, 0.08);
+  /* solid burgundy slab behind = visible thickness */
+  .card3d-edge {
+    position: absolute; inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--color-burgundy), #5a0a22);
+    transform: translateZ(0);
+    box-shadow: 0 30px 40px -18px rgba(0, 0, 0, 0.35);
   }
+  .card3d-shine {
+    position: absolute; inset: 0;
+    z-index: 3;
+    border-radius: 14px;
+    pointer-events: none;
+    transform: translateZ(31px);
+    background: radial-gradient(circle at var(--sx) var(--sy), rgba(255, 236, 170, 0.35), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .card3d:hover .card3d-shine { opacity: 1; }
 
-  .step-content h3 {
+  .who {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    margin-bottom: 0.8rem;
+  }
+  .who-you   { background: #f6ecd0; color: var(--color-gold-dark, #8c6825); }
+  .who-admin { background: var(--color-burgundy); color: var(--color-gold); }
+
+  .card3d-inner h3 {
     margin: 0 0 0.6rem;
     color: var(--color-burgundy);
     font-size: 1.2rem;
     font-family: var(--font-body);
   }
-
-  .step-content p {
+  .card3d-inner p {
     margin: 0;
     color: #666;
     font-size: 0.95rem;
     line-height: 1.6;
-  }
-
-  /* ---------- GLOBAL ANIMATION KEYFRAME ---------- */
-  @keyframes fadeUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
   }
 
   /* ---------- RESPONSIVE ---------- */
@@ -258,16 +383,29 @@ import HowItWorks from '../components/HowItWorks.astro';
     .page-header h1 { font-size: 2.2rem; }
     .terms-header h2 { font-size: 2rem; }
     .workflow-section { padding: 4rem 0; }
-    
-    .workflow-content::before { left: 20px; }
-    .step-number { width: 42px; height: 42px; font-size: 0.95rem; }
-    .step-content { padding: 1.5rem; }
+
+    /* single column: spine on the left, cards on the right */
+    .workflow-3d::before { left: 32px; }
+    .w3-step,
+    .w3-step.left,
+    .w3-step.right { grid-template-columns: 64px 1fr; }
+    .w3-step .coin { grid-column: 1; }
+    .w3-step.left .card3d,
+    .w3-step.right .card3d { grid-column: 2; transform: rotateY(calc(-6deg + var(--ry))) rotateX(var(--rx)); }
+    .card3d-inner { padding: 1.4rem; }
   }
 
   @media (max-width: 480px) {
     .page-header { padding: 4.5rem 0 4rem; }
     .page-header h1 { font-size: 1.8rem; }
-    .workflow-step { gap: 1rem; }
-    .workflow-content::before { display: none; } /* Hide line on very small screens */
+    .coin { width: 48px; height: 48px; }
+    .w3-step, .w3-step.left, .w3-step.right { grid-template-columns: 48px 1fr; gap: 0.6rem; }
+    .workflow-3d::before { left: 24px; }
+    .coin-front span { font-size: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .w3-step { opacity: 1; transform: none; transition: none; }
+    .card3d, .coin-inner { transition: none; }
   }
 </style>

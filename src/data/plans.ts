@@ -1,7 +1,7 @@
 export const plans = {
   goldSaving: {
     title: "Gold Saving Chit Scheme",
-    subtitle: "12-month jewellery savings scheme",
+    // subtitle: "12-month jewellery savings scheme",
     duration: 12,
     plans: [
       {
@@ -34,12 +34,22 @@ export const plans = {
         dividend: 6000,
         bonus: 3000,
       },
+       {
+        id: "gold-60000",
+        name: "Plan 04",
+        chitValue: 60000,
+        monthly: 4000,
+        members: 15,
+        totalPaid: 48000,
+        dividend: 6000,
+        bonus: 3000,
+      },
     ],
   },
 
   fixedGold: {
     title: "Fixed Gold Saving Chit Scheme",
-    subtitle: "14-month fixed gold savings scheme",
+    // subtitle: "14-month fixed gold savings scheme",
     duration: 14,
     plans: [
       {

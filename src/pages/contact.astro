@@ -27,13 +27,13 @@ const seo = generateSEO('Contact Us', 'Get in touch with Suvarna Bhagya for supp
       <p class="info-desc">Have questions about our schemes or need help with your account? Our team is here to assist you.</p>
 
       <div class="info-cards">
-        <a href="mailto:support@suvarnabhagya.com" class="info-item">
+        <a href="mailto:support.suvarnabhagya@gmail.com" class="info-item">
           <div class="info-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
           </div>
           <div class="info-text">
             <strong>Email</strong>
-            <span>support@suvarnabhagya.com</span>
+            <span>support.suvarnabhagya@gmail.com</span>
           </div>
         </a>
 
@@ -64,7 +64,7 @@ const seo = generateSEO('Contact Us', 'Get in touch with Suvarna Bhagya for supp
       <div class="contact-form">
         <h2>Send us a Message</h2>
         <p class="form-desc">Fill out the form below and we'll get back to you within 24 hours.</p>
-        <form>
+        <form id="contactForm">
           <div class="form-group">
             <label for="name">Name</label>
             <input type="text" id="name" name="name" placeholder="Your full name" required />
@@ -83,6 +83,36 @@ const seo = generateSEO('Contact Us', 'Get in touch with Suvarna Bhagya for supp
     </div>
   </div>
 </MainLayout>
+
+<script>
+  const contactForm = document.getElementById("contactForm") as HTMLFormElement | null;
+  const WHATSAPP_NUMBER = "919483900777"; // country code + number, no + or spaces
+
+  contactForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const name = (document.getElementById("name") as HTMLInputElement).value.trim();
+    const email = (document.getElementById("email") as HTMLInputElement).value.trim();
+    const message = (document.getElementById("message") as HTMLTextAreaElement).value.trim();
+
+    if (!name || !email || !message) {
+      alert("Please fill in all fields.");
+      return;
+    }
+
+    const text = encodeURIComponent(
+      `*New Contact Form Enquiry*\n\n` +
+      `*Name:* ${name}\n` +
+      `*Email:* ${email}\n` +
+      `*Message:* ${message}`
+    );
+
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    window.open(url, "_blank");
+
+    contactForm.reset();
+  });
+</script>
 
 <style>
   /* ---------- PAGE HEADER ---------- */
