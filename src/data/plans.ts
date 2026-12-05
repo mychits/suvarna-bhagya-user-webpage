@@ -1,6 +1,6 @@
 export const plans = {
   goldSaving: {
-    title: "Gold Saving Chit Scheme",
+    title: "Monthly Saving Chit Scheme",
     // subtitle: "12-month jewellery savings scheme",
     duration: 12,
     plans: [
