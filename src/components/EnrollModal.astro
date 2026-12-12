@@ -57,629 +57,204 @@
                   <div>#11/36-25, 2nd Main, Kathriguppe Main Road</div>
                   <div>BSK 3rd Stage, Bengaluru - 560 085</div>
                   <div>Mob : 94839 00777</div>
-                  <div>Website: www.suvarnabhagya.co.in</div>
+                  <div>Website: www.suvarnabhagya.com</div>
                 </div>
               </header>
 
               <!-- MAIN BANNER -->
               <div class="main-banner">APPLICATION FORM FOR GOLD SAVING CHIT REGISTRATION</div>
 
-              <!-- STEPPER BAR -->
-              <nav class="form-stepper" id="formStepper" aria-label="Application Steps">
-                <button type="button" class="step-item is-active" data-step-btn="1" aria-current="step">
-                  <span class="step-num">1</span>
-                  <span class="step-title">DETAILS OF SUBSCRIBER</span>
-                </button>
-                <div class="step-line" data-step-line="1" aria-hidden="true"></div>
-                <button type="button" class="step-item" data-step-btn="2">
-                  <span class="step-num">2</span>
-                  <span class="step-title">NOMINEE DETAILS <span class="opt-tag">(Optional)</span></span>
-                </button>
-                <div class="step-line" data-step-line="2" aria-hidden="true"></div>
-                <button type="button" class="step-item" data-step-btn="3">
-                  <span class="step-num">3</span>
-                  <span class="step-title">DETAILS OF CHIT <span class="opt-tag">(FOR OFFICE USE ONLY)</span></span>
-                </button>
-              </nav>
+              <p class="form-guide-note">
+                <strong>How to fill:</strong> Enter your basic details below (fields marked
+                <span class="req-mark">*</span> are required), then click <strong>Submit Application</strong>.
+                After submitting, you can also send your details on WhatsApp.
+              </p>
 
-              <!-- STEP 1: DETAILS OF SUBSCRIBER -->
-              <div class="form-step" data-step="1">
-                <section class="section-block">
-                  <div class="section-tab">1. DETAILS OF SUBSCRIBER</div>
-                  <div class="form-rows">
-                    <!-- Row 1 -->
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 100%;">
-                        <label class="lbl" for="subscriberName">
-                          Subscriber's Name in Full<span class="req-mark" aria-hidden="true">*</span>
-                        </label>
-                        <input
-                          id="subscriberName"
-                          type="text"
-                          maxlength="100"
-                          data-filter="name"
-                          class="field-input"
-                          name="subscriberName"
-                          placeholder="Enter Full Name"
-                        />
-                        <span class="field-error" id="err-subscriberName" role="alert" hidden></span>
-                      </div>
-                    </div>
-
-                    <!-- Row 2 -->
-                    <div class="row-box">
-                      <div class="cell cell-col" style="--cell-w: 50%;">
-                        <div class="cell-head">
-                          <label class="lbl" for="contactNo">
-                            Contact No.<span class="req-mark" aria-hidden="true">*</span>
-                          </label>
-                        </div>
-                        <input
-                          id="contactNo"
-                          type="tel"
-                          inputmode="numeric"
-                          maxlength="10"
-                          data-filter="digits"
-                          class="field-input phone-box-input"
-                          name="contactNo"
-                          placeholder="Enter Contact Number"
-                        />
-                        <span class="field-error" id="err-contactNo" role="alert" hidden></span>
-                      </div>
-                      <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
-                        <div class="cell-head">
-                          <label class="lbl" for="whatsappNo">WhatsApp No.</label>
-                          <label class="check-item same-contact-check">
-                            <input id="sameAsContact" type="checkbox" name="sameAsContact" value="Yes" />
-                            Same as contact
-                          </label>
-                        </div>
-                        <input
-                          id="whatsappNo"
-                          type="tel"
-                          inputmode="numeric"
-                          maxlength="10"
-                          data-filter="digits"
-                          class="field-input phone-box-input"
-                          name="whatsappNo"
-                          placeholder="Enter Whatsapp Number"
-                        />
-                        <span class="field-error" id="err-whatsappNo" role="alert" hidden></span>
-                      </div>
-                    </div>
-
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 100%;">
-                        <label class="lbl" for="email">Email:</label>
-                        <input id="email" type="email" class="field-input" name="email" placeholder="Enter Email" />
-                        <span class="field-error" id="err-email" role="alert" hidden></span>
-                      </div>
-                    </div>
-
-                    <!-- Row 3 -->
-                    <div class="row-box">
-                      <div class="cell cell-col" style="--cell-w: 50%;">
-                        <div class="cell-head">
-                          <label class="lbl" for="presentAddress">Present Address / Communication Address</label>
-                        </div>
-                        <textarea
-                          id="presentAddress"
-                          maxlength="200"
-                          class="field-textarea"
-                          name="presentAddress"
-                          placeholder="Enter Present Address"
-                        ></textarea>
-                        <span class="field-error" id="err-presentAddress" role="alert" hidden></span>
-                      </div>
-                      <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
-                        <div class="cell-head">
-                          <label class="lbl" for="permanentAddress">Permanent Address</label>
-                          <label class="check-item same-contact-check">
-                            <input id="sameAsPresent" type="checkbox" name="sameAsPresent" value="Yes" />
-                            Same as present
-                          </label>
-                        </div>
-                        <textarea
-                          id="permanentAddress"
-                          maxlength="200"
-                          class="field-textarea"
-                          name="permanentAddress"
-                          placeholder="Enter Permanent Address"
-                        ></textarea>
-                        <span class="field-error" id="err-permanentAddress" role="alert" hidden></span>
-                      </div>
-                    </div>
-
-                    <!-- Row 4 -->
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 34%;">
-                        <label class="lbl" for="dob">Date of Birth :</label>
-                        <input id="dob" type="date" class="field-input" name="dob" data-empty="true" />
-                        <span class="field-error" id="err-dob" role="alert" hidden></span>
-                      </div>
-                      <div class="cell has-left-border" style="--cell-w: 31%;">
-                        <label class="lbl" for="age">Age :</label>
-                        <input
-                          id="age"
-                          type="text"
-                          inputmode="numeric"
-                          maxlength="3"
-                          data-filter="digits"
-                          class="field-input age-compact"
-                          name="age"
-                          placeholder="Enter Age"
-                        />
-                        <span class="field-error" id="err-age" role="alert" hidden></span>
-                      </div>
-                      <div class="cell has-left-border cell-end" style="--cell-w: 35%;">
-                        <span class="lbl">Gender :</span>
-                        <div class="check-group">
-                          <label class="check-item">
-                            Male <input type="checkbox" name="subGender" value="Male" data-exclusive="subGender" />
-                          </label>
-                          <label class="check-item">
-                            Female <input type="checkbox" name="subGender" value="Female" data-exclusive="subGender" />
-                          </label>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- Row 5 -->
-                    <div class="row-box">
-                      <div class="cell subhead-cell" style="--cell-w: 22%;">
-                        <span class="lbl">ID Proof Type &amp; Number</span>
-                      </div>
-                      <div class="cell has-left-border" style="--cell-w: 41%;">
-                        <label class="lbl" for="aadharNo">AADHAR NO:</label>
-                        <input
-                          id="aadharNo"
-                          type="text"
-                          inputmode="numeric"
-                          maxlength="16"
-                          data-filter="aadhar"
-                          class="field-input"
-                          name="aadharNo"
-                          placeholder="Enter Aadhar No."
-                        />
-                        <span class="field-error" id="err-aadharNo" role="alert" hidden></span>
-                      </div>
-                      <div class="cell has-left-border" style="--cell-w: 37%;">
-                        <label class="lbl" for="panNo">PAN CARD NO:</label>
-                        <input
-                          id="panNo"
-                          type="text"
-                          maxlength="10"
-                          data-filter="pan"
-                          class="field-input"
-                          name="panNo"
-                          placeholder="Enter Pan No."
-                          style="text-transform: uppercase;"
-                        />
-                        <span class="field-error" id="err-panNo" role="alert" hidden></span>
-                      </div>
+              <!-- DETAILS OF SUBSCRIBER (BASIC INFORMATION) -->
+              <section class="section-block">
+                <div class="section-tab">
+                  DETAILS OF SUBSCRIBER <span class="opt-tag">(Basic Information)</span>
+                </div>
+                <div class="form-rows">
+                  <!-- Row 1 -->
+                  <div class="row-box">
+                    <div class="cell" style="--cell-w: 100%;">
+                      <label class="lbl" for="subscriberName">
+                        Subscriber's Name in Full<span class="req-mark" aria-hidden="true">*</span>
+                      </label>
+                      <input
+                        id="subscriberName"
+                        type="text"
+                        maxlength="100"
+                        data-filter="name"
+                        class="field-input"
+                        name="subscriberName"
+                        placeholder="Enter Full Name"
+                      />
+                      <span class="field-error" id="err-subscriberName" role="alert" hidden></span>
                     </div>
                   </div>
-                </section>
-              </div>
 
-              <!-- STEP 2: NOMINEE DETAILS (OPTIONAL) -->
-              <div class="form-step" data-step="2" hidden>
-                <section class="section-block">
-                  <div class="section-tab">2. NOMINEE DETAILS <span class="opt-tag">(Optional)</span></div>
-                  <div class="form-rows">
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 60%;">
-                        <label class="lbl" for="nomineeName">Name of the Nominee</label>
-                        <input
-                          id="nomineeName"
-                          type="text"
-                          maxlength="100"
-                          data-filter="name"
-                          class="field-input"
-                          name="nomineeName"
-                          placeholder="Enter Nominee Name"
-                        />
-                        <span class="field-error" id="err-nomineeName" role="alert" hidden></span>
+                  <!-- Row 2 -->
+                  <div class="row-box">
+                    <div class="cell cell-col" style="--cell-w: 50%;">
+                      <div class="cell-head">
+                        <label class="lbl" for="contactNo">
+                          Contact No.<span class="req-mark" aria-hidden="true">*</span>
+                        </label>
                       </div>
-                      <div class="cell has-left-border" style="--cell-w: 40%;">
-                        <label class="lbl" for="nomineeNumber">Nominee Number</label>
-                        <input
-                          id="nomineeNumber"
-                          type="tel"
-                          inputmode="numeric"
-                          maxlength="10"
-                          data-filter="digits"
-                          class="field-input"
-                          name="nomineeNumber"
-                          placeholder="Enter Nominee Number"
-                        />
-                        <span class="field-error" id="err-nomineeNumber" role="alert" hidden></span>
-                      </div>
+                      <input
+                        id="contactNo"
+                        type="tel"
+                        inputmode="numeric"
+                        maxlength="10"
+                        data-filter="digits"
+                        class="field-input phone-box-input"
+                        name="contactNo"
+                        placeholder="Enter 10-digit Mobile Number"
+                      />
+                      <span class="field-error" id="err-contactNo" role="alert" hidden></span>
                     </div>
-
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 100%;">
-                        <div class="guardian-choice" role="radiogroup" aria-label="Nominee Father or Husband choice">
-                          <label class="radio-item">
-                            <input type="radio" name="nomineeGuardianType" value="Father" />
-                            Father
-                          </label>
-                          <span class="guardian-sep">/</span>
-                          <label class="radio-item">
-                            <input type="radio" name="nomineeGuardianType" value="Husband" />
-                            Husband's Name
-                          </label>
-                        </div>
-                        <input
-                          id="nomineeGuardian"
-                          type="text"
-                          maxlength="100"
-                          data-filter="name"
-                          class="field-input"
-                          name="nomineeGuardian"
-                          aria-label="Nominee Father or Husband's Name"
-                          placeholder="Enter Father or Husband's Name"
-                        />
-                        <span class="field-error" id="err-nomineeGuardian" role="alert" hidden></span>
-                      </div>
-                    </div>
-
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 100%;">
-                        <label class="lbl" for="nomineeAddress">Address</label>
-                        <input
-                          id="nomineeAddress"
-                          type="text"
-                          maxlength="500"
-                          class="field-input"
-                          name="nomineeAddress"
-                          placeholder="Enter Nominee Address"
-                        />
+                    <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
+                      <div class="cell-head">
+                        <label class="lbl" for="whatsappNo">WhatsApp No.</label>
                         <label class="check-item same-contact-check">
-                          <input id="sameAsSubAddress" type="checkbox" name="sameAsSubAddress" value="Yes" />
+                          <input id="sameAsContact" type="checkbox" name="sameAsContact" value="Yes" />
+                          Same as contact
+                        </label>
+                      </div>
+                      <input
+                        id="whatsappNo"
+                        type="tel"
+                        inputmode="numeric"
+                        maxlength="10"
+                        data-filter="digits"
+                        class="field-input phone-box-input"
+                        name="whatsappNo"
+                        placeholder="Enter 10-digit WhatsApp Number"
+                      />
+                      <span class="field-error" id="err-whatsappNo" role="alert" hidden></span>
+                    </div>
+                  </div>
+
+                  <div class="row-box">
+                    <div class="cell" style="--cell-w: 100%;">
+                      <label class="lbl" for="email">Email:</label>
+                      <input
+                        id="email"
+                        type="email"
+                        class="field-input"
+                        name="email"
+                        placeholder="Enter Email Address (Optional)"
+                      />
+                      <span class="field-error" id="err-email" role="alert" hidden></span>
+                    </div>
+                  </div>
+
+                  <!-- Row 3 -->
+                  <div class="row-box">
+                    <div class="cell cell-col" style="--cell-w: 50%;">
+                      <div class="cell-head">
+                        <label class="lbl" for="presentAddress">Present Address / Communication Address</label>
+                      </div>
+                      <textarea
+                        id="presentAddress"
+                        maxlength="200"
+                        class="field-textarea"
+                        name="presentAddress"
+                        placeholder="Enter Present Address"
+                      ></textarea>
+                      <span class="field-error" id="err-presentAddress" role="alert" hidden></span>
+                    </div>
+                    <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
+                      <div class="cell-head">
+                        <label class="lbl" for="permanentAddress">Permanent Address</label>
+                        <label class="check-item same-contact-check">
+                          <input id="sameAsPresent" type="checkbox" name="sameAsPresent" value="Yes" />
                           Same as present
                         </label>
-                        <span class="field-error" id="err-nomineeAddress" role="alert" hidden></span>
                       </div>
-                    </div>
-
-                    <div class="row-box">
-                      <div class="cell" style="--cell-w: 46%;">
-                        <label class="lbl" for="nomineeRelation">Relationship with SUBSCRIBER</label>
-                        <input
-                          id="nomineeRelation"
-                          type="text"
-                          maxlength="100"
-                          data-filter="name"
-                          class="field-input"
-                          name="nomineeRelation"
-                          placeholder="Enter Relationship"
-                        />
-                        <span class="field-error" id="err-nomineeRelation" role="alert" hidden></span>
-                      </div>
-                      <div class="cell has-left-border" style="--cell-w: 19%;">
-                        <label class="lbl" for="nomineeAge">Age :</label>
-                        <input
-                          id="nomineeAge"
-                          type="text"
-                          inputmode="numeric"
-                          maxlength="3"
-                          data-filter="digits"
-                          class="field-input"
-                          name="nomineeAge"
-                          placeholder="Enter Age"
-                        />
-                        <span class="field-error" id="err-nomineeAge" role="alert" hidden></span>
-                      </div>
-                      <div class="cell has-left-border cell-end" style="--cell-w: 35%;">
-                        <span class="lbl">Gender :</span>
-                        <div class="check-group">
-                          <label class="check-item">
-                            Male <input type="checkbox" name="nomGender" value="Male" data-exclusive="nomGender" />
-                          </label>
-                          <label class="check-item">
-                            Female <input type="checkbox" name="nomGender" value="Female" data-exclusive="nomGender" />
-                          </label>
-                        </div>
-                      </div>
+                      <textarea
+                        id="permanentAddress"
+                        maxlength="200"
+                        class="field-textarea"
+                        name="permanentAddress"
+                        placeholder="Enter Permanent Address"
+                      ></textarea>
+                      <span class="field-error" id="err-permanentAddress" role="alert" hidden></span>
                     </div>
                   </div>
-                </section>
-              </div>
 
-              <!-- STEP 3: DETAILS OF CHIT (FOR OFFICE USE ONLY) -->
-              <div class="form-step" data-step="3" hidden>
-                <div>
-                  <section class="section-block">
-                    <div class="section-tab">3. DETAILS OF CHIT (FOR OFFICE USE ONLY)</div>
-                    <div class="form-rows">
-                      <!-- Row 1 -->
-                      <div class="row-box">
-                        <div class="cell" style="--cell-w: 55%;">
-                          <label class="lbl" for="agentName">Employee / Agent Name</label>
-                          <input
-                            id="agentName"
-                            type="text"
-                            maxlength="100"
-                            data-filter="name"
-                            class="field-input"
-                            name="agentName"
-                            placeholder="Enter Employee / Agent Name"
-                          />
-                          <span class="field-error" id="err-agentName" role="alert" hidden></span>
-                        </div>
-                        <div class="cell has-left-border" style="--cell-w: 27%;">
-                          <label class="lbl" for="branchName">Branch Name :</label>
-                          <input
-                            id="branchName"
-                            type="text"
-                            maxlength="100"
-                            class="field-input"
-                            name="branchName"
-                            placeholder="Enter Branch Name"
-                          />
-                          <span class="field-error" id="err-branchName" role="alert" hidden></span>
-                        </div>
-                        <div class="cell has-left-border" style="--cell-w: 18%;">
-                          <label class="lbl" for="branchCode">Code :</label>
-                          <input
-                            id="branchCode"
-                            type="text"
-                            maxlength="10"
-                            class="field-input"
-                            name="branchCode"
-                            placeholder="Enter Code"
-                          />
-                        </div>
-                      </div>
-
-                      <!-- Row 2 -->
-                      <div class="row-box">
-                        <div class="cell" style="--cell-w: 60%;">
-                          <label class="lbl" for="chitValue">Chit Value : Rs.</label>
-                          <input
-                            id="chitValue"
-                            type="text"
-                            maxlength="10"
-                            inputmode="decimal"
-                            data-filter="currency"
-                            class="field-input"
-                            name="chitValue"
-                            placeholder="Enter Chit Value"
-                          />
-                        </div>
-                        <div class="cell has-left-border cell-between" style="--cell-w: 40%;">
-                          <span class="lbl">Periods :</span>
-                          <div class="digit-boxes">
-                            <div class="digit-group">
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p1" placeholder="0" aria-label="Period digit 1" />
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p2" placeholder="2" aria-label="Period digit 2" />
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p3" placeholder="5" aria-label="Period digit 3" />
-                            </div>
-                            <div class="digit-group">
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p4" placeholder="2" aria-label="Period digit 4" />
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p5" placeholder="0" aria-label="Period digit 5" />
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p6" placeholder="2" aria-label="Period digit 6" />
-                              <input type="text" inputmode="numeric" maxlength="1" data-filter="digits" class="digit-input" name="p7" placeholder="6" aria-label="Period digit 7" />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Row 3 -->
-                      <div class="row-box">
-                        <div class="cell paired-label-cell" style="--cell-w: 20.5%;">
-                          <label class="lbl" for="groupName">Group Name</label>
-                        </div>
-                        <div class="cell has-left-border paired-input-cell" style="--cell-w: 39.5%;">
-                          <input
-                            id="groupName"
-                            type="text"
-                            maxlength="100"
-                            class="field-input"
-                            name="groupName"
-                            placeholder="Enter Group Name"
-                          />
-                          <span class="field-error" id="err-groupName" role="alert" hidden></span>
-                        </div>
-                        <div class="cell has-left-border" style="--cell-w: 40%;">
-                          <div class="guardian-choice" role="radiogroup" aria-label="Vacant or Fresh Chit">
-                            <label class="radio-item">
-                              <input type="radio" name="chitStatus" value="Vacant" />
-                              Vacant
-                            </label>
-                            <span class="guardian-sep">/</span>
-                            <label class="radio-item">
-                              <input type="radio" name="chitStatus" value="Fresh Chit" />
-                              Fresh Chit
-                            </label>
-                          </div>
-                        </div>
-                      </div>
-
-                      <!-- Row 4 -->
-                      <div class="row-box">
-                        <div class="cell paired-label-cell" style="--cell-w: 20.5%;">
-                          <label class="lbl" for="startDate">Start Date - End Date</label>
-                        </div>
-                        <div class="cell has-left-border paired-input-cell" style="--cell-w: 39.5%;">
-                          <div class="date-range-group">
-                            <input
-                              id="startDate"
-                              type="date"
-                              class="field-input"
-                              name="startDate"
-                              aria-label="Chit Start Date"
-                              data-empty="true"
-                            />
-                            <span class="date-range-sep">-</span>
-                            <input
-                              id="endDate"
-                              type="date"
-                              class="field-input"
-                              name="endDate"
-                              aria-label="Chit End Date"
-                              data-empty="true"
-                            />
-                          </div>
-                          <span class="field-error" id="err-endDate" role="alert" hidden></span>
-                        </div>
-                        <div class="cell has-left-border" style="--cell-w: 40%;">
-                          <label class="lbl" for="monthlySubAmt">Monthly Subscription Amt.</label>
-                          <input
-                            id="monthlySubAmt"
-                            type="text"
-                            maxlength="10"
-                            inputmode="decimal"
-                            data-filter="currency"
-                            class="field-input"
-                            name="monthlySubAmt"
-                            placeholder="Enter Monthly Amt."
-                          />
-                        </div>
-                      </div>
-
-                      <!-- Row 5 -->
-                      <div class="row-box">
-                        <div class="cell cell-between reg-fees-cell" style="--cell-w: 60%;">
-                          <label class="lbl" for="regFees">Registration Fees</label>
-                          <input
-                            id="regFees"
-                            type="text"
-                            maxlength="10"
-                            inputmode="decimal"
-                            data-filter="currency"
-                            class="field-input reg-fees-input"
-                            name="regFees"
-                            placeholder="Enter Registration Fees"
-                          />
-                          <span class="lbl mode-pay-label">Mode of Payment</span>
-                        </div>
-                        <div class="cell has-left-border cell-between mode-pay-options" style="--cell-w: 40%;">
-                          <div class="pay-freq" role="radiogroup" aria-label="Payment Frequency">
-                            <label class="radio-item">
-                              <input type="radio" name="payFreq" value="Daily" />
-                              Daily
-                            </label>
-                            <span class="guardian-sep">|</span>
-                            <label class="radio-item">
-                              <input type="radio" name="payFreq" value="Weekly" />
-                              Weekly
-                            </label>
-                            <span class="guardian-sep">|</span>
-                            <label class="radio-item">
-                              <input type="radio" name="payFreq" value="Monthly" />
-                              Monthly
-                            </label>
-                          </div>
-                          <div class="check-group">
-                            <label class="check-item">
-                              Cash <input type="checkbox" name="payModeCash" value="Cash" />
-                            </label>
-                          </div>
-                        </div>
-                      </div>
+                  <!-- Row 4 -->
+                  <div class="row-box">
+                    <div class="cell" style="--cell-w: 34%;">
+                      <label class="lbl" for="dob">Date of Birth :</label>
+                      <input id="dob" type="date" class="field-input" name="dob" data-empty="true" />
+                      <span class="field-error" id="err-dob" role="alert" hidden></span>
                     </div>
-                  </section>
-
-                  <!-- EXISTING CUSTOMER QUESTIONS -->
-                  <div class="questions-block">
-                    <div class="q-row">
-                      <div class="q-text">
-                        If any of your family members are existing customers of <span>Mychits</span>.
-                      </div>
-                      <div class="q-checks">
-                        <label class="check-item">
-                          Yes <input type="checkbox" name="famExisting" value="Yes" data-exclusive="famExisting" />
-                        </label>
-                        <label class="check-item">
-                          No <input type="checkbox" name="famExisting" value="No" data-exclusive="famExisting" />
-                        </label>
-                        <label class="check-item">
-                          Male <input type="checkbox" name="famGender" value="Male" data-exclusive="famGender" />
-                        </label>
-                        <label class="check-item">
-                          Female <input type="checkbox" name="famGender" value="Female" data-exclusive="famGender" />
-                        </label>
-                      </div>
+                    <div class="cell has-left-border" style="--cell-w: 31%;">
+                      <label class="lbl" for="age">Age :</label>
+                      <input
+                        id="age"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="3"
+                        data-filter="digits"
+                        class="field-input age-compact"
+                        name="age"
+                        placeholder="Enter Age"
+                      />
+                      <span class="field-error" id="err-age" role="alert" hidden></span>
                     </div>
-
-                    <div class="q-row">
-                      <div class="q-text">Are you currently an existing subscriber with our company.</div>
-                      <div class="q-checks">
+                    <div class="cell has-left-border cell-end" style="--cell-w: 35%;">
+                      <span class="lbl">Gender :</span>
+                      <div class="check-group">
                         <label class="check-item">
-                          Yes <input type="checkbox" name="selfExisting" value="Yes" data-exclusive="selfExisting" />
+                          Male <input type="checkbox" name="subGender" value="Male" data-exclusive="subGender" />
                         </label>
                         <label class="check-item">
-                          No <input type="checkbox" name="selfExisting" value="No" data-exclusive="selfExisting" />
-                        </label>
-                        <label class="check-item">
-                          Male <input type="checkbox" name="selfGender" value="Male" data-exclusive="selfGender" />
-                        </label>
-                        <label class="check-item">
-                          Female <input type="checkbox" name="selfGender" value="Female" data-exclusive="selfGender" />
+                          Female <input type="checkbox" name="subGender" value="Female" data-exclusive="subGender" />
                         </label>
                       </div>
                     </div>
                   </div>
 
-                  <!-- DECLARATION -->
-                  <div class="declaration">
-                    I/We hereby request enrollment as a subscriber in the chit group of Rs.<input
-                      type="text"
-                      maxlength="10"
-                      inputmode="decimal"
-                      data-filter="currency"
-                      class="inline-fill"
-                      name="declGroupRs"
-                      style="--fill-w: 170px;"
-                      placeholder="Enter Chit Group Amount"
-                      aria-label="Chit group amount in Rupees"
-                    />
-                    Have paid the advance installment <em>Amount of Rs.</em><input
-                      type="text"
-                      maxlength="10"
-                      inputmode="decimal"
-                      data-filter="currency"
-                      class="inline-fill"
-                      name="declAdvRs"
-                      style="--fill-w: 105px;"
-                      placeholder="Enter Advance Amt."
-                      aria-label="Advance installment amount in Rupees"
-                    />
-                    and agree to be bound by the terms and conditions set forth by the company under the Chit
-                    Funds Act, 1982. Acknowledge receipt of the rules and confirm that have read, understood,
-                    and accepted them in full.
+                  <!-- Row 5 -->
+                  <div class="row-box">
+                    <div class="cell subhead-cell" style="--cell-w: 22%;">
+                      <span class="lbl">ID Proof Type &amp; Number</span>
+                    </div>
+                    <div class="cell has-left-border" style="--cell-w: 41%;">
+                      <label class="lbl" for="aadharNo">AADHAR NO:</label>
+                      <input
+                        id="aadharNo"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="16"
+                        data-filter="aadhar"
+                        class="field-input"
+                        name="aadharNo"
+                        placeholder="Enter 12-digit Aadhar No."
+                      />
+                      <span class="field-error" id="err-aadharNo" role="alert" hidden></span>
+                    </div>
+                    <div class="cell has-left-border" style="--cell-w: 37%;">
+                      <label class="lbl" for="panNo">PAN CARD NO:</label>
+                      <input
+                        id="panNo"
+                        type="text"
+                        maxlength="10"
+                        data-filter="pan"
+                        class="field-input"
+                        name="panNo"
+                        placeholder="Enter PAN No. (e.g. ABCDE1234F)"
+                        style="text-transform: uppercase;"
+                      />
+                      <span class="field-error" id="err-panNo" role="alert" hidden></span>
+                    </div>
                   </div>
                 </div>
-
-                <!-- SIGNATURES FOOTER -->
-                <footer class="signatures">
-                  <div class="sig-box">
-                    <div class="sig-pad-wrap">
-                      <canvas id="empSigCanvas" class="sig-canvas" aria-label="Employee Approval Signature Box"></canvas>
-                      <button type="button" class="sig-clear-btn" data-clear-sig="empSigCanvas">Clear</button>
-                    </div>
-                    <div class="sig-label">Employee Approval</div>
-                    <div class="sig-date">
-                      <label for="empApprovalDate">Date:</label>
-                      <input id="empApprovalDate" type="date" name="empApprovalDate" data-empty="true" />
-                    </div>
-                  </div>
-
-                  <div class="sig-box">
-                    <div class="sig-pad-wrap">
-                      <canvas id="applicantSigCanvas" class="sig-canvas" aria-label="Signature of the Applicant Box"></canvas>
-                      <button type="button" class="sig-clear-btn" data-clear-sig="applicantSigCanvas">Clear</button>
-                    </div>
-                    <div class="sig-label">Signature of the Applicant</div>
-                    <div class="sig-date">
-                      <label for="applicantSignDate">Date:</label>
-                      <input id="applicantSignDate" type="date" name="applicantSignDate" data-empty="true" />
-                    </div>
-                  </div>
-                </footer>
-              </div>
+              </section>
             </div>
           </div>
 
@@ -689,15 +264,11 @@
           </div>
 
           <div class="form-actions">
-            <div class="actions-left">
-              <button type="button" class="action-btn" id="clearBtn">Clear Form</button>
-              <button type="button" class="action-btn" id="printBtn">Print / Save PDF</button>
-            </div>
+            <p class="actions-hint">
+              <span class="req-mark" aria-hidden="true">*</span> Required fields
+            </p>
             <div class="actions-right">
-              <button type="button" class="action-btn ghost" id="prevStepBtn" hidden>&larr; Back</button>
-              <button type="button" class="action-btn ghost" id="skipStepBtn" hidden>Skip (Optional)</button>
-              <button type="button" class="action-btn primary" id="nextStepBtn">Next &rarr;</button>
-              <button type="submit" class="action-btn primary" id="submitBtn" hidden>Submit Application</button>
+              <button type="submit" class="action-btn primary" id="submitBtn">Submit Application</button>
             </div>
           </div>
         </form>
@@ -721,6 +292,9 @@
             <h3 class="enroll-success-heading">Successfully Enrolled!</h3>
             <p class="enroll-success-sub">Enrollment Request Received</p>
             <p class="enroll-success-summary" id="enrollSuccessSummary"></p>
+            <p class="enroll-success-whatsapp-note">
+              Send your submitted basic details to our team on WhatsApp using the button below.
+            </p>
 
             <div class="enroll-success-actions">
               <a
@@ -738,9 +312,6 @@
                 </svg>
                 Send via WhatsApp
               </a>
-              <button type="button" id="enrollSuccessPrintBtn" class="success-btn outline">
-                Print / Save PDF
-              </button>
               <button type="button" id="enrollDoneBtn" class="success-btn done">
                 Done
               </button>
@@ -754,7 +325,7 @@
           <div class="enroll-success-footer">
             <strong>VIJAYA VINAYAK CHIT FUNDS PRIVATE LIMITED</strong>
             <span>#11/36-25, 2nd Main, Kathriguppe Main Road, BSK 3rd Stage, Bengaluru - 560 085</span>
-            <span>Mob: 94839 00777 | Website: www.suvarnabhagya.co.in</span>
+            <span>Mob: 94839 00777 | Website: www.suvarnabhagya.com</span>
           </div>
         </div>
       </div>
@@ -774,14 +345,13 @@
     const successView = document.getElementById("enrollSuccessView") as HTMLElement | null;
     const successSummaryEl = document.getElementById("enrollSuccessSummary") as HTMLElement | null;
     const whatsappBtn = document.getElementById("enrollWhatsappBtn") as HTMLAnchorElement | null;
-    const successPrintBtn = document.getElementById("enrollSuccessPrintBtn") as HTMLButtonElement | null;
     const doneBtn = document.getElementById("enrollDoneBtn") as HTMLButtonElement | null;
     const editAgainBtn = document.getElementById("enrollEditAgainBtn") as HTMLButtonElement | null;
     const form = document.getElementById("chitForm") as HTMLFormElement | null;
 
     if (!overlay || !form) return;
 
-    // Move modal directly under body so fixed positioning and print isolation work cleanly
+    // Move modal directly under body so fixed positioning works cleanly across stacking contexts
     if (overlay.parentElement !== document.body) {
       document.body.appendChild(overlay);
     }
@@ -792,42 +362,17 @@
     const presentAddrInput = document.getElementById("presentAddress") as HTMLTextAreaElement | null;
     const permanentAddrInput = document.getElementById("permanentAddress") as HTMLTextAreaElement | null;
     const sameAsPresentInput = document.getElementById("sameAsPresent") as HTMLInputElement | null;
-    const nomineeAddrInput = document.getElementById("nomineeAddress") as HTMLInputElement | null;
-    const sameAsSubAddressInput = document.getElementById("sameAsSubAddress") as HTMLInputElement | null;
     const dobInput = document.getElementById("dob") as HTMLInputElement | null;
     const ageInput = document.getElementById("age") as HTMLInputElement | null;
-    const startDateInput = document.getElementById("startDate") as HTMLInputElement | null;
-    const endDateInput = document.getElementById("endDate") as HTMLInputElement | null;
     const errorBanner = document.getElementById("formErrorBanner") as HTMLElement;
     const successBanner = document.getElementById("formSuccessBanner") as HTMLElement;
-    const clearBtn = document.getElementById("clearBtn") as HTMLButtonElement;
-    const printBtn = document.getElementById("printBtn") as HTMLButtonElement;
-    const prevStepBtn = document.getElementById("prevStepBtn") as HTMLButtonElement | null;
-    const skipStepBtn = document.getElementById("skipStepBtn") as HTMLButtonElement | null;
-    const nextStepBtn = document.getElementById("nextStepBtn") as HTMLButtonElement | null;
     const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement | null;
-    const stepPanels = Array.from(form.querySelectorAll<HTMLElement>(".form-step[data-step]"));
-    const stepButtons = Array.from(form.querySelectorAll<HTMLButtonElement>(".step-item[data-step-btn]"));
-    const stepLines = Array.from(form.querySelectorAll<HTMLElement>(".step-line[data-step-line]"));
-    const TOTAL_STEPS = 3;
-    const OPTIONAL_STEP = 2;
-    let currentStep = 1;
     let lastFocusedTrigger: HTMLElement | null = null;
     let activePlanContext: Record<string, string> | null = null;
     const DRAFT_KEY = "mychits_chit_registration_draft_v1";
 
     const getControl = (name: string) =>
       form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | RadioNodeList | null;
-
-    function getStepForField(name: string) {
-      const control = getControl(name);
-      const el =
-        control && typeof (control as Element).closest !== "function" && (control as RadioNodeList)[0]
-          ? ((control as RadioNodeList)[0] as Element)
-          : (control as Element | null);
-      const stepEl = el?.closest?.(".form-step[data-step]");
-      return stepEl ? Number(stepEl.getAttribute("data-step")) : 1;
-    }
 
     const todayIso = new Date().toISOString().split("T")[0];
     dobInput?.setAttribute("max", todayIso);
@@ -838,18 +383,7 @@
       });
     }
 
-    function syncDateBounds() {
-      if (endDateInput && startDateInput) {
-        if (startDateInput.value) {
-          endDateInput.min = startDateInput.value;
-        } else {
-          endDateInput.removeAttribute("min");
-        }
-      }
-    }
-
     syncDateEmptyAttrs();
-    syncDateBounds();
 
     const NUMBERS_GLOBAL_RE = /\p{N}/gu;
     const NUMBERS_TEST_RE = /\p{N}/u;
@@ -867,9 +401,6 @@
         v = v.replace(/\D/g, "");
       } else if (mode === "name") {
         v = v.replace(NUMBERS_GLOBAL_RE, "");
-      } else if (mode === "currency") {
-        const parts = v.replace(/[^0-9.,]/g, "").split(".");
-        v = parts.length > 1 ? `${parts[0]}.${parts.slice(1).join("")}` : parts[0];
       } else if (mode === "aadhar") {
         const digits = v.replace(/\D/g, "").slice(0, 12);
         v = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
@@ -967,14 +498,6 @@
         }
       }
 
-      const nomAgeVal = val("nomineeAge");
-      if (nomAgeVal) {
-        const n = parseInt(nomAgeVal, 10);
-        if (isNaN(n) || n < 0 || n > 120) {
-          errors.nomineeAge = "Age must be between 0 and 120.";
-        }
-      }
-
       const emailVal = val("email");
       if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
         errors.email = "Enter a valid email address.";
@@ -990,43 +513,7 @@
         errors.panNo = "Enter a valid PAN number (e.g., ABCDE1234F).";
       }
 
-      checkNameField("nomineeName", "Nominee name", false);
-      checkPhoneField("nomineeNumber", "nominee number");
-      checkNameField("nomineeGuardian", "Nominee Father / Husband's name");
-      checkNameField("nomineeRelation", "Relationship with subscriber");
-
-      if (val("nomineeAddress").length > 500) {
-        errors.nomineeAddress = "Address must be at most 500 characters.";
-      }
-
-      checkNameField("agentName", "Employee / Agent name");
-
-      if (val("branchName").length > 100) {
-        errors.branchName = "Branch name must be at most 100 characters.";
-      }
-
-      if (val("groupName").length > 100) {
-        errors.groupName = "Group name must be at most 100 characters.";
-      }
-
-      const startVal = val("startDate");
-      const endVal = val("endDate");
-      if (startVal && endVal && endVal < startVal) {
-        errors.endDate = "End Date cannot be earlier than Start Date.";
-      }
-
       return errors;
-    }
-
-    function validateStep(stepNum: number) {
-      const allErrors = validateForm();
-      const stepErrors: Record<string, string> = {};
-      Object.keys(allErrors).forEach((name) => {
-        if (getStepForField(name) === stepNum) {
-          stepErrors[name] = allErrors[name];
-        }
-      });
-      return stepErrors;
     }
 
     function setFieldError(name: string, message: string) {
@@ -1059,28 +546,18 @@
       }
     }
 
-    function clearStepErrors(stepNum: number) {
-      const panel = stepPanels.find((p) => Number(p.getAttribute("data-step")) === stepNum) || null;
-      clearContainerErrors(panel);
-      syncErrorBanner();
-    }
-
     function clearAllErrors() {
       clearContainerErrors(form);
       errorBanner.textContent = "";
       errorBanner.hidden = true;
     }
 
-    function showValidationErrors(errors: Record<string, string>, actionVerb = "continuing") {
+    function showValidationErrors(errors: Record<string, string>, actionVerb = "submitting") {
       const keys = Object.keys(errors);
       if (keys.length === 0) return false;
       keys.forEach((name) => setFieldError(name, errors[name]));
       errorBanner.textContent = `Please correct the ${keys.length} highlighted ${keys.length === 1 ? "field" : "fields"} above before ${actionVerb}.`;
       errorBanner.hidden = false;
-      const targetStep = getStepForField(keys[0]);
-      if (targetStep !== currentStep) {
-        setActiveStep(targetStep);
-      }
       const firstInvalid = getControl(keys[0]);
       const focusEl = (
         firstInvalid &&
@@ -1126,12 +603,6 @@
         target: permanentAddrInput,
         targetName: "permanentAddress",
       },
-      {
-        checkbox: sameAsSubAddressInput,
-        source: presentAddrInput,
-        target: nomineeAddrInput,
-        targetName: "nomineeAddress",
-      },
     ];
 
     function formatSyncedValue(
@@ -1169,10 +640,9 @@
 
       try {
         const payload: {
-          step: number;
           fields: Record<string, string>;
           checks: Record<string, boolean>;
-        } = { step: currentStep, fields: {}, checks: {} };
+        } = { fields: {}, checks: {} };
         const checkCounts: Record<string, number> = {};
         Array.from(form.elements).forEach((el) => {
           const ctrl = el as HTMLInputElement | HTMLTextAreaElement;
@@ -1218,17 +688,9 @@
       });
       if (target.type === "date") {
         syncDateEmptyAttrs();
-        syncDateBounds();
       }
       if (target.name) {
         setFieldError(target.name, "");
-        if (target.name === "startDate") {
-          const startVal = startDateInput?.value || "";
-          const endVal = endDateInput?.value || "";
-          if (!startVal || !endVal || endVal >= startVal) {
-            setFieldError("endDate", "");
-          }
-        }
         syncErrorBanner();
       }
       if (target === dobInput) {
@@ -1247,7 +709,6 @@
       });
       if (target.type === "date") {
         syncDateEmptyAttrs();
-        syncDateBounds();
       }
       if (target === dobInput) {
         syncDobToAge(false);
@@ -1258,10 +719,6 @@
           if (cb !== target) cb.checked = false;
         });
       }
-      if (target.name === "nomineeGuardianType") {
-        const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
-        if (nomGuard) nomGuard.placeholder = `Enter ${target.value}'s Name`;
-      }
       saveDraft();
     });
 
@@ -1269,226 +726,11 @@
       const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
       if (!target?.name) return;
       const trimmed = (target.value || "").trim();
-      if (!trimmed && target.name !== "endDate") return;
+      if (!trimmed) return;
       const errors = validateForm();
       if (errors[target.name]) {
         setFieldError(target.name, errors[target.name]);
       }
-      if (target.name === "startDate" && errors.endDate) {
-        setFieldError("endDate", errors.endDate);
-      }
-    });
-
-    const digitInputs = Array.from(form.querySelectorAll<HTMLInputElement>(".digit-input"));
-    digitInputs.forEach((input, idx) => {
-      input.addEventListener("input", () => {
-        applyInputFilter(input);
-        if (input.value.length > 1) {
-          input.value = input.value.slice(-1);
-        }
-        if (input.value.length === 1 && idx < digitInputs.length - 1) {
-          digitInputs[idx + 1].focus();
-        }
-        saveDraft();
-      });
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Backspace" && !input.value && idx > 0) {
-          digitInputs[idx - 1].focus();
-        } else if (e.key === "ArrowLeft" && idx > 0 && input.selectionStart === 0) {
-          e.preventDefault();
-          digitInputs[idx - 1].focus();
-        } else if (
-          e.key === "ArrowRight" &&
-          idx < digitInputs.length - 1 &&
-          input.selectionStart === input.value.length
-        ) {
-          e.preventDefault();
-          digitInputs[idx + 1].focus();
-        }
-      });
-      input.addEventListener("paste", (e) => {
-        const pasted =
-          e.clipboardData?.getData("text")?.replace(/\D/g, "") || "";
-        if (!pasted) return;
-        e.preventDefault();
-        let lastIdx = idx;
-        for (let i = 0; i < pasted.length && idx + i < digitInputs.length; i++) {
-          lastIdx = idx + i;
-          digitInputs[lastIdx].value = pasted[i];
-        }
-        const nextFocus = lastIdx < digitInputs.length - 1 ? lastIdx + 1 : lastIdx;
-        digitInputs[nextFocus].focus();
-        saveDraft();
-      });
-    });
-
-    const sigPads = ["empSigCanvas", "applicantSigCanvas"].map((id) => {
-      const canvas = document.getElementById(id) as HTMLCanvasElement;
-      const wrap = canvas.closest(".sig-pad-wrap");
-      const ctx = canvas.getContext("2d")!;
-      let drawing = false;
-      let lastWidth = 0;
-
-      const syncCanvasSize = () => {
-        const rect = canvas.getBoundingClientRect();
-        if (!rect.width || !rect.height) return;
-        if (Math.abs(rect.width - lastWidth) < 2) return;
-        const snapshot = lastWidth > 0 ? canvas.toDataURL() : null;
-        lastWidth = rect.width;
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = Math.round(rect.width * dpr);
-        canvas.height = Math.round(rect.height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.lineWidth = 1.8;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#1a1612";
-        if (snapshot) {
-          const img = new Image();
-          img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
-          img.src = snapshot;
-        }
-      };
-
-      const getPos = (e: PointerEvent) => {
-        const rect = canvas.getBoundingClientRect();
-        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      };
-
-      canvas.addEventListener("pointerdown", (e) => {
-        syncCanvasSize();
-        drawing = true;
-        wrap?.classList.add("has-signature");
-        canvas.setPointerCapture(e.pointerId);
-        const p = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      });
-
-      canvas.addEventListener("pointermove", (e) => {
-        if (!drawing) return;
-        const p = getPos(e);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      });
-
-      const stopDraw = () => {
-        drawing = false;
-      };
-      canvas.addEventListener("pointerup", stopDraw);
-      canvas.addEventListener("pointercancel", stopDraw);
-
-      const clearPad = () => {
-        ctx.save();
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.restore();
-        wrap?.classList.remove("has-signature");
-      };
-
-      const getDataUrl = () => {
-        if (!wrap?.classList.contains("has-signature")) return "";
-        return canvas.toDataURL("image/png");
-      };
-
-      syncCanvasSize();
-      window.addEventListener("resize", syncCanvasSize);
-
-      return { id, clearPad, syncCanvasSize, getDataUrl };
-    });
-
-    const syncAllSigPads = () => sigPads.forEach((p) => p.syncCanvasSize());
-    window.addEventListener("beforeprint", syncAllSigPads);
-
-    function setActiveStep(
-      step: number,
-      { persist = true, scrollTop = false }: { persist?: boolean; scrollTop?: boolean } = {}
-    ) {
-      const next = Math.min(TOTAL_STEPS, Math.max(1, Number(step) || 1));
-      currentStep = next;
-
-      stepPanels.forEach((panel) => {
-        panel.hidden = Number(panel.getAttribute("data-step")) !== currentStep;
-      });
-
-      stepButtons.forEach((btn) => {
-        const btnStep = Number(btn.getAttribute("data-step-btn"));
-        btn.classList.toggle("is-completed", btnStep < currentStep);
-        btn.classList.toggle("is-active", btnStep === currentStep);
-        if (btnStep === currentStep) {
-          btn.setAttribute("aria-current", "step");
-        } else {
-          btn.removeAttribute("aria-current");
-        }
-      });
-
-      stepLines.forEach((line) => {
-        const lineStep = Number(line.getAttribute("data-step-line"));
-        line.classList.toggle("is-completed", lineStep < currentStep);
-      });
-
-      if (prevStepBtn) prevStepBtn.hidden = currentStep === 1;
-      if (skipStepBtn) skipStepBtn.hidden = currentStep !== OPTIONAL_STEP;
-      if (nextStepBtn) nextStepBtn.hidden = currentStep === TOTAL_STEPS;
-      if (submitBtn) submitBtn.hidden = currentStep !== TOTAL_STEPS;
-
-      if (currentStep === 3) {
-        syncAllSigPads();
-        if (typeof requestAnimationFrame === "function") {
-          requestAnimationFrame(syncAllSigPads);
-        }
-      }
-      if (persist) saveDraft();
-      if (scrollTop) {
-        document.getElementById("formStepper")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
-      }
-    }
-
-    nextStepBtn?.addEventListener("click", () => {
-      clearStepErrors(currentStep);
-      successBanner.hidden = true;
-      const stepErrors = validateStep(currentStep);
-      if (showValidationErrors(stepErrors, "continuing")) return;
-      setActiveStep(currentStep + 1, { scrollTop: true });
-    });
-
-    skipStepBtn?.addEventListener("click", () => {
-      clearStepErrors(OPTIONAL_STEP);
-      successBanner.hidden = true;
-      setActiveStep(OPTIONAL_STEP + 1, { scrollTop: true });
-    });
-
-    prevStepBtn?.addEventListener("click", () => {
-      errorBanner.hidden = true;
-      successBanner.hidden = true;
-      setActiveStep(currentStep - 1, { scrollTop: true });
-    });
-
-    stepButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetStep = Number(btn.getAttribute("data-step-btn"));
-        if (!targetStep || targetStep === currentStep) return;
-        successBanner.hidden = true;
-        if (targetStep < currentStep) {
-          errorBanner.hidden = true;
-          setActiveStep(targetStep, { scrollTop: true });
-          return;
-        }
-        for (let s = currentStep; s < targetStep; s++) {
-          clearStepErrors(s);
-          const stepErrors = validateStep(s);
-          if (showValidationErrors(stepErrors, "continuing")) return;
-        }
-        setActiveStep(targetStep, { scrollTop: true });
-      });
-    });
-
-    form.querySelectorAll<HTMLElement>("[data-clear-sig]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.getAttribute("data-clear-sig");
-        const pad = sigPads.find((p) => p.id === targetId);
-        if (pad) pad.clearPad();
-      });
     });
 
     function applyPlanPrefill(planData: Record<string, string>) {
@@ -1531,57 +773,8 @@
         });
       }
 
-      const setFieldVal = (name: string, val: string) => {
-        const ctrl = getControl(name);
-        if (ctrl && "value" in ctrl) {
-          ctrl.value = val;
-        }
-      };
-
-      if (chitValue) {
-        setFieldVal("chitValue", chitValue);
-        setFieldVal("declGroupRs", chitValue);
-      }
-      if (monthly) {
-        setFieldVal("monthlySubAmt", monthly);
-        setFieldVal("declAdvRs", monthly);
-      }
-      if (planName) {
-        setFieldVal("groupName", `${schemeTitle} - ${planName}`);
-      }
-
-      const monthlyRadio = form?.querySelector<HTMLInputElement>('input[name="payFreq"][value="Monthly"]');
-      if (monthlyRadio && !form?.querySelector('input[name="payFreq"]:checked')) {
-        monthlyRadio.checked = true;
-      }
-
       saveDraft();
     }
-
-    clearBtn.addEventListener("click", () => {
-      form.reset();
-      syncDateEmptyAttrs();
-      syncDateBounds();
-      const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
-      if (nomGuard) nomGuard.placeholder = "Enter Father or Husband's Name";
-      sigPads.forEach((p) => p.clearPad());
-      clearAllErrors();
-      successBanner.hidden = true;
-      setActiveStep(1, { persist: false });
-      try {
-        localStorage.removeItem(DRAFT_KEY);
-      } catch {
-        // Ignore storage restrictions
-      }
-      if (activePlanContext) {
-        applyPlanPrefill(activePlanContext);
-      }
-    });
-
-    printBtn.addEventListener("click", () => {
-      syncAllSigPads();
-      window.print();
-    });
 
     function showFormView() {
       if (successView) successView.hidden = true;
@@ -1589,14 +782,12 @@
     }
 
     function showSuccessView(
-      subName: string,
-      contactNo: string,
-      grpName: string,
+      payload: ReturnType<typeof buildWebsiteEnrollPayload>,
       enrollCode = ""
     ) {
       const schemeTitle = activePlanContext?.schemeTitle || "Gold Saving Chit Scheme";
       const planName = activePlanContext?.planName || "";
-      const planDisplay = planName ? `${schemeTitle} — ${planName}` : grpName || schemeTitle;
+      const planDisplay = planName ? `${schemeTitle} — ${planName}` : payload.group_name || schemeTitle;
       const chitValue = activePlanContext?.chitValue || "";
       const monthly = activePlanContext?.monthly || "";
 
@@ -1623,15 +814,15 @@
         };
 
         appendText("Thank you");
-        if (subName) {
+        if (payload.subscriber_name) {
           appendText(", ");
-          appendStrong(subName);
+          appendStrong(payload.subscriber_name);
         }
         appendText("! Your enrollment request for ");
         appendStrong(chitFmt ? `${planDisplay} (${chitFmt})` : planDisplay);
-        if (contactNo) {
+        if (payload.contact_no) {
           appendText(" with mobile number ");
-          appendStrong(contactNo);
+          appendStrong(payload.contact_no);
         }
         appendText(" has been recorded.");
         if (enrollCode) {
@@ -1647,8 +838,18 @@
           `Plan: ${planDisplay}`,
           chitFmt ? `Chit Value: ${chitFmt}` : "",
           monthlyFmt ? `Monthly Installment: ${monthlyFmt}` : "",
-          subName ? `Subscriber Name: ${subName}` : "",
-          contactNo ? `Mobile Number: ${contactNo}` : "",
+          enrollCode ? `Reference ID: ${enrollCode}` : "",
+          payload.subscriber_name ? `Subscriber Name: ${payload.subscriber_name}` : "",
+          payload.contact_no ? `Contact No: ${payload.contact_no}` : "",
+          payload.whatsapp_no ? `WhatsApp No: ${payload.whatsapp_no}` : "",
+          payload.email ? `Email: ${payload.email}` : "",
+          payload.present_address ? `Present Address: ${payload.present_address}` : "",
+          payload.permanent_address ? `Permanent Address: ${payload.permanent_address}` : "",
+          payload.dob ? `Date of Birth: ${payload.dob}` : "",
+          payload.age ? `Age: ${payload.age}` : "",
+          payload.sub_gender ? `Gender: ${payload.sub_gender}` : "",
+          payload.aadhar_no ? `Aadhar No: ${payload.aadhar_no}` : "",
+          payload.pan_no ? `PAN No: ${payload.pan_no}` : "",
         ].filter(Boolean);
         whatsappBtn.href = `https://wa.me/919483900777?text=${encodeURIComponent(lines.join("\n"))}`;
       }
@@ -1662,13 +863,8 @@
     function resetApplicationState() {
       form?.reset();
       syncDateEmptyAttrs();
-      syncDateBounds();
-      const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
-      if (nomGuard) nomGuard.placeholder = "Enter Father or Husband's Name";
-      sigPads.forEach((p) => p.clearPad());
       clearAllErrors();
       successBanner.hidden = true;
-      setActiveStep(1, { persist: false });
       try {
         localStorage.removeItem(DRAFT_KEY);
       } catch {
@@ -1702,17 +898,16 @@
     }
 
     function buildWebsiteEnrollPayload() {
-      const periods = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"]
-        .map((name) => getFieldValue(name))
-        .join("");
-
-      const empSigPad = sigPads.find((p) => p.id === "empSigCanvas");
-      const applicantSigPad = sigPads.find((p) => p.id === "applicantSigCanvas");
+      const schemeTitle = activePlanContext?.schemeTitle || "";
+      const planName = activePlanContext?.planName || "";
+      const groupName = planName
+        ? `${schemeTitle || "Gold Saving Chit Scheme"} - ${planName}`
+        : schemeTitle;
 
       return {
         selected_plan_id: selectedPlanIdInput?.value || activePlanContext?.planId || "",
-        scheme_title: activePlanContext?.schemeTitle || "",
-        plan_name: activePlanContext?.planName || "",
+        scheme_title: schemeTitle,
+        plan_name: planName,
         duration_months: activePlanContext?.duration || "",
 
         subscriber_name: getFieldValue("subscriberName"),
@@ -1729,39 +924,39 @@
         aadhar_no: getFieldValue("aadharNo"),
         pan_no: getFieldValue("panNo").toUpperCase(),
 
-        nominee_name: getFieldValue("nomineeName"),
-        nominee_number: getFieldValue("nomineeNumber"),
-        nominee_guardian_type: getCheckedValue("nomineeGuardianType"),
-        nominee_guardian: getFieldValue("nomineeGuardian"),
-        nominee_address: getFieldValue("nomineeAddress"),
-        same_as_sub_address: isFieldChecked("sameAsSubAddress"),
-        nominee_relation: getFieldValue("nomineeRelation"),
-        nominee_age: getFieldValue("nomineeAge"),
-        nom_gender: getCheckedValue("nomGender"),
+        nominee_name: "",
+        nominee_number: "",
+        nominee_guardian_type: "",
+        nominee_guardian: "",
+        nominee_address: "",
+        same_as_sub_address: false,
+        nominee_relation: "",
+        nominee_age: "",
+        nom_gender: "",
 
-        agent_name: getFieldValue("agentName"),
-        branch_name: getFieldValue("branchName"),
-        branch_code: getFieldValue("branchCode"),
-        chit_value: getFieldValue("chitValue"),
-        periods,
-        group_name: getFieldValue("groupName"),
-        chit_status: getCheckedValue("chitStatus"),
-        start_date: getFieldValue("startDate"),
-        end_date: getFieldValue("endDate"),
-        monthly_sub_amt: getFieldValue("monthlySubAmt"),
-        reg_fees: getFieldValue("regFees"),
-        pay_freq: getCheckedValue("payFreq"),
-        pay_mode_cash: isFieldChecked("payModeCash"),
-        fam_existing: getCheckedValue("famExisting"),
-        fam_gender: getCheckedValue("famGender"),
-        self_existing: getCheckedValue("selfExisting"),
-        self_gender: getCheckedValue("selfGender"),
-        decl_group_rs: getFieldValue("declGroupRs"),
-        decl_adv_rs: getFieldValue("declAdvRs"),
-        emp_signature: empSigPad?.getDataUrl() || "",
-        emp_approval_date: getFieldValue("empApprovalDate"),
-        applicant_signature: applicantSigPad?.getDataUrl() || "",
-        applicant_sign_date: getFieldValue("applicantSignDate"),
+        agent_name: "",
+        branch_name: "",
+        branch_code: "",
+        chit_value: activePlanContext?.chitValue || "",
+        periods: "",
+        group_name: groupName,
+        chit_status: "",
+        start_date: "",
+        end_date: "",
+        monthly_sub_amt: activePlanContext?.monthly || "",
+        reg_fees: "",
+        pay_freq: activePlanContext?.monthly ? "Monthly" : "",
+        pay_mode_cash: false,
+        fam_existing: "",
+        fam_gender: "",
+        self_existing: "",
+        self_gender: "",
+        decl_group_rs: activePlanContext?.chitValue || "",
+        decl_adv_rs: activePlanContext?.monthly || "",
+        emp_signature: "",
+        emp_approval_date: "",
+        applicant_signature: "",
+        applicant_sign_date: "",
       };
     }
 
@@ -1796,12 +991,7 @@
         }
 
         const enrollCode = result?.data?.website_enroll_code || "";
-        showSuccessView(
-          payload.subscriber_name,
-          payload.contact_no,
-          payload.group_name,
-          enrollCode
-        );
+        showSuccessView(payload, enrollCode);
       } catch (err) {
         const message =
           err instanceof Error && err.message
@@ -1818,11 +1008,6 @@
       }
     });
 
-    successPrintBtn?.addEventListener("click", () => {
-      syncAllSigPads();
-      window.print();
-    });
-
     doneBtn?.addEventListener("click", () => {
       resetApplicationState();
       showFormView();
@@ -1835,14 +1020,10 @@
     });
 
     (function restoreDraft() {
-      let restoredStep = 1;
       try {
         const raw = localStorage.getItem(DRAFT_KEY);
         if (raw) {
           const payload = JSON.parse(raw);
-          if (payload && Number.isInteger(payload.step)) {
-            restoredStep = Math.min(TOTAL_STEPS, Math.max(1, payload.step));
-          }
           const checkCounts: Record<string, number> = {};
           Array.from(form.elements).forEach((el) => {
             const ctrl = el as HTMLInputElement | HTMLTextAreaElement;
@@ -1858,19 +1039,12 @@
               ctrl.value = payload.fields[ctrl.name];
             }
           });
-          const checkedGuard = form.querySelector<HTMLInputElement>('input[name="nomineeGuardianType"]:checked');
-          if (checkedGuard) {
-            const nomGuard = document.getElementById("nomineeGuardian") as HTMLInputElement | null;
-            if (nomGuard) nomGuard.placeholder = `Enter ${checkedGuard.value}'s Name`;
-          }
         }
       } catch {
         // Ignore storage / JSON parse errors
       }
       syncDateEmptyAttrs();
-      syncDateBounds();
       syncAllCheckedPairs();
-      setActiveStep(restoredStep, { persist: false });
     })();
 
     function openEnrollModal(planData: Record<string, string>, trigger?: HTMLElement | null) {
@@ -1879,7 +1053,6 @@
       applyPlanPrefill(planData);
       clearAllErrors();
       successBanner.hidden = true;
-      setActiveStep(1, { persist: false });
 
       overlay?.classList.add("is-open");
       overlay?.setAttribute("aria-hidden", "false");
@@ -1889,7 +1062,6 @@
       if (modalBody) modalBody.scrollTop = 0;
 
       requestAnimationFrame(() => {
-        syncAllSigPads();
         const firstField = document.getElementById("subscriberName") as HTMLInputElement | null;
         (firstField || closeBtn)?.focus?.({ preventScroll: true });
       });
@@ -2177,7 +1349,7 @@
 
   .enroll-success-summary {
     max-width: 520px;
-    margin: 0 auto 22px;
+    margin: 0 auto 10px;
     font-size: 14px;
     line-height: 1.6;
     color: #4a353d;
@@ -2186,6 +1358,18 @@
   .enroll-success-summary :global(strong) {
     color: #230f16;
     font-weight: 700;
+  }
+
+  .enroll-success-whatsapp-note {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #166534;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 8px 12px;
   }
 
   .enroll-success-actions {
@@ -2403,7 +1587,7 @@
     padding: 10px 8px 16px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
   }
 
   /* Header */
@@ -2490,8 +1674,25 @@
     font-weight: 800;
     letter-spacing: 0.45px;
     padding: 8px 10px;
-    margin: 4px 0 12px;
+    margin: 4px 0 8px;
     text-transform: uppercase;
+  }
+
+  .form-guide-note {
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    background: #fdf4f7;
+    border: 1px solid #ebd2dc;
+    border-left: 3.5px solid var(--accent-bright);
+    border-radius: 3px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #3d1b28;
+  }
+
+  .form-guide-note strong {
+    color: var(--accent);
+    font-weight: 700;
   }
 
   /* Section Tab Header */
@@ -3133,8 +2334,15 @@
     max-width: 210mm;
     margin: 14px auto 0;
     display: flex;
-    flex-direction: column-reverse;
+    flex-direction: column;
     gap: 10px;
+  }
+
+  .actions-hint {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #5c3c48;
   }
 
   .actions-left,

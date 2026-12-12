@@ -12,9 +12,36 @@ const features = [
 ---
 
 <section class="app-promo">
-  <!-- Soft floating gold circles -->
+  <!-- Soft floating gold circles & subtle corner highlight -->
   <div class="glow glow-one" aria-hidden="true"></div>
   <div class="glow glow-two" aria-hidden="true"></div>
+  <div class="hero-accent-arc" aria-hidden="true"></div>
+
+  <!-- Decorative bottom gold ribbon wave -->
+  <svg
+    class="gold-wave-bg"
+    viewBox="0 0 1440 120"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="appPromoWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f3d77a" stop-opacity="0.9" />
+        <stop offset="35%" stop-color="#c99722" stop-opacity="0.7" />
+        <stop offset="68%" stop-color="#f6df8c" stop-opacity="0.85" />
+        <stop offset="100%" stop-color="#b88418" stop-opacity="0.75" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M0,74 C240,118 520,104 820,62 C1060,28 1270,34 1440,58 L1440,120 L0,120 Z"
+      fill="url(#appPromoWaveGrad)"
+      opacity="0.22"
+    />
+    <path
+      d="M0,84 C260,122 540,106 840,66 C1080,34 1280,44 1440,68 L1440,86 C1270,62 1070,50 830,82 C530,122 250,132 0,96 Z"
+      fill="url(#appPromoWaveGrad)"
+    />
+  </svg>
 
   <div class="container promo-inner">
     <div class="promo-content">
@@ -32,7 +59,7 @@ const features = [
         </span>
       </h2>
 
-      <p class="rv" style="--d:0.7">
+      <p class="promo-desc rv" style="--d:0.7">
         Join the Suvarna Bhagya Scheme, pay installments, track your progress,
         download receipts, and manage everything securely from the Mobile App.
       </p>
@@ -40,10 +67,12 @@ const features = [
       <ul class="app-features">
         {features.map((text, i) => (
           <li class="rv rv-left" style={`--d:${(0.9 + i * 0.1).toFixed(2)}`}>
-            <svg class="icon-svg icon-sm" viewBox="0 0 24 24">
-              <path d="M5 13l4 4L19 7"></path>
-            </svg>{" "}
-            {text}
+            <span class="check-circle" aria-hidden="true">
+              <svg class="icon-svg icon-sm" viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+              </svg>
+            </span>
+            <span>{text}</span>
           </li>
         ))}
       </ul>
@@ -54,7 +83,7 @@ const features = [
           target="_blank"
           rel="noopener"
           class="store-badge rv rv-pop"
-          style="--d:1.6"
+          style="--d:1.4"
         >
           <img
             src="/images/playstore.jpg"
@@ -62,25 +91,31 @@ const features = [
             height="48"
           />
         </a>
+
+        <span class="actions-divider rv" style="--d:1.45" aria-hidden="true"></span>
+
+        <!-- QR code block -->
+        <div class="qr-block rv" style="--d:1.5">
+          <div class="qr-wrap">
+            <img src="/images/QR.JPG" alt="Scan to Download" class="qr-img" />
+          </div>
+          <div class="qr-text">
+            <strong>Scan to Download</strong>
+            <p>Point your phone camera and get the app</p>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="promo-image">
-      <!-- Phone -->
+      <!-- Phone mockup -->
       <div class="phone-slide rv rv-right" style="--d:0.3">
         <div class="phone-wrap">
-          <img src="/images/mobile.png" alt="Suvarna Bhagya App" class="app-img" />
-        </div>
-      </div>
-
-      <!-- QR code block -->
-      <div class="qr-block rv" style="--d:1.4">
-        <div class="qr-wrap">
-          <img src="/images/QR.JPG" alt="Scan to Download" class="qr-img" />
-        </div>
-        <div class="qr-text">
-          <strong>Scan to Download</strong>
-          <p>Point your phone camera at the QR code to get the App</p>
+          <img
+            src="/images/mobile1.png"
+            alt="Suvarna Bhagya Mobile App"
+            class="app-img"
+          />
         </div>
       </div>
     </div>
@@ -120,27 +155,36 @@ const features = [
 <style>
   .app-promo {
     position: relative;
-    background-color: var(--color-burgundy);
-    padding: 5rem 0;
+    background: radial-gradient(
+        circle at 75% 42%,
+        rgba(182, 24, 82, 0.42) 0%,
+        transparent 52%
+      ),
+      linear-gradient(115deg, #4b071c 0%, #6b0f2a 50%, #5a0a23 100%);
+    padding: 4.5rem 0 0;
     overflow: hidden;
     color: var(--color-ivory);
   }
 
   .promo-inner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 2.5rem;
+    align-items: end;
   }
 
-  /* ---------- Background glow circles ---------- */
+  .promo-content {
+    padding-bottom: 4.5rem;
+  }
+
+  /* ---------- Background glow circles & decorative wave ---------- */
   .glow {
     position: absolute;
     border-radius: 50%;
     background: #d5ad32;
-    opacity: 0.07;
+    opacity: 0.08;
     pointer-events: none;
   }
   .glow-one {
@@ -151,11 +195,37 @@ const features = [
     animation: drift 10s ease-in-out infinite;
   }
   .glow-two {
-    width: 260px;
-    height: 260px;
-    bottom: -100px;
-    right: -70px;
+    width: 280px;
+    height: 280px;
+    bottom: -90px;
+    right: -60px;
     animation: drift 8s ease-in-out infinite reverse;
+  }
+  .hero-accent-arc {
+    position: absolute;
+    top: -140px;
+    right: -120px;
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(229, 98, 45, 0.25) 0%,
+      rgba(213, 173, 50, 0.14) 45%,
+      transparent 70%
+    );
+    border: 1.5px solid rgba(243, 215, 122, 0.28);
+    pointer-events: none;
+  }
+  .gold-wave-bg {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 92px;
+    z-index: 1;
+    pointer-events: none;
   }
   @keyframes drift {
     0%, 100% { transform: translate(0, 0); }
@@ -174,13 +244,15 @@ const features = [
 
   .promo-content h2 {
     color: var(--color-ivory);
-    font-size: 2.5rem;
-    line-height: 1.2;
-    margin-bottom: 1.5rem;
+    font-size: 2.75rem;
+    line-height: 1.16;
+    margin-bottom: 1.35rem;
   }
 
   .line {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.26em;
   }
 
   /* Word-by-word reveal */
@@ -225,9 +297,11 @@ const features = [
     to { background-position: -100% center; }
   }
 
-  .promo-content p {
-    color: rgba(255, 255, 255, 0.8);
-    margin-bottom: 2rem;
+  .promo-desc {
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 1.85rem;
+    max-width: 540px;
+    line-height: 1.65;
   }
 
   /* ---------- Generic scroll reveal ---------- */
@@ -258,18 +332,31 @@ const features = [
     list-style: none;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.8rem;
-    margin-bottom: 2.5rem;
+    gap: 0.85rem 1.25rem;
+    margin-bottom: 2.25rem;
   }
   .app-features li {
     display: flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
+    gap: 10px;
+    font-size: 0.92rem;
     color: var(--color-ivory);
   }
+  .check-circle {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(213, 173, 50, 0.8);
+    background: rgba(213, 173, 50, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
   .app-features .icon-svg {
-    color: var(--color-gold);
+    width: 12px;
+    height: 12px;
+    color: #f3d77a;
     flex-shrink: 0;
   }
 
@@ -287,21 +374,24 @@ const features = [
     transition-delay: calc(var(--d, 0) * 1s + 0.3s);
   }
 
-  /* ---------- Store badge ---------- */
+  /* ---------- Store badge + QR inline row ---------- */
   .download-actions {
     display: flex;
-    gap: 1rem;
+    align-items: center;
+    gap: 1.25rem;
     flex-wrap: wrap;
   }
   .store-badge {
     display: inline-block;
     border-radius: 8px;
+    flex-shrink: 0;
   }
   .store-badge img {
     display: block;
-    height: 48px;
+    height: 52px;
     width: auto;
     border-radius: 8px;
+    border: 1px solid rgba(213, 173, 50, 0.45);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
   .store-badge:hover img {
@@ -316,72 +406,85 @@ const features = [
     50% { box-shadow: 0 0 0 8px rgba(213, 173, 50, 0.22); }
   }
 
-  /* ---------- Phone ---------- */
+  .actions-divider {
+    width: 1px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.24);
+    flex-shrink: 0;
+  }
+
+  /* ---------- Phone mockup (seamless cutout, no box card) ---------- */
   .promo-image {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
+    justify-content: center;
+    align-items: flex-end;
+    padding-bottom: 0.4rem;
+  }
+
+  .phone-slide {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
 
   .phone-wrap {
     position: relative;
-    animation: phoneFloat 6s ease-in-out infinite;
+    width: 100%;
+    max-width: 470px;
   }
 
-  /* pulsing gold glow behind the phone */
+  /* warm radial gold glow behind the phone & pot */
   .phone-wrap::before {
     content: "";
     position: absolute;
-    inset: -40px;
+    inset: 10% -6% 4%;
     border-radius: 50%;
     background: radial-gradient(
       circle,
-      rgba(213, 173, 50, 0.3),
-      transparent 65%
+      rgba(229, 152, 42, 0.36) 0%,
+      rgba(213, 173, 50, 0.16) 45%,
+      transparent 72%
     );
-    animation: glowPulse 3.5s ease-in-out infinite;
+    filter: blur(18px);
+    animation: glowPulse 4s ease-in-out infinite;
+    pointer-events: none;
   }
 
   .app-img {
     position: relative;
+    z-index: 1;
     width: 100%;
-    max-width: 280px;
+    height: auto;
     display: block;
     margin: 0 auto;
-    border-radius: 28px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    filter: drop-shadow(0 20px 34px rgba(18, 2, 8, 0.55));
+    -webkit-mask-image: linear-gradient(to bottom, #000000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000000 88%, transparent 100%);
   }
 
-  @keyframes phoneFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
   @keyframes glowPulse {
-    0%, 100% { opacity: 0.55; transform: scale(0.95); }
-    50% { opacity: 1; transform: scale(1.05); }
+    0%, 100% { opacity: 0.65; transform: scale(0.97); }
+    50% { opacity: 1; transform: scale(1.04); }
   }
 
   /* ---------- QR block ---------- */
   .qr-block {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 10px;
-    padding: 0.8rem 1.2rem;
-    max-width: 320px;
+    gap: 0.85rem;
+    max-width: 280px;
   }
 
   .qr-wrap {
     position: relative;
     flex-shrink: 0;
-    width: 80px;
-    height: 80px;
-    border-radius: 6px;
+    width: 72px;
+    height: 72px;
+    border-radius: 8px;
     background: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.9);
     overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   }
   .qr-img {
     width: 100%;
@@ -413,50 +516,79 @@ const features = [
     100% { top: calc(100% - 3px); opacity: 0; }
   }
 
+  .qr-text {
+    text-align: left;
+  }
   .qr-text strong {
     display: block;
-    color: var(--color-gold);
-    font-size: 0.9rem;
-    margin-bottom: 2px;
+    color: #f3d77a;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
   }
   .qr-text p {
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.82);
     margin: 0;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
+    .app-promo {
+      padding: 3.5rem 0 0;
+    }
     .promo-inner {
       grid-template-columns: 1fr;
       text-align: center;
+      gap: 1.5rem;
+    }
+    .promo-content {
+      padding-bottom: 0.5rem;
+    }
+    .line {
+      justify-content: center;
+    }
+    .promo-desc {
+      margin-left: auto;
+      margin-right: auto;
     }
     .app-features {
       text-align: left;
-      max-width: 400px;
+      max-width: 440px;
       margin: 0 auto 2rem;
     }
     .download-actions {
       justify-content: center;
     }
     .promo-image {
-      margin-top: 2rem;
+      margin-top: 0.5rem;
+    }
+    .phone-wrap {
+      max-width: 390px;
     }
     .anim .rv-right {
       transform: translateY(50px);
     }
   }
-  @media (max-width: 500px) {
+  @media (max-width: 560px) {
     .promo-content h2 {
-      font-size: 1.9rem;
+      font-size: 1.95rem;
     }
     .app-features {
       grid-template-columns: 1fr;
     }
-    .qr-block {
+    .actions-divider {
+      display: none;
+    }
+    .download-actions {
       flex-direction: column;
-      text-align: center;
+      gap: 1rem;
+    }
+    .qr-block {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
     }
   }
 
@@ -464,7 +596,6 @@ const features = [
   @media (prefers-reduced-motion: reduce) {
     .glow,
     .shimmer,
-    .phone-wrap,
     .phone-wrap::before,
     .store-badge,
     .qr-wrap::after {
