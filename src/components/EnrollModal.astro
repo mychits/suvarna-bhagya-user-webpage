@@ -22,16 +22,35 @@
         <div class="enroll-modal-chips" id="enrollPlanChips"></div>
       </div>
 
-      <button
-        type="button"
-        id="closeEnrollModal"
-        class="enroll-modal-close"
-        aria-label="Close enrollment form"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18 6 6 18M6 6l12 12" />
-        </svg>
-      </button>
+      <div class="enroll-modal-topbar-actions">
+        <button
+          type="button"
+          id="shareEnrollLinkBtn"
+          class="enroll-modal-share"
+          aria-label="Share enrollment link"
+          title="Copy or share direct enrollment link"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3" />
+            <circle cx="6" cy="12" r="3" />
+            <circle cx="18" cy="19" r="3" />
+            <path d="M8.59 13.51 15.42 17.49" />
+            <path d="M15.41 6.51 8.59 10.49" />
+          </svg>
+          <span id="shareEnrollLinkLabel">Share Link</span>
+        </button>
+
+        <button
+          type="button"
+          id="closeEnrollModal"
+          class="enroll-modal-close"
+          aria-label="Close enrollment form"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="enroll-modal-body" id="enrollModalBody">
@@ -65,9 +84,9 @@
               <div class="main-banner">APPLICATION FORM FOR GOLD SAVING CHIT REGISTRATION</div>
 
               <p class="form-guide-note">
-                <strong>How to fill:</strong> Enter your basic details below (fields marked
-                <span class="req-mark">*</span> are required), then click <strong>Submit Application</strong>.
-                After submitting, you can also send your details on WhatsApp.
+                <strong>How to fill:</strong> Enter your Name and Contact Number (fields marked
+                <span class="req-mark">*</span> are required; Date of Birth, Age, and Gender are optional), then click
+                <strong>Submit Application</strong>. After submitting, you can also send your details on WhatsApp.
               </p>
 
               <!-- DETAILS OF SUBSCRIBER (BASIC INFORMATION) -->
@@ -97,102 +116,32 @@
 
                   <!-- Row 2 -->
                   <div class="row-box">
-                    <div class="cell cell-col" style="--cell-w: 50%;">
-                      <div class="cell-head">
-                        <label class="lbl" for="contactNo">
-                          Contact No.<span class="req-mark" aria-hidden="true">*</span>
-                        </label>
-                      </div>
+                    <div class="cell" style="--cell-w: 100%;">
+                      <label class="lbl" for="contactNo">
+                        Contact No.<span class="req-mark" aria-hidden="true">*</span>
+                      </label>
                       <input
                         id="contactNo"
                         type="tel"
                         inputmode="numeric"
                         maxlength="10"
                         data-filter="digits"
-                        class="field-input phone-box-input"
+                        class="field-input"
                         name="contactNo"
                         placeholder="Enter 10-digit Mobile Number"
                       />
                       <span class="field-error" id="err-contactNo" role="alert" hidden></span>
                     </div>
-                    <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
-                      <div class="cell-head">
-                        <label class="lbl" for="whatsappNo">WhatsApp No.</label>
-                        <label class="check-item same-contact-check">
-                          <input id="sameAsContact" type="checkbox" name="sameAsContact" value="Yes" />
-                          Same as contact
-                        </label>
-                      </div>
-                      <input
-                        id="whatsappNo"
-                        type="tel"
-                        inputmode="numeric"
-                        maxlength="10"
-                        data-filter="digits"
-                        class="field-input phone-box-input"
-                        name="whatsappNo"
-                        placeholder="Enter 10-digit WhatsApp Number"
-                      />
-                      <span class="field-error" id="err-whatsappNo" role="alert" hidden></span>
-                    </div>
-                  </div>
-
-                  <div class="row-box">
-                    <div class="cell" style="--cell-w: 100%;">
-                      <label class="lbl" for="email">Email:</label>
-                      <input
-                        id="email"
-                        type="email"
-                        class="field-input"
-                        name="email"
-                        placeholder="Enter Email Address (Optional)"
-                      />
-                      <span class="field-error" id="err-email" role="alert" hidden></span>
-                    </div>
                   </div>
 
                   <!-- Row 3 -->
                   <div class="row-box">
-                    <div class="cell cell-col" style="--cell-w: 50%;">
-                      <div class="cell-head">
-                        <label class="lbl" for="presentAddress">Present Address / Communication Address</label>
-                      </div>
-                      <textarea
-                        id="presentAddress"
-                        maxlength="200"
-                        class="field-textarea"
-                        name="presentAddress"
-                        placeholder="Enter Present Address"
-                      ></textarea>
-                      <span class="field-error" id="err-presentAddress" role="alert" hidden></span>
-                    </div>
-                    <div class="cell cell-col has-left-border" style="--cell-w: 50%;">
-                      <div class="cell-head">
-                        <label class="lbl" for="permanentAddress">Permanent Address</label>
-                        <label class="check-item same-contact-check">
-                          <input id="sameAsPresent" type="checkbox" name="sameAsPresent" value="Yes" />
-                          Same as present
-                        </label>
-                      </div>
-                      <textarea
-                        id="permanentAddress"
-                        maxlength="200"
-                        class="field-textarea"
-                        name="permanentAddress"
-                        placeholder="Enter Permanent Address"
-                      ></textarea>
-                      <span class="field-error" id="err-permanentAddress" role="alert" hidden></span>
-                    </div>
-                  </div>
-
-                  <!-- Row 4 -->
-                  <div class="row-box">
-                    <div class="cell" style="--cell-w: 34%;">
+                    <div class="cell" style="--cell-w: 36%;">
                       <label class="lbl" for="dob">Date of Birth :</label>
                       <input id="dob" type="date" class="field-input" name="dob" data-empty="true" />
                       <span class="field-error" id="err-dob" role="alert" hidden></span>
                     </div>
-                    <div class="cell has-left-border" style="--cell-w: 31%;">
+                    <div class="cell has-left-border" style="--cell-w: 29%;">
                       <label class="lbl" for="age">Age :</label>
                       <input
                         id="age"
@@ -216,41 +165,6 @@
                           Female <input type="checkbox" name="subGender" value="Female" data-exclusive="subGender" />
                         </label>
                       </div>
-                    </div>
-                  </div>
-
-                  <!-- Row 5 -->
-                  <div class="row-box">
-                    <div class="cell subhead-cell" style="--cell-w: 22%;">
-                      <span class="lbl">ID Proof Type &amp; Number</span>
-                    </div>
-                    <div class="cell has-left-border" style="--cell-w: 41%;">
-                      <label class="lbl" for="aadharNo">AADHAR NO:</label>
-                      <input
-                        id="aadharNo"
-                        type="text"
-                        inputmode="numeric"
-                        maxlength="16"
-                        data-filter="aadhar"
-                        class="field-input"
-                        name="aadharNo"
-                        placeholder="Enter 12-digit Aadhar No."
-                      />
-                      <span class="field-error" id="err-aadharNo" role="alert" hidden></span>
-                    </div>
-                    <div class="cell has-left-border" style="--cell-w: 37%;">
-                      <label class="lbl" for="panNo">PAN CARD NO:</label>
-                      <input
-                        id="panNo"
-                        type="text"
-                        maxlength="10"
-                        data-filter="pan"
-                        class="field-input"
-                        name="panNo"
-                        placeholder="Enter PAN No. (e.g. ABCDE1234F)"
-                        style="text-transform: uppercase;"
-                      />
-                      <span class="field-error" id="err-panNo" role="alert" hidden></span>
                     </div>
                   </div>
                 </div>
@@ -356,12 +270,8 @@
       document.body.appendChild(overlay);
     }
 
-    const contactInput = document.getElementById("contactNo") as HTMLInputElement | null;
-    const whatsappInput = document.getElementById("whatsappNo") as HTMLInputElement | null;
-    const sameAsContactInput = document.getElementById("sameAsContact") as HTMLInputElement | null;
-    const presentAddrInput = document.getElementById("presentAddress") as HTMLTextAreaElement | null;
-    const permanentAddrInput = document.getElementById("permanentAddress") as HTMLTextAreaElement | null;
-    const sameAsPresentInput = document.getElementById("sameAsPresent") as HTMLInputElement | null;
+    const shareBtn = document.getElementById("shareEnrollLinkBtn") as HTMLButtonElement | null;
+    const shareBtnLabel = document.getElementById("shareEnrollLinkLabel") as HTMLElement | null;
     const dobInput = document.getElementById("dob") as HTMLInputElement | null;
     const ageInput = document.getElementById("age") as HTMLInputElement | null;
     const errorBanner = document.getElementById("formErrorBanner") as HTMLElement;
@@ -369,6 +279,7 @@
     const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement | null;
     let lastFocusedTrigger: HTMLElement | null = null;
     let activePlanContext: Record<string, string> | null = null;
+    let shareFeedbackTimer: number | null = null;
     const DRAFT_KEY = "mychits_chit_registration_draft_v1";
 
     const getControl = (name: string) =>
@@ -401,11 +312,6 @@
         v = v.replace(/\D/g, "");
       } else if (mode === "name") {
         v = v.replace(NUMBERS_GLOBAL_RE, "");
-      } else if (mode === "aadhar") {
-        const digits = v.replace(/\D/g, "").slice(0, 12);
-        v = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
-      } else if (mode === "pan") {
-        v = v.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10);
       }
       if (input.value !== v && input instanceof HTMLInputElement) {
         const pos = mode === "name" ? input.selectionStart : null;
@@ -464,14 +370,6 @@
 
       checkNameField("subscriberName", "Subscriber full name", true);
 
-      if (val("presentAddress").length > 200) {
-        errors.presentAddress = "Present address must be at most 200 characters.";
-      }
-
-      if (val("permanentAddress").length > 200) {
-        errors.permanentAddress = "Permanent address must be at most 200 characters.";
-      }
-
       const checkPhoneField = (name: string, errorLabel: string, requiredMsg = "") => {
         const raw = val(name);
         const digits = raw.replace(/\D/g, "");
@@ -483,7 +381,6 @@
       };
 
       checkPhoneField("contactNo", "contact number", "Contact number is required.");
-      checkPhoneField("whatsappNo", "WhatsApp number");
 
       const dobVal = val("dob");
       if (dobVal && calculateAgeFromDob(dobVal) === null) {
@@ -496,21 +393,6 @@
         if (isNaN(n) || n < 0 || n > 120) {
           errors.age = "Age must be between 0 and 120.";
         }
-      }
-
-      const emailVal = val("email");
-      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-        errors.email = "Enter a valid email address.";
-      }
-
-      const aadharVal = val("aadharNo");
-      if (aadharVal && aadharVal.replace(/\D/g, "").length !== 12) {
-        errors.aadharNo = "Aadhar number must be 12 digits.";
-      }
-
-      const panVal = val("panNo");
-      if (panVal && !/^[A-Za-z]{5}[0-9]{4}[A-Za-z]$/.test(panVal)) {
-        errors.panNo = "Enter a valid PAN number (e.g., ABCDE1234F).";
       }
 
       return errors;
@@ -590,50 +472,89 @@
       }
     });
 
-    const syncPairs = [
-      {
-        checkbox: sameAsContactInput,
-        source: contactInput,
-        target: whatsappInput,
-        targetName: "whatsappNo",
-      },
-      {
-        checkbox: sameAsPresentInput,
-        source: presentAddrInput,
-        target: permanentAddrInput,
-        targetName: "permanentAddress",
-      },
-    ];
-
-    function formatSyncedValue(
-      source: HTMLInputElement | HTMLTextAreaElement | null,
-      target: HTMLInputElement | HTMLTextAreaElement | null
-    ) {
-      const val = source ? source.value : "";
-      if (target && target.tagName !== "TEXTAREA") {
-        return val.replace(/\s*\r?\n+\s*/g, (match, offset, full) =>
-          offset + match.length >= full.length ? "" : ", "
-        );
+    function getShareUrl() {
+      const url = new URL(window.location.href);
+      const planId = selectedPlanIdInput?.value || activePlanContext?.planId || "";
+      if (planId) {
+        url.searchParams.set("enroll", planId);
+      } else {
+        url.searchParams.delete("enroll");
       }
-      return val;
+      url.hash = "";
+      return url.toString();
     }
 
-    function applySyncPair(pair: (typeof syncPairs)[number]) {
-      if (!pair?.checkbox?.checked || !pair.source || !pair.target) return;
-      pair.target.value = formatSyncedValue(pair.source, pair.target);
-      setFieldError(pair.targetName, "");
-      syncErrorBanner();
+    async function copyText(text: string) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Fall back to textarea copy
+        }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return copied;
+      } catch {
+        return false;
+      }
     }
 
-    function syncFromSource(sourceEl: EventTarget | null) {
-      syncPairs.forEach((pair) => {
-        if (pair.source === sourceEl) applySyncPair(pair);
-      });
+    function showShareFeedback(labelText: string) {
+      if (!shareBtn || !shareBtnLabel) return;
+      shareBtn.classList.add("is-copied");
+      shareBtnLabel.textContent = labelText;
+      if (shareFeedbackTimer !== null) {
+        window.clearTimeout(shareFeedbackTimer);
+      }
+      shareFeedbackTimer = window.setTimeout(() => {
+        shareBtn.classList.remove("is-copied");
+        shareBtnLabel.textContent = "Share Link";
+      }, 2200);
     }
 
-    function syncAllCheckedPairs() {
-      syncPairs.forEach(applySyncPair);
-    }
+    shareBtn?.addEventListener("click", async () => {
+      const shareUrl = getShareUrl();
+      const planDisplay = planTitleEl?.textContent?.trim() || "Gold Saving Chit Enrollment";
+      const copied = await copyText(shareUrl);
+      if (copied) {
+        showShareFeedback("Link Copied!");
+      }
+      if (
+        typeof navigator.share === "function" &&
+        window.matchMedia("(pointer: coarse)").matches
+      ) {
+        try {
+          await navigator.share({
+            title: `Suvarna Bhagya — ${planDisplay}`,
+            text: `Enroll in ${planDisplay} with Suvarna Bhagya:`,
+            url: shareUrl,
+          });
+        } catch {
+          // User dismissed native share or share failed; clipboard copy already succeeded
+        }
+      } else if (!copied && typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: `Suvarna Bhagya — ${planDisplay}`,
+            text: `Enroll in ${planDisplay} with Suvarna Bhagya:`,
+            url: shareUrl,
+          });
+          showShareFeedback("Shared!");
+        } catch {
+          // Ignore dismissal
+        }
+      }
+    });
 
     function saveDraft() {
       if (!form) return;
@@ -676,16 +597,6 @@
       const target = e.target as HTMLInputElement | HTMLTextAreaElement;
       successBanner.hidden = true;
       applyInputFilter(target);
-      syncFromSource(target);
-      syncPairs.forEach((pair) => {
-        if (
-          target === pair.target &&
-          pair.checkbox?.checked &&
-          pair.target.value !== formatSyncedValue(pair.source, pair.target)
-        ) {
-          pair.checkbox.checked = false;
-        }
-      });
       if (target.type === "date") {
         syncDateEmptyAttrs();
       }
@@ -703,10 +614,6 @@
       const target = e.target as HTMLInputElement;
       successBanner.hidden = true;
       applyInputFilter(target);
-      syncFromSource(target);
-      syncPairs.forEach((pair) => {
-        if (pair.checkbox === target) applySyncPair(pair);
-      });
       if (target.type === "date") {
         syncDateEmptyAttrs();
       }
@@ -841,15 +748,9 @@
           enrollCode ? `Reference ID: ${enrollCode}` : "",
           payload.subscriber_name ? `Subscriber Name: ${payload.subscriber_name}` : "",
           payload.contact_no ? `Contact No: ${payload.contact_no}` : "",
-          payload.whatsapp_no ? `WhatsApp No: ${payload.whatsapp_no}` : "",
-          payload.email ? `Email: ${payload.email}` : "",
-          payload.present_address ? `Present Address: ${payload.present_address}` : "",
-          payload.permanent_address ? `Permanent Address: ${payload.permanent_address}` : "",
           payload.dob ? `Date of Birth: ${payload.dob}` : "",
           payload.age ? `Age: ${payload.age}` : "",
           payload.sub_gender ? `Gender: ${payload.sub_gender}` : "",
-          payload.aadhar_no ? `Aadhar No: ${payload.aadhar_no}` : "",
-          payload.pan_no ? `PAN No: ${payload.pan_no}` : "",
         ].filter(Boolean);
         whatsappBtn.href = `https://wa.me/919483900777?text=${encodeURIComponent(lines.join("\n"))}`;
       }
@@ -892,11 +793,6 @@
       return checked ? checked.value : "";
     }
 
-    function isFieldChecked(name: string) {
-      const el = form?.querySelector<HTMLInputElement>(`input[name="${name}"]`);
-      return Boolean(el?.checked);
-    }
-
     function buildWebsiteEnrollPayload() {
       const schemeTitle = activePlanContext?.schemeTitle || "";
       const planName = activePlanContext?.planName || "";
@@ -912,17 +808,17 @@
 
         subscriber_name: getFieldValue("subscriberName"),
         contact_no: getFieldValue("contactNo"),
-        whatsapp_no: getFieldValue("whatsappNo"),
-        same_as_contact: isFieldChecked("sameAsContact"),
-        email: getFieldValue("email"),
-        present_address: getFieldValue("presentAddress"),
-        permanent_address: getFieldValue("permanentAddress"),
-        same_as_present: isFieldChecked("sameAsPresent"),
+        whatsapp_no: "",
+        same_as_contact: false,
+        email: "",
+        present_address: "",
+        permanent_address: "",
+        same_as_present: false,
         dob: getFieldValue("dob"),
         age: getFieldValue("age"),
         sub_gender: getCheckedValue("subGender"),
-        aadhar_no: getFieldValue("aadharNo"),
-        pan_no: getFieldValue("panNo").toUpperCase(),
+        aadhar_no: "",
+        pan_no: "",
 
         nominee_name: "",
         nominee_number: "",
@@ -1044,8 +940,21 @@
         // Ignore storage / JSON parse errors
       }
       syncDateEmptyAttrs();
-      syncAllCheckedPairs();
     })();
+
+    function syncUrlEnrollParam(planId: string | null) {
+      try {
+        const url = new URL(window.location.href);
+        if (planId) {
+          url.searchParams.set("enroll", planId);
+        } else {
+          url.searchParams.delete("enroll");
+        }
+        window.history.replaceState(null, "", url.toString());
+      } catch {
+        // Ignore history restrictions
+      }
+    }
 
     function openEnrollModal(planData: Record<string, string>, trigger?: HTMLElement | null) {
       lastFocusedTrigger = trigger || (document.activeElement as HTMLElement | null);
@@ -1053,6 +962,13 @@
       applyPlanPrefill(planData);
       clearAllErrors();
       successBanner.hidden = true;
+      if (shareBtn && shareBtnLabel) {
+        shareBtn.classList.remove("is-copied");
+        shareBtnLabel.textContent = "Share Link";
+      }
+      if (planData.planId) {
+        syncUrlEnrollParam(planData.planId);
+      }
 
       overlay?.classList.add("is-open");
       overlay?.setAttribute("aria-hidden", "false");
@@ -1073,6 +989,7 @@
       overlay?.setAttribute("aria-hidden", "true");
       document.body.classList.remove("enroll-modal-open");
       document.body.style.overflow = "";
+      syncUrlEnrollParam(null);
       lastFocusedTrigger?.focus?.();
     }
 
@@ -1199,6 +1116,60 @@
     font-size: 11px;
     font-weight: 600;
     white-space: nowrap;
+  }
+
+  .enroll-modal-topbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .enroll-modal-share {
+    appearance: none;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 215, 122, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff8e6;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .enroll-modal-share:hover {
+    background: #d5ad32;
+    color: #4d0a1f;
+    border-color: #d5ad32;
+  }
+
+  .enroll-modal-share.is-copied {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+
+  .enroll-modal-share:focus-visible {
+    outline: 2px solid #f3d77a;
+    outline-offset: 2px;
+  }
+
+  .enroll-modal-share svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
   }
 
   .enroll-modal-close {

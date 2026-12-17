@@ -1,0 +1,1678 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { plans } from "../data/plans.js";
+import { generateSEO } from "../utils/seo";
+
+const seo = generateSEO(
+  "Gold Saving Chit Enrollment",
+  "Enroll online in Suvarna Bhagya Gold Saving Chit Scheme or Fixed Gold Saving Chit Scheme in just a few simple steps."
+);
+
+const allPlansList = [plans.goldSaving, plans.fixedGold].flatMap((category) =>
+  category.plans.map((plan) => ({
+    planId: plan.id,
+    planName: plan.name,
+    schemeTitle: category.title,
+    chitValue: String(plan.chitValue),
+    monthly: String(plan.monthly),
+    duration: String(category.duration),
+  }))
+);
+
+const allPlansJson = JSON.stringify(allPlansList);
+---
+
+<MainLayout title={seo.title} description={seo.description}>
+  <section class="enroll-page-section">
+    <div class="enroll-page-container">
+      <div class="enroll-card">
+        <!-- TOP PLAN BAR -->
+        <div class="enroll-topbar">
+          <div class="enroll-plan-info">
+            <span class="enroll-kicker">GOLD SAVING CHIT ENROLLMENT</span>
+            <h1 id="enrollPlanNameDisplay" class="enroll-title">
+              Gold Saving Chit Scheme
+            </h1>
+            <div class="enroll-chips" id="enrollPlanChips"></div>
+          </div>
+
+          <div class="enroll-topbar-actions">
+            <button
+              type="button"
+              id="shareEnrollLinkBtn"
+              class="enroll-share-btn"
+              aria-label="Share enrollment link"
+              title="Copy or share direct enrollment link"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="M8.59 13.51 15.42 17.49" />
+                <path d="M15.41 6.51 8.59 10.49" />
+              </svg>
+              <span id="shareEnrollLinkLabel">Share Link</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- FORM VIEW -->
+        <div class="enroll-card-body">
+          <div class="chit-form-wrapper" id="enrollFormWrapper">
+            <form id="chitForm" novalidate autocomplete="off">
+              <input type="hidden" name="selectedPlanId" id="selectedPlanId" value="" />
+
+              <!-- HEADER -->
+              <header class="form-header">
+                <div class="brand-left">
+                  <div class="brand-logo-box">
+                    <img src="/images/website.avif" alt="Suvarna Bhagya Logo" />
+                  </div>
+                  <div class="brand-titles">
+                    <div class="brand-regional">ಸುವರ್ಣ ಭಾಗ್ಯ</div>
+                    <div class="brand-name">Suvarna Bhagya</div>
+                  </div>
+                </div>
+
+                <div class="company-right">
+                  <div class="company-legal">VIJAYA VINAYAK CHIT FUNDS PRIVATE LIMITED</div>
+                  <div>#11/36-25, 2nd Main, Kathriguppe Main Road</div>
+                  <div>BSK 3rd Stage, Bengaluru - 560 085</div>
+                  <div>Mob : 94839 00777</div>
+                  <div>Website: www.suvarnabhagya.com</div>
+                </div>
+              </header>
+
+              <!-- MAIN BANNER -->
+              <div class="main-banner">APPLICATION FORM FOR GOLD SAVING CHIT REGISTRATION</div>
+
+              <p class="form-guide-note">
+                <strong>How to fill:</strong> Enter your Name and Contact Number (fields marked
+                <span class="req-mark">*</span> are required; Date of Birth, Age, and Gender are optional), agree to the
+                Terms &amp; Conditions, then click <strong>Submit Application</strong>.
+              </p>
+
+              <!-- DETAILS OF SUBSCRIBER -->
+              <section class="section-block">
+                <div class="section-tab">
+                  DETAILS OF SUBSCRIBER <span class="opt-tag">(Basic Information)</span>
+                </div>
+
+                <div class="form-fields">
+                  <div class="field-group">
+                    <label class="lbl" for="subscriberName">
+                      Subscriber's Name in Full<span class="req-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="subscriberName"
+                      type="text"
+                      maxlength="100"
+                      data-filter="name"
+                      class="field-input"
+                      name="subscriberName"
+                      placeholder="Enter Full Name"
+                    />
+                    <span class="field-error" id="err-subscriberName" role="alert" hidden></span>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="lbl" for="contactNo">
+                      Contact No.<span class="req-mark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="contactNo"
+                      type="tel"
+                      inputmode="numeric"
+                      maxlength="10"
+                      data-filter="digits"
+                      class="field-input"
+                      name="contactNo"
+                      placeholder="Enter 10-digit Mobile Number"
+                    />
+                    <span class="field-error" id="err-contactNo" role="alert" hidden></span>
+                  </div>
+
+                  <div class="field-row-3">
+                    <div class="field-group">
+                      <label class="lbl" for="dob">Date of Birth</label>
+                      <input id="dob" type="date" class="field-input" name="dob" data-empty="true" />
+                      <span class="field-error" id="err-dob" role="alert" hidden></span>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="lbl" for="age">Age</label>
+                      <input
+                        id="age"
+                        type="text"
+                        inputmode="numeric"
+                        maxlength="3"
+                        data-filter="digits"
+                        class="field-input"
+                        name="age"
+                        placeholder="Enter Age"
+                      />
+                      <span class="field-error" id="err-age" role="alert" hidden></span>
+                    </div>
+
+                    <div class="field-group">
+                      <span class="lbl">Gender</span>
+                      <div class="check-group" role="group" aria-label="Gender">
+                        <label class="check-item">
+                          <input type="checkbox" name="subGender" value="Male" data-exclusive="subGender" />
+                          <span>Male</span>
+                        </label>
+                        <label class="check-item">
+                          <input type="checkbox" name="subGender" value="Female" data-exclusive="subGender" />
+                          <span>Female</span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="form-feedback error" id="formErrorBanner" role="alert" hidden></div>
+              <div class="form-feedback success" id="formSuccessBanner" role="status" hidden>
+                Application form validated and submitted successfully.
+              </div>
+
+              <div class="form-actions">
+                <div class="terms-agree-wrap">
+                  <label class="terms-check-label" for="agreeTerms">
+                    <input id="agreeTerms" type="checkbox" name="agreeTerms" value="Yes" />
+                    <span>
+                      I agree to the
+                      <a href="/terms" target="_blank" rel="noopener noreferrer" class="terms-link">
+                        Terms &amp; Conditions
+                      </a><span class="req-mark" aria-hidden="true">*</span>
+                    </span>
+                  </label>
+                  <span class="field-error" id="err-agreeTerms" role="alert" hidden></span>
+                </div>
+
+                <div class="actions-right">
+                  <button type="submit" class="action-btn primary" id="submitBtn">
+                    Submit Application
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- SUCCESS CONFIRMATION VIEW -->
+          <div id="enrollSuccessView" class="enroll-success-view" hidden>
+            <div class="enroll-success-card">
+              <div class="enroll-success-banner">
+                <span>Gold Saving Chit Enrollment</span>
+                <span class="enroll-success-badge">Submitted</span>
+              </div>
+
+              <div class="enroll-success-content">
+                <div class="enroll-success-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </div>
+
+                <h2 class="enroll-success-heading">Successfully Enrolled!</h2>
+                <p class="enroll-success-sub">Enrollment Request Received</p>
+                <p class="enroll-success-summary" id="enrollSuccessSummary"></p>
+                <p class="enroll-success-whatsapp-note">
+                  Send your submitted basic details to our team on WhatsApp using the button below.
+                </p>
+
+                <div class="enroll-success-actions">
+                  <a
+                    id="enrollWhatsappBtn"
+                    href="https://wa.me/919483900777"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="success-btn whatsapp"
+                  >
+                    <svg viewBox="0 0 448 512" aria-hidden="true">
+                      <path
+                        fill="currentColor"
+                        d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"
+                      />
+                    </svg>
+                    Send via WhatsApp
+                  </a>
+                  <button type="button" id="enrollDoneBtn" class="success-btn done">
+                    View All Plans
+                  </button>
+                </div>
+
+                <button type="button" id="enrollEditAgainBtn" class="success-edit-link">
+                  &larr; Review or Edit Application
+                </button>
+              </div>
+
+              <div class="enroll-success-footer">
+                <strong>VIJAYA VINAYAK CHIT FUNDS PRIVATE LIMITED</strong>
+                <span>#11/36-25, 2nd Main, Kathriguppe Main Road, BSK 3rd Stage, Bengaluru - 560 085</span>
+                <span>Mob: 94839 00777 | Website: www.suvarnabhagya.com</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script id="enrollPlansCatalog" type="application/json" set:html={allPlansJson}></script>
+</MainLayout>
+
+<script>
+  (function () {
+    const form = document.getElementById("chitForm") as HTMLFormElement | null;
+    const formWrapper = document.getElementById("enrollFormWrapper") as HTMLElement | null;
+    const successView = document.getElementById("enrollSuccessView") as HTMLElement | null;
+    const planTitleEl = document.getElementById("enrollPlanNameDisplay");
+    const planChipsEl = document.getElementById("enrollPlanChips");
+    const selectedPlanIdInput = document.getElementById("selectedPlanId") as HTMLInputElement | null;
+    const shareBtn = document.getElementById("shareEnrollLinkBtn") as HTMLButtonElement | null;
+    const shareBtnLabel = document.getElementById("shareEnrollLinkLabel") as HTMLElement | null;
+    const dobInput = document.getElementById("dob") as HTMLInputElement | null;
+    const ageInput = document.getElementById("age") as HTMLInputElement | null;
+    const agreeTermsInput = document.getElementById("agreeTerms") as HTMLInputElement | null;
+    const errorBanner = document.getElementById("formErrorBanner") as HTMLElement;
+    const successBanner = document.getElementById("formSuccessBanner") as HTMLElement;
+    const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement | null;
+    const successSummaryEl = document.getElementById("enrollSuccessSummary") as HTMLElement | null;
+    const whatsappBtn = document.getElementById("enrollWhatsappBtn") as HTMLAnchorElement | null;
+    const doneBtn = document.getElementById("enrollDoneBtn") as HTMLButtonElement | null;
+    const editAgainBtn = document.getElementById("enrollEditAgainBtn") as HTMLButtonElement | null;
+    const catalogScript = document.getElementById("enrollPlansCatalog");
+
+    if (!form) return;
+
+    type PlanMeta = {
+      planId: string;
+      planName: string;
+      schemeTitle: string;
+      chitValue: string;
+      monthly: string;
+      duration: string;
+    };
+
+    let plansCatalog: PlanMeta[] = [];
+    try {
+      plansCatalog = JSON.parse(catalogScript?.textContent || "[]");
+    } catch {
+      plansCatalog = [];
+    }
+
+    let activePlanContext: PlanMeta | null = null;
+    let shareFeedbackTimer: number | null = null;
+    const DRAFT_KEY = "mychits_chit_registration_draft_v1";
+
+    const getControl = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | RadioNodeList | null;
+
+    const todayIso = new Date().toISOString().split("T")[0];
+    dobInput?.setAttribute("max", todayIso);
+
+    function syncDateEmptyAttrs() {
+      form?.querySelectorAll<HTMLInputElement>('input[type="date"]').forEach((el) => {
+        el.setAttribute("data-empty", el.value ? "false" : "true");
+      });
+    }
+    syncDateEmptyAttrs();
+
+    const NUMBERS_GLOBAL_RE = /\p{N}/gu;
+    const NUMBERS_TEST_RE = /\p{N}/u;
+
+    function isNameField(el: EventTarget | null): el is HTMLInputElement {
+      return el instanceof HTMLElement && el.getAttribute("data-filter") === "name";
+    }
+
+    function applyInputFilter(input: EventTarget | null) {
+      if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement)) return;
+      const mode = input.getAttribute("data-filter");
+      if (!mode) return;
+      let v = input.value;
+      if (mode === "digits") {
+        v = v.replace(/\D/g, "");
+      } else if (mode === "name") {
+        v = v.replace(NUMBERS_GLOBAL_RE, "");
+      }
+      if (input.value !== v && input instanceof HTMLInputElement) {
+        const pos = mode === "name" ? input.selectionStart : null;
+        const removedBefore =
+          typeof pos === "number"
+            ? pos - input.value.slice(0, pos).replace(NUMBERS_GLOBAL_RE, "").length
+            : 0;
+        input.value = v;
+        if (typeof pos === "number") {
+          const nextPos = Math.max(0, pos - removedBefore);
+          input.setSelectionRange(nextPos, nextPos);
+        }
+      } else if (input.value !== v) {
+        input.value = v;
+      }
+    }
+
+    function calculateAgeFromDob(dobText: string) {
+      const isoMatch = dobText.trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const dmyMatch = dobText.trim().match(/^(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{4})$/);
+      if (!isoMatch && !dmyMatch) return null;
+
+      const year = parseInt(isoMatch ? isoMatch[1] : dmyMatch![3], 10);
+      const month = parseInt(isoMatch ? isoMatch[2] : dmyMatch![2], 10) - 1;
+      const day = parseInt(isoMatch ? isoMatch[3] : dmyMatch![1], 10);
+      const dob = new Date(year, month, day);
+      if (dob.getFullYear() !== year || dob.getMonth() !== month || dob.getDate() !== day) {
+        return null;
+      }
+
+      const today = new Date();
+      let age = today.getFullYear() - year;
+      const mDiff = today.getMonth() - month;
+      if (mDiff < 0 || (mDiff === 0 && today.getDate() < day)) {
+        age--;
+      }
+      return age >= 0 && age <= 120 ? String(age) : null;
+    }
+
+    function validateForm() {
+      const errors: Record<string, string> = {};
+      const val = (name: string) => {
+        const ctrl = getControl(name);
+        return (ctrl && "value" in ctrl ? ctrl.value : "").trim();
+      };
+
+      const nameVal = val("subscriberName");
+      if (!nameVal) {
+        errors.subscriberName = "Subscriber full name is required.";
+      } else if (NUMBERS_TEST_RE.test(nameVal)) {
+        errors.subscriberName = "Subscriber full name cannot contain numbers.";
+      } else if (nameVal.length > 100) {
+        errors.subscriberName = "Subscriber full name must be at most 100 characters.";
+      }
+
+      const rawPhone = val("contactNo");
+      const digitsPhone = rawPhone.replace(/\D/g, "");
+      if (!rawPhone) {
+        errors.contactNo = "Contact number is required.";
+      } else if (digitsPhone.length !== 10) {
+        errors.contactNo = "Enter a valid 10-digit contact number.";
+      }
+
+      const dobVal = val("dob");
+      if (dobVal && calculateAgeFromDob(dobVal) === null) {
+        errors.dob = "Enter a valid Date of Birth (cannot be in the future).";
+      }
+
+      const ageVal = val("age");
+      if (ageVal) {
+        const n = parseInt(ageVal, 10);
+        if (isNaN(n) || n < 0 || n > 120) {
+          errors.age = "Age must be between 0 and 120.";
+        }
+      }
+
+      if (!agreeTermsInput?.checked) {
+        errors.agreeTerms = "Please accept the Terms & Conditions to continue.";
+      }
+
+      return errors;
+    }
+
+    function setFieldError(name: string, message: string) {
+      const input = getControl(name);
+      const errEl = document.getElementById(`err-${name}`);
+      const hasErr = Boolean(message);
+      if (input instanceof Element && input.classList) {
+        input.classList.toggle("is-invalid", hasErr);
+      }
+      if (errEl) {
+        errEl.textContent = message;
+        errEl.hidden = !hasErr;
+      }
+    }
+
+    function clearAllErrors() {
+      form?.querySelectorAll(".field-error").forEach((el) => {
+        el.textContent = "";
+        (el as HTMLElement).hidden = true;
+      });
+      form?.querySelectorAll(".is-invalid").forEach((el) => {
+        el.classList.remove("is-invalid");
+      });
+      errorBanner.textContent = "";
+      errorBanner.hidden = true;
+    }
+
+    function syncErrorBanner() {
+      if (!form?.querySelector(".field-error:not([hidden])")) {
+        errorBanner.hidden = true;
+      }
+    }
+
+    function showValidationErrors(errors: Record<string, string>) {
+      const keys = Object.keys(errors);
+      if (keys.length === 0) return false;
+      keys.forEach((name) => setFieldError(name, errors[name]));
+      errorBanner.textContent = `Please correct the ${keys.length} highlighted ${keys.length === 1 ? "field" : "fields"} above before submitting.`;
+      errorBanner.hidden = false;
+      const firstInvalid = getControl(keys[0]);
+      const focusEl = (
+        firstInvalid &&
+        typeof (firstInvalid as HTMLElement).focus !== "function" &&
+        (firstInvalid as RadioNodeList)[0]
+          ? (firstInvalid as RadioNodeList)[0]
+          : firstInvalid
+      ) as HTMLElement | null;
+      focusEl?.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      focusEl?.focus?.({ preventScroll: true });
+      return true;
+    }
+
+    form.addEventListener("keydown", (e) => {
+      if (
+        isNameField(e.target) &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        !e.altKey &&
+        e.key.length === 1 &&
+        NUMBERS_TEST_RE.test(e.key)
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    form.addEventListener("beforeinput", (e) => {
+      if (isNameField(e.target) && e.data && /^[\p{N}]+$/u.test(e.data)) {
+        e.preventDefault();
+      }
+    });
+
+    function saveDraft() {
+      if (!form) return;
+      try {
+        const payload: {
+          fields: Record<string, string>;
+          checks: Record<string, boolean>;
+        } = { fields: {}, checks: {} };
+        const checkCounts: Record<string, number> = {};
+        Array.from(form.elements).forEach((el) => {
+          const ctrl = el as HTMLInputElement | HTMLTextAreaElement;
+          if (!ctrl.name || ctrl.type === "button" || ctrl.type === "submit" || ctrl.type === "file") return;
+          if (ctrl.type === "checkbox" || ctrl.type === "radio") {
+            const i = checkCounts[ctrl.name] || 0;
+            checkCounts[ctrl.name] = i + 1;
+            payload.checks[`${ctrl.name}#${i}`] = (ctrl as HTMLInputElement).checked;
+          } else {
+            payload.fields[ctrl.name] = ctrl.value;
+          }
+        });
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+
+    function syncDobToAge(clearWhenEmpty: boolean) {
+      if (!dobInput || !ageInput) return;
+      const computed = calculateAgeFromDob(dobInput.value);
+      if (computed !== null) {
+        ageInput.value = computed;
+        setFieldError("age", "");
+      } else if (clearWhenEmpty && !dobInput.value) {
+        ageInput.value = "";
+      }
+    }
+
+    form.addEventListener("input", (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement;
+      successBanner.hidden = true;
+      applyInputFilter(target);
+      if (target.type === "date") syncDateEmptyAttrs();
+      if (target.name) {
+        setFieldError(target.name, "");
+        syncErrorBanner();
+      }
+      if (target === dobInput) syncDobToAge(true);
+      saveDraft();
+    });
+
+    form.addEventListener("change", (e) => {
+      const target = e.target as HTMLInputElement;
+      successBanner.hidden = true;
+      applyInputFilter(target);
+      if (target.type === "date") syncDateEmptyAttrs();
+      if (target === dobInput) syncDobToAge(false);
+      if (target.name === "agreeTerms" && target.checked) {
+        setFieldError("agreeTerms", "");
+        syncErrorBanner();
+      }
+      if (target.matches('input[type="checkbox"][data-exclusive]') && target.checked) {
+        const group = target.getAttribute("data-exclusive");
+        form.querySelectorAll<HTMLInputElement>(`input[type="checkbox"][data-exclusive="${group}"]`).forEach((cb) => {
+          if (cb !== target) cb.checked = false;
+        });
+      }
+      saveDraft();
+    });
+
+    form.addEventListener("focusout", (e) => {
+      const target = e.target as HTMLInputElement | HTMLTextAreaElement | null;
+      if (!target?.name || target.type === "checkbox") return;
+      const trimmed = (target.value || "").trim();
+      if (!trimmed) return;
+      const errors = validateForm();
+      if (errors[target.name]) {
+        setFieldError(target.name, errors[target.name]);
+      }
+    });
+
+    function applyPlanPrefill(planData: PlanMeta | null) {
+      activePlanContext = planData;
+      const schemeTitle = planData?.schemeTitle || "Gold Saving Chit Scheme";
+      const planName = planData?.planName || "";
+      const chitValue = planData?.chitValue || "";
+      const monthly = planData?.monthly || "";
+      const duration = planData?.duration || "";
+      const planId = planData?.planId || "";
+
+      if (selectedPlanIdInput) selectedPlanIdInput.value = planId;
+      if (planTitleEl) {
+        planTitleEl.textContent = planName ? `${schemeTitle} — ${planName}` : schemeTitle;
+      }
+
+      if (planChipsEl) {
+        planChipsEl.replaceChildren();
+        const formatInr = (val: string) => {
+          const num = Number(val);
+          if (!val || isNaN(num)) return "";
+          return new Intl.NumberFormat("en-IN", {
+            style: "currency",
+            currency: "INR",
+            maximumFractionDigits: 0,
+          }).format(num);
+        };
+        const chipValues = [
+          chitValue ? `Chit Value: ${formatInr(chitValue)}` : "",
+          monthly ? `Monthly: ${formatInr(monthly)}` : "",
+          duration ? `${duration} Months` : "",
+        ].filter(Boolean);
+
+        chipValues.forEach((label) => {
+          const span = document.createElement("span");
+          span.className = "enroll-chip";
+          span.textContent = label;
+          planChipsEl.appendChild(span);
+        });
+      }
+    }
+
+    function resolveInitialPlan() {
+      const params = new URLSearchParams(window.location.search);
+      const queryPlanId = params.get("plan") || params.get("enroll") || "";
+      const matched = plansCatalog.find((p) => p.planId === queryPlanId) || null;
+      applyPlanPrefill(matched);
+    }
+
+    function getShareUrl() {
+      const url = new URL("/enroll", window.location.origin);
+      const planId = selectedPlanIdInput?.value || activePlanContext?.planId || "";
+      if (planId) {
+        url.searchParams.set("plan", planId);
+      }
+      return url.toString();
+    }
+
+    async function copyText(text: string) {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {
+          // Fall back to textarea copy
+        }
+      }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const copied = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return copied;
+      } catch {
+        return false;
+      }
+    }
+
+    function showShareFeedback(labelText: string) {
+      if (!shareBtn || !shareBtnLabel) return;
+      shareBtn.classList.add("is-copied");
+      shareBtnLabel.textContent = labelText;
+      if (shareFeedbackTimer !== null) {
+        window.clearTimeout(shareFeedbackTimer);
+      }
+      shareFeedbackTimer = window.setTimeout(() => {
+        shareBtn.classList.remove("is-copied");
+        shareBtnLabel.textContent = "Share Link";
+      }, 2200);
+    }
+
+    shareBtn?.addEventListener("click", async () => {
+      const shareUrl = getShareUrl();
+      const planDisplay = planTitleEl?.textContent?.trim() || "Gold Saving Chit Enrollment";
+      const copied = await copyText(shareUrl);
+      if (copied) {
+        showShareFeedback("Link Copied!");
+      }
+      if (
+        typeof navigator.share === "function" &&
+        window.matchMedia("(pointer: coarse)").matches
+      ) {
+        try {
+          await navigator.share({
+            title: `Suvarna Bhagya — ${planDisplay}`,
+            text: `Enroll in ${planDisplay} with Suvarna Bhagya:`,
+            url: shareUrl,
+          });
+        } catch {
+          // Ignore native share dismissal
+        }
+      } else if (!copied && typeof navigator.share === "function") {
+        try {
+          await navigator.share({
+            title: `Suvarna Bhagya — ${planDisplay}`,
+            text: `Enroll in ${planDisplay} with Suvarna Bhagya:`,
+            url: shareUrl,
+          });
+          showShareFeedback("Shared!");
+        } catch {
+          // Ignore dismissal
+        }
+      }
+    });
+
+    const API_BASE_URL = (
+      import.meta.env.PUBLIC_API_URL ||
+      (window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+        ? "http://localhost:3000/api"
+        : "https://api.suvarnabhagya.com/api")
+    ).replace(/\/+$/, "");
+
+    function getFieldValue(name: string) {
+      const ctrl = getControl(name);
+      return (ctrl && "value" in ctrl ? ctrl.value : "").trim();
+    }
+
+    function getCheckedValue(name: string) {
+      const checked = form?.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function buildWebsiteEnrollPayload() {
+      const schemeTitle = activePlanContext?.schemeTitle || "";
+      const planName = activePlanContext?.planName || "";
+      const groupName = planName
+        ? `${schemeTitle || "Gold Saving Chit Scheme"} - ${planName}`
+        : schemeTitle;
+
+      return {
+        selected_plan_id: selectedPlanIdInput?.value || activePlanContext?.planId || "",
+        scheme_title: schemeTitle,
+        plan_name: planName,
+        duration_months: activePlanContext?.duration || "",
+
+        subscriber_name: getFieldValue("subscriberName"),
+        contact_no: getFieldValue("contactNo"),
+        whatsapp_no: "",
+        same_as_contact: false,
+        email: "",
+        present_address: "",
+        permanent_address: "",
+        same_as_present: false,
+        dob: getFieldValue("dob"),
+        age: getFieldValue("age"),
+        sub_gender: getCheckedValue("subGender"),
+        aadhar_no: "",
+        pan_no: "",
+
+        nominee_name: "",
+        nominee_number: "",
+        nominee_guardian_type: "",
+        nominee_guardian: "",
+        nominee_address: "",
+        same_as_sub_address: false,
+        nominee_relation: "",
+        nominee_age: "",
+        nom_gender: "",
+
+        agent_name: "",
+        branch_name: "",
+        branch_code: "",
+        chit_value: activePlanContext?.chitValue || "",
+        periods: "",
+        group_name: groupName,
+        chit_status: "",
+        start_date: "",
+        end_date: "",
+        monthly_sub_amt: activePlanContext?.monthly || "",
+        reg_fees: "",
+        pay_freq: activePlanContext?.monthly ? "Monthly" : "",
+        pay_mode_cash: false,
+        fam_existing: "",
+        fam_gender: "",
+        self_existing: "",
+        self_gender: "",
+        decl_group_rs: activePlanContext?.chitValue || "",
+        decl_adv_rs: activePlanContext?.monthly || "",
+        emp_signature: "",
+        emp_approval_date: "",
+        applicant_signature: "",
+        applicant_sign_date: "",
+      };
+    }
+
+    function showFormView() {
+      if (successView) successView.hidden = true;
+      if (formWrapper) formWrapper.hidden = false;
+    }
+
+    function showSuccessView(
+      payload: ReturnType<typeof buildWebsiteEnrollPayload>,
+      enrollCode = ""
+    ) {
+      const schemeTitle = activePlanContext?.schemeTitle || "Gold Saving Chit Scheme";
+      const planName = activePlanContext?.planName || "";
+      const planDisplay = planName ? `${schemeTitle} — ${planName}` : payload.group_name || schemeTitle;
+      const chitValue = activePlanContext?.chitValue || "";
+      const monthly = activePlanContext?.monthly || "";
+
+      const formatInr = (v: string) => {
+        const n = Number(v);
+        if (!v || isNaN(n)) return "";
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(n);
+      };
+
+      const chitFmt = formatInr(chitValue);
+      const monthlyFmt = formatInr(monthly);
+
+      if (successSummaryEl) {
+        successSummaryEl.replaceChildren();
+        const appendText = (txt: string) => successSummaryEl.appendChild(document.createTextNode(txt));
+        const appendStrong = (txt: string) => {
+          const strong = document.createElement("strong");
+          strong.textContent = txt;
+          successSummaryEl.appendChild(strong);
+        };
+
+        appendText("Thank you");
+        if (payload.subscriber_name) {
+          appendText(", ");
+          appendStrong(payload.subscriber_name);
+        }
+        appendText("! Your enrollment request for ");
+        appendStrong(chitFmt ? `${planDisplay} (${chitFmt})` : planDisplay);
+        if (payload.contact_no) {
+          appendText(" with mobile number ");
+          appendStrong(payload.contact_no);
+        }
+        appendText(" has been recorded.");
+        if (enrollCode) {
+          appendText(" Reference ID: ");
+          appendStrong(enrollCode);
+          appendText(".");
+        }
+      }
+
+      if (whatsappBtn) {
+        const lines = [
+          "Hello Suvarna Bhagya, I have submitted a Gold Saving Chit Enrollment application.",
+          `Plan: ${planDisplay}`,
+          chitFmt ? `Chit Value: ${chitFmt}` : "",
+          monthlyFmt ? `Monthly Installment: ${monthlyFmt}` : "",
+          enrollCode ? `Reference ID: ${enrollCode}` : "",
+          payload.subscriber_name ? `Subscriber Name: ${payload.subscriber_name}` : "",
+          payload.contact_no ? `Contact No: ${payload.contact_no}` : "",
+          payload.dob ? `Date of Birth: ${payload.dob}` : "",
+          payload.age ? `Age: ${payload.age}` : "",
+          payload.sub_gender ? `Gender: ${payload.sub_gender}` : "",
+        ].filter(Boolean);
+        whatsappBtn.href = `https://wa.me/919483900777?text=${encodeURIComponent(lines.join("\n"))}`;
+      }
+
+      if (formWrapper) formWrapper.hidden = true;
+      if (successView) successView.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      requestAnimationFrame(() => doneBtn?.focus?.({ preventScroll: true }));
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAllErrors();
+      successBanner.hidden = true;
+
+      const errors = validateForm();
+      if (showValidationErrors(errors)) return;
+
+      const payload = buildWebsiteEnrollPayload();
+      const origSubmitLabel = submitBtn?.textContent || "Submit Application";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Submitting...";
+      }
+
+      try {
+        const endpoint = `${API_BASE_URL}/website-enroll/add-website-enroll`;
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(result?.message || "Failed to submit enrollment request.");
+        }
+
+        const enrollCode = result?.data?.website_enroll_code || "";
+        showSuccessView(payload, enrollCode);
+      } catch (err) {
+        const message =
+          err instanceof Error && err.message
+            ? err.message
+            : "Unable to submit your application right now. Please try again.";
+        errorBanner.textContent = message;
+        errorBanner.hidden = false;
+        errorBanner.scrollIntoView?.({ behavior: "smooth", block: "center" });
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origSubmitLabel;
+        }
+      }
+    });
+
+    doneBtn?.addEventListener("click", () => {
+      form?.reset();
+      syncDateEmptyAttrs();
+      clearAllErrors();
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Ignore storage restrictions
+      }
+      window.location.href = "/plans";
+    });
+
+    editAgainBtn?.addEventListener("click", () => {
+      showFormView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    (function restoreDraft() {
+      try {
+        const raw = localStorage.getItem(DRAFT_KEY);
+        if (raw) {
+          const payload = JSON.parse(raw);
+          const checkCounts: Record<string, number> = {};
+          Array.from(form.elements).forEach((el) => {
+            const ctrl = el as HTMLInputElement | HTMLTextAreaElement;
+            if (!ctrl.name || ctrl.type === "button" || ctrl.type === "submit" || ctrl.type === "file") return;
+            if (ctrl.type === "checkbox" || ctrl.type === "radio") {
+              const i = checkCounts[ctrl.name] || 0;
+              checkCounts[ctrl.name] = i + 1;
+              const key = `${ctrl.name}#${i}`;
+              if (payload.checks && key in payload.checks) {
+                (ctrl as HTMLInputElement).checked = Boolean(payload.checks[key]);
+              }
+            } else if (payload.fields && ctrl.name in payload.fields && ctrl.name !== "selectedPlanId") {
+              ctrl.value = payload.fields[ctrl.name];
+            }
+          });
+        }
+      } catch {
+        // Ignore storage / JSON parse errors
+      }
+      syncDateEmptyAttrs();
+    })();
+
+    resolveInitialPlan();
+  })();
+</script>
+
+<style>
+  .enroll-page-section {
+    padding: 28px 12px 56px;
+    background: var(--color-ivory, #faf8f5);
+    min-height: calc(100dvh - 140px);
+  }
+
+  .enroll-page-container {
+    width: min(820px, 100%);
+    margin: 0 auto;
+  }
+
+  /* Single clean card — no double border */
+  .enroll-card {
+    background: #ffffff;
+    border: 1px solid #e6d7dc;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px rgba(77, 10, 31, 0.1);
+  }
+
+  .enroll-topbar {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(135deg, #5c0c24 0%, #780d2e 65%, #9b144c 100%);
+    color: #ffffff;
+    border-bottom: 2px solid #d5ad32;
+  }
+
+  .enroll-plan-info {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .enroll-kicker {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #f3d77a;
+    margin-bottom: 4px;
+  }
+
+  .enroll-title {
+    margin: 0;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(18px, 3vw, 22px);
+    line-height: 1.25;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .enroll-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .enroll-chips :global(.enroll-chip) {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(243, 215, 122, 0.45);
+    color: #fff8e6;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .enroll-topbar-actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .enroll-share-btn {
+    appearance: none;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(243, 215, 122, 0.55);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff8e6;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .enroll-share-btn:hover {
+    background: #d5ad32;
+    color: #4d0a1f;
+    border-color: #d5ad32;
+  }
+
+  .enroll-share-btn.is-copied {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+  }
+
+  .enroll-share-btn svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .enroll-card-body {
+    padding: 18px 14px 24px;
+    background: #ffffff;
+  }
+
+  .chit-form-wrapper {
+    --accent: #75122f;
+    --accent-bright: #b31564;
+    --accent-dark: #540b20;
+    --border-color: #7d2943;
+    --text-main: #230f16;
+    --text-brand: #75122f;
+    --error-text: #b91c1c;
+    --error-bg: #fef2f2;
+    --error-border: #dc2626;
+    width: 100%;
+    color: var(--text-main);
+    font-family: inherit;
+  }
+
+  .chit-form-wrapper[hidden],
+  .enroll-success-view[hidden] {
+    display: none;
+  }
+
+  .form-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f0e3e8;
+    margin-bottom: 12px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-logo-box {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-logo-box img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-titles {
+    line-height: 1.1;
+  }
+
+  .brand-regional {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #c48b12;
+    margin-bottom: 2px;
+  }
+
+  .brand-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #c48b12;
+    letter-spacing: -0.3px;
+  }
+
+  .company-right {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.45;
+    color: #462330;
+    overflow-wrap: anywhere;
+  }
+
+  .company-legal {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-brand);
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+  }
+
+  .main-banner {
+    background: linear-gradient(90deg, #590c22 0%, #75122f 40%, #b31564 85%, #75122f 100%);
+    color: #ffffff;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 800;
+    letter-spacing: 0.45px;
+    padding: 9px 12px;
+    margin: 0 0 12px;
+    text-transform: uppercase;
+  }
+
+  .form-guide-note {
+    margin: 0 0 14px;
+    padding: 10px 12px;
+    background: #fdf4f7;
+    border: 1px solid #ebd2dc;
+    border-left: 3.5px solid var(--accent-bright);
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #3d1b28;
+  }
+
+  .form-guide-note strong {
+    color: var(--accent);
+  }
+
+  .section-block {
+    margin-bottom: 14px;
+  }
+
+  .section-tab {
+    display: block;
+    width: 100%;
+    background: linear-gradient(90deg, #75122f 0%, #9b144c 100%);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.25px;
+    padding: 8px 12px;
+    border-radius: 6px 6px 0 0;
+    border-left: 4px solid var(--accent-bright);
+    text-transform: uppercase;
+  }
+
+  .opt-tag {
+    font-size: 0.9em;
+    font-weight: 500;
+    opacity: 0.92;
+    text-transform: none;
+    margin-left: 4px;
+  }
+
+  .form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px 14px;
+    border: 1px solid #e4ced6;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    background: #ffffff;
+  }
+
+  .field-row-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .lbl {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2b121b;
+  }
+
+  .req-mark {
+    color: var(--accent-bright);
+    font-weight: 800;
+    margin-left: 2px;
+  }
+
+  .field-input {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f0e14;
+    background: #ffffff;
+    border: 1px solid rgba(117, 18, 47, 0.32);
+    border-radius: 6px;
+    padding: 9px 12px;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .field-input:focus {
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 2.5px rgba(179, 21, 100, 0.15);
+  }
+
+  .field-input::placeholder {
+    color: #9e848d;
+    font-weight: 400;
+    opacity: 1;
+  }
+
+  .field-input.is-invalid {
+    border-color: var(--error-border);
+    background: var(--error-bg);
+  }
+
+  .field-error {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--error-text);
+    line-height: 1.35;
+  }
+
+  .field-error[hidden],
+  .form-feedback[hidden] {
+    display: none;
+  }
+
+  .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    min-height: 44px;
+  }
+
+  .check-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2b121b;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .check-item input[type="checkbox"],
+  .terms-check-label input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 1.3px solid var(--border-color);
+    background: #fff9fb;
+    border-radius: 4px;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .check-item input[type="checkbox"]:checked::after,
+  .terms-check-label input[type="checkbox"]:checked::after {
+    content: "✓";
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--accent-bright);
+    line-height: 1;
+  }
+
+  .terms-check-label input[type="checkbox"].is-invalid {
+    border-color: var(--error-border);
+    background: var(--error-bg);
+  }
+
+  .form-feedback {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .form-feedback.error {
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: var(--error-text);
+  }
+
+  .form-feedback.success {
+    background: #ecfdf5;
+    border: 1px solid #16a34a;
+    color: #166534;
+  }
+
+  .form-actions {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .terms-agree-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .terms-check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2b121b;
+    cursor: pointer;
+    line-height: 1.4;
+  }
+
+  .terms-link {
+    color: #75122f;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .terms-link:hover {
+    color: #b31564;
+  }
+
+  .actions-right {
+    display: flex;
+    width: 100%;
+  }
+
+  .action-btn {
+    appearance: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 22px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: linear-gradient(135deg, #75122f 0%, #b31564 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  .action-btn:hover {
+    background: linear-gradient(135deg, #5c0d24 0%, #941152 100%);
+  }
+
+  .action-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  /* SUCCESS VIEW */
+  .enroll-success-card {
+    background: #ffffff;
+    border: 1px solid #ead8df;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .enroll-success-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    background: linear-gradient(90deg, #5c0c24 0%, #780d2e 65%, #9b144c 100%);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .enroll-success-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(243, 215, 122, 0.5);
+    color: #f8e49c;
+  }
+
+  .enroll-success-content {
+    padding: 28px 16px 24px;
+    text-align: center;
+  }
+
+  .enroll-success-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 22px rgba(22, 163, 74, 0.28);
+  }
+
+  .enroll-success-icon svg {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .enroll-success-heading {
+    margin: 0 0 4px;
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: #166534;
+  }
+
+  .enroll-success-sub {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #780d2e;
+  }
+
+  .enroll-success-summary {
+    max-width: 520px;
+    margin: 0 auto 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4a353d;
+  }
+
+  .enroll-success-whatsapp-note {
+    max-width: 500px;
+    margin: 0 auto 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #166534;
+    background: #ecfdf5;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+
+  .enroll-success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .success-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+
+  .success-btn svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+
+  .success-btn.whatsapp {
+    background: #16a34a;
+    color: #ffffff;
+  }
+
+  .success-btn.whatsapp:hover {
+    background: #15803d;
+  }
+
+  .success-btn.done {
+    background: linear-gradient(135deg, #75122f 0%, #b31564 100%);
+    color: #ffffff;
+  }
+
+  .success-btn.done:hover {
+    background: linear-gradient(135deg, #5c0d24 0%, #941152 100%);
+  }
+
+  .success-edit-link {
+    appearance: none;
+    background: none;
+    border: none;
+    margin-top: 16px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    color: #780d2e;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .enroll-success-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 14px 16px;
+    background: #5c0c24;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.45;
+    border-top: 2px solid #d5ad32;
+  }
+
+  .enroll-success-footer strong {
+    color: #f3d77a;
+    font-size: 11.5px;
+  }
+
+  /* TABLET & DESKTOP */
+  @media (min-width: 640px) {
+    .enroll-page-section {
+      padding: 40px 20px 68px;
+    }
+
+    .enroll-topbar {
+      flex-direction: row;
+      align-items: center;
+      padding: 18px 24px;
+    }
+
+    .enroll-card-body {
+      padding: 24px 26px 28px;
+    }
+
+    .form-header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .company-right {
+      width: auto;
+      text-align: right;
+    }
+
+    .form-fields {
+      padding: 20px;
+    }
+
+    .field-row-3 {
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .form-actions {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .actions-right {
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .action-btn {
+      width: auto;
+      min-width: 190px;
+    }
+
+    .enroll-success-actions {
+      flex-direction: row;
+      justify-content: center;
+      max-width: none;
+    }
+
+    .success-btn {
+      width: auto;
+      min-width: 180px;
+    }
+  }
+</style>

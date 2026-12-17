@@ -1,6 +1,5 @@
 ---
 import { plans } from "../data/plans.js";
-import EnrollModal from "./EnrollModal.astro";
 
 // Indian format with ₹ symbol  ->  ₹15,000 | ₹1,00,000
 const formatCurrency = (amount: number) =>
@@ -54,16 +53,16 @@ const planBenefits = [
               </div>
 
               <div class="card-body">
-                <!-- Chit Value -->
-                <div class="chit-value">
-                  <span class="value-label">CHIT VALUE</span>
-                  <h3 class="money">{formatCurrency(plan.chitValue)}</h3>
-                </div>
-
                 <!-- Monthly Installment -->
                 <div class="monthly-box">
                   <span class="monthly-label">MONTHLY INSTALLMENT</span>
                   <strong class="money">{formatCurrency(plan.monthly)}</strong>
+                </div>
+
+                <!-- Chit Value -->
+                <div class="chit-value">
+                  <span class="value-label">CHIT VALUE</span>
+                  <h3 class="money">{formatCurrency(plan.chitValue)}</h3>
                 </div>
 
                 <!-- Details -->
@@ -128,22 +127,38 @@ const planBenefits = [
                 </div>
 
                 <!-- CTA -->
-                <button
-                  type="button"
-                  class="plan-button enroll-plan-btn"
-                  data-plan-id={plan.id}
-                  data-plan-name={plan.name}
-                  data-scheme-title={category.title}
-                  data-chit-value={String(plan.chitValue)}
-                  data-monthly={String(plan.monthly)}
-                  data-duration={String(category.duration)}
-                >
-                  Enroll Now
-                  <svg viewBox="0 0 24 24">
-                    <path d="M5 12h14" />
-                    <path d="m13 6 6 6-6 6" />
-                  </svg>
-                </button>
+                <div class="plan-card-actions">
+                  <a
+                    href={`/enroll?plan=${plan.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="plan-button enroll-plan-btn"
+                  >
+                    Enroll Now
+                    <svg viewBox="0 0 24 24">
+                      <path d="M5 12h14" />
+                      <path d="m13 6 6 6-6 6" />
+                    </svg>
+                  </a>
+
+                  <button
+                    type="button"
+                    class="share-plan-btn"
+                    data-plan-id={plan.id}
+                    data-plan-label={`${category.title} — ${plan.name}`}
+                    title="Copy shareable enrollment link"
+                    aria-label={`Share enrollment link for ${category.title} ${plan.name}`}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="18" cy="5" r="3" />
+                      <circle cx="6" cy="12" r="3" />
+                      <circle cx="18" cy="19" r="3" />
+                      <path d="M8.59 13.51 15.42 17.49" />
+                      <path d="M15.41 6.51 8.59 10.49" />
+                    </svg>
+                    <span class="share-plan-text">Share</span>
+                  </button>
+                </div>
               </div>
             </article>
           ))}
@@ -224,21 +239,69 @@ const planBenefits = [
   </div>
 </section>
 
-<EnrollModal />
-
 <script>
+  async function copyPlanLink(url: string) {
+    if (navigator.clipboard?.writeText) {
+      try {
+        await navigator.clipboard.writeText(url);
+        return true;
+      } catch {
+        // Fall back to textarea copy
+      }
+    }
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = url;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  }
+
   document
-    .querySelectorAll<HTMLButtonElement>(".enroll-plan-btn")
-    .forEach((btn) => {
-      btn.addEventListener("click", () => {
-        window.dispatchEvent(
-          new CustomEvent("suvarna:open-enroll-modal", {
-            detail: {
-              planData: { ...btn.dataset },
-              trigger: btn,
-            },
-          }),
-        );
+    .querySelectorAll<HTMLButtonElement>(".share-plan-btn")
+    .forEach((shareBtn) => {
+      let resetTimer: number | null = null;
+      shareBtn.addEventListener("click", async () => {
+        const planId = shareBtn.dataset.planId || "";
+        const planLabel = shareBtn.dataset.planLabel || "Gold Saving Chit Plan";
+        const url = new URL("/enroll", window.location.origin);
+        if (planId) url.searchParams.set("plan", planId);
+        const shareUrl = url.toString();
+
+        const labelEl = shareBtn.querySelector<HTMLElement>(".share-plan-text");
+        const copied = await copyPlanLink(shareUrl);
+        if (copied && labelEl) {
+          shareBtn.classList.add("is-copied");
+          labelEl.textContent = "Copied!";
+          if (resetTimer !== null) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(() => {
+            shareBtn.classList.remove("is-copied");
+            labelEl.textContent = "Share";
+          }, 2000);
+        }
+
+        if (
+          typeof navigator.share === "function" &&
+          window.matchMedia("(pointer: coarse)").matches
+        ) {
+          try {
+            await navigator.share({
+              title: `Suvarna Bhagya — ${planLabel}`,
+              text: `Enroll in ${planLabel} with Suvarna Bhagya:`,
+              url: shareUrl,
+            });
+          } catch {
+            // Ignore native share dismissal
+          }
+        }
       });
     });
 </script>
@@ -389,7 +452,7 @@ const planBenefits = [
   /* CHIT VALUE — scaled down so ₹1,00,000 fits in a narrow card */
   .chit-value {
     text-align: center;
-    padding: 2px 0 12px;
+    padding: 4px 0 14px;
   }
 
   .value-label {
@@ -411,7 +474,7 @@ const planBenefits = [
     border-radius: 8px;
     padding: 12px 8px;
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .monthly-label {
@@ -511,12 +574,19 @@ const planBenefits = [
   }
 
   /* BUTTON */
+  .plan-card-actions {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+
   .plan-button {
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 6px;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     border: none;
     cursor: pointer;
     font-family: inherit;
@@ -528,6 +598,47 @@ const planBenefits = [
     font-size: 11px;
     font-weight: 600;
     transition: all 0.3s ease;
+  }
+
+  .share-plan-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid #d7c7a9;
+    background: #faf5ea;
+    color: var(--color-burgundy, #780d2e);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+
+  .share-plan-btn svg {
+    width: 13px;
+    height: 13px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+  }
+
+  .share-plan-btn:hover {
+    background: var(--color-gold, #d5ad32);
+    border-color: var(--color-gold, #d5ad32);
+    color: var(--color-burgundy, #780d2e);
+  }
+
+  .share-plan-btn.is-copied {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
   }
 
   .plan-button svg {
