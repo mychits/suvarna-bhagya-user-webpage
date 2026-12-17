@@ -1,7 +1,6 @@
 # Astro Starter Kit: Basics
 
 sanjay
-
 ```sh
 npm create astro@latest -- --template basics
 ```
